@@ -1,0 +1,4 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with ~/.cache\mace/MACE-OFF23_small.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+{"name": "SC_ace3_al2", "parent": "SC_ace3_al1", "basis": "ace3", "sources": ["S0"], "n": 192, "min_rTS": 0.113, "lam": 0.0, "cv": 0.905, "cv_se": 0.146, "base_E_rmse": 0.144, "base_F_rmse": 0.437, "base_H_rmse": 1.408, "nbhd_E_rmse": 0.109, "nbhd_F_rmse": 0.257, "nbhd_H_rmse": 0.859, "ts_E_rmse": 0.095, "ts_F_rmse": 0.191, "ts_H_rmse": 0.561, "TS_lowest": -484.455, "TS_n_imag": 2, "TS_best_overlap": 0.993, "TS_best_freq": -484.455, "TS_curv": -6.7, "TS_freq_mae": 57.67, "TS_eig_mae": 0.435}

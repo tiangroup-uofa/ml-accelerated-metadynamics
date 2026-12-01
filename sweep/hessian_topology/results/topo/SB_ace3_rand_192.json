@@ -1,0 +1,346 @@
+{
+ "model": "SB_ace3_rand_192",
+ "quick": true,
+ "tol": 0.0001,
+ "sella": [
+  {
+   "start": "TS_xtb",
+   "setting": "default",
+   "error": null,
+   "steps": 111,
+   "calls": 160,
+   "energy": -6265.74290198066,
+   "fmax": 8.525921314032703e-05,
+   "forming": [
+    3.103469411118764,
+    2.277572583310746
+   ],
+   "n_imag": 1,
+   "freqs": [
+    -409.10742588657797,
+    94.05874985713078,
+    167.00118505270308,
+    222.4193067801874,
+    319.9433709439698
+   ],
+   "rc_overlap": 0.08970213820734856,
+   "converged": true,
+   "failure": "mode_not_bond_forming"
+  },
+  {
+   "start": "TS_mace",
+   "setting": "default",
+   "error": null,
+   "steps": 140,
+   "calls": 355,
+   "energy": -6265.452322928854,
+   "fmax": 8.743996743655883e-05,
+   "forming": [
+    2.172917849940649,
+    2.516777434483026
+   ],
+   "n_imag": 1,
+   "freqs": [
+    -429.4555074370196,
+    108.3754100895455,
+    311.62579525654826,
+    344.00319235676074,
+    375.38049661511553
+   ],
+   "rc_overlap": 0.9287029528569076,
+   "converged": true,
+   "failure": null
+  },
+  {
+   "start": "DeltaB_S0",
+   "setting": "default",
+   "error": null,
+   "steps": 42,
+   "calls": 65,
+   "energy": -6265.452322925176,
+   "fmax": 8.773578104759708e-05,
+   "forming": [
+    2.5167715150254666,
+    2.1729180409900857
+   ],
+   "n_imag": 1,
+   "freqs": [
+    -429.4617833062621,
+    108.38722704785371,
+    311.6342221643397,
+    344.0056044553857,
+    375.38146777372435
+   ],
+   "rc_overlap": 0.9287039258047849,
+   "converged": true,
+   "failure": null
+  },
+  {
+   "start": "DeltaB_S1",
+   "setting": "default",
+   "error": null,
+   "steps": 70,
+   "calls": 155,
+   "energy": -6265.399948146063,
+   "fmax": 4.038709556855397e-05,
+   "forming": [
+    2.092620887174572,
+    2.2093480472009728
+   ],
+   "n_imag": 1,
+   "freqs": [
+    -187.72884769117022,
+    208.789280664551,
+    223.42732307475512,
+    267.3205984228032,
+    357.6339729831614
+   ],
+   "rc_overlap": 0.12943373607424877,
+   "converged": true,
+   "failure": "mode_not_bond_forming"
+  },
+  {
+   "start": "scan_09",
+   "setting": "default",
+   "error": null,
+   "steps": 177,
+   "calls": 222,
+   "energy": -6265.742901981066,
+   "fmax": 6.167942378438979e-05,
+   "forming": [
+    3.103477009879775,
+    2.277573736836028
+   ],
+   "n_imag": 1,
+   "freqs": [
+    -409.0993879129073,
+    94.0506470060666,
+    167.00279978621174,
+    222.41242537328472,
+    319.94583370798665
+   ],
+   "rc_overlap": 0.08971137346137235,
+   "converged": true,
+   "failure": "mode_not_bond_forming"
+  },
+  {
+   "start": "scan_11",
+   "setting": "default",
+   "error": null,
+   "steps": 136,
+   "calls": 174,
+   "energy": -6265.7429019801075,
+   "fmax": 8.088561760919763e-05,
+   "forming": [
+    2.2775852261664364,
+    3.103493227009757
+   ],
+   "n_imag": 1,
+   "freqs": [
+    -409.1978825731457,
+    94.06909390919797,
+    166.98276029414143,
+    222.38327114015914,
+    319.9448796125791
+   ],
+   "rc_overlap": 0.08969265976203765,
+   "converged": true,
+   "failure": "mode_not_bond_forming"
+  },
+  {
+   "start": "TSx_rattled",
+   "setting": "default",
+   "error": null,
+   "steps": 46,
+   "calls": 63,
+   "energy": -6265.452322924345,
+   "fmax": 8.654751036759687e-05,
+   "forming": [
+    2.1729166932669486,
+    2.516769122551466
+   ],
+   "n_imag": 1,
+   "freqs": [
+    -429.4617586819054,
+    108.38803265103672,
+    311.635958653021,
+    344.0032989241963,
+    375.3798336539532
+   ],
+   "rc_overlap": 0.9287054082288312,
+   "converged": true,
+   "failure": null
+  }
+ ],
+ "saddles": [
+  {
+   "k": 0,
+   "energy": -6265.452322928854,
+   "fmax": 8.743996743655883e-05,
+   "forming": [
+    2.172917849940649,
+    2.516777434483026
+   ],
+   "n_imag": 1,
+   "freqs": [
+    -429.4555074370196,
+    108.3754100895455,
+    311.62579525654826,
+    344.00319235676074,
+    375.38049661511553
+   ],
+   "rc_overlap": 0.9287029528569076,
+   "sources": [
+    "sella:TS_mace:default",
+    "sella:DeltaB_S0:default",
+    "sella:TSx_rattled:default"
+   ],
+   "rmsd_to_xtbTS": 0.11434125704801404,
+   "rmsd_heavy": 0.08229650498810664,
+   "imag_overlap_xtb": 0.7367536081773407,
+   "conn": {
+    "displace": [
+     {
+      "min": 0,
+      "cls": "product",
+      "err": null
+     },
+     {
+      "min": null,
+      "cls": "failed",
+      "err": "Guard('unphysical: dE=-30.2 eV, |F|max=24.3 eV/A')"
+     }
+    ],
+    "irc": [],
+    "forming": [
+     2.172917849940649,
+     2.516777434483026
+    ],
+    "agree": null
+   },
+   "dE_R": null
+  }
+ ],
+ "minima": [
+  {
+   "k": 0,
+   "cls": "product",
+   "energy": -6268.424740449708,
+   "fmax": 0.00037574498392994085,
+   "forming": [
+    1.5167344341739772,
+    1.5167149854463091
+   ],
+   "n_imag": 0,
+   "freqs": [
+    103.22584249218902,
+    213.96799312048762,
+    358.0850131595865,
+    396.2525936515575,
+    491.830470901798
+   ],
+   "rc_overlap": 0.046462305351214886,
+   "dE_R": null
+  },
+  {
+   "k": 1,
+   "cls": "reactant",
+   "energy": -6266.731745140229,
+   "fmax": 0.00025698836007195314,
+   "forming": [
+    4.0024879806133615,
+    4.002469726376974
+   ],
+   "n_imag": 1,
+   "freqs": [
+    -261.6104700473413,
+    7.54219357088493,
+    38.57960190834969,
+    126.48006823780618,
+    186.61708101019357
+   ],
+   "rc_overlap": 0.12007240615557001,
+   "dE_R": null
+  },
+  {
+   "k": 2,
+   "cls": "product",
+   "energy": -6268.850219066715,
+   "fmax": 0.0002862534046767933,
+   "forming": [
+    1.5052042173451565,
+    1.5052021265362336
+   ],
+   "n_imag": 0,
+   "freqs": [
+    233.83759476454375,
+    298.30921734173967,
+    392.4666100362235,
+    411.111230961005,
+    478.5834777057862
+   ],
+   "rc_overlap": 0.031239471844606428,
+   "dE_R": null
+  }
+ ],
+ "neb": [],
+ "notes": [],
+ "reactant_conformers": [
+  {
+   "conformer": 0,
+   "converged": true,
+   "err": null,
+   "min": 1,
+   "cls": "reactant",
+   "energy": -6266.731745140229,
+   "forming": [
+    4.0024879806133615,
+    4.002469726376974
+   ]
+  },
+  {
+   "conformer": 1,
+   "converged": false,
+   "err": "Guard('unphysical: dE=-30.3 eV, |F|max=12.0 eV/A')",
+   "min": null,
+   "cls": "failed",
+   "energy": null,
+   "forming": [
+    3.824234522757307,
+    3.852741099085642
+   ]
+  }
+ ],
+ "product_relax": {
+  "converged": true,
+  "err": null,
+  "min": 2
+ },
+ "intermediate_tests": [],
+ "edges": [
+  {
+   "saddle": 0,
+   "displace": [
+    0,
+    null
+   ],
+   "irc": [],
+   "agree": null,
+   "cls": [
+    "failed",
+    "product"
+   ]
+  }
+ ],
+ "concerted_saddles": [],
+ "path_RP": {
+  "found": false,
+  "saddles": null,
+  "barrier_from_R": null
+ },
+ "E_R": null,
+ "E_P": -6268.850219066715,
+ "reaction_energy": null,
+ "R_conformer_spread_kcal": 0.0,
+ "seconds": 228.19878339767456
+}

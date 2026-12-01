@@ -1,0 +1,2 @@
+. ./env.sh; export MACE_THREADS=2
+$PY run_queue.py 2 topo.py SBx_rand960_anchor SBx_rand960_anchor_full SAx_rand960_anchor SBx_anchor_only SB_ace3_targ_960 SA_ace3_full_960 SA_ace3_hvp_960 SB_ace3_hvp_rand_960 SB_ace3_targhvp_960 SA_ace3_targ_960 SA_ace3_lowmode_960 SB_pair_rand_960 SB_pair_full_960 SB_ace3_rand_192 SB_ace3_full_192 REG_16

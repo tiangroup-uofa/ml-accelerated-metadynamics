@@ -1,0 +1,92 @@
+{
+ "study": "sweep/hessian_topology",
+ "date": "2026-11-30 to 2026-12-01",
+ "environment": "../hessian_ace/environment/ENVIRONMENT.md",
+ "protocol": "METHODS.md (chronology stated there)",
+ "models_verified": [
+  "B+F(far)",
+  "B+F(near)",
+  "B+F+0.1H(far)",
+  "B+F+0.1H(near)",
+  "B+F+0.3H(near)",
+  "B+F+1.0H(near)",
+  "Delta_A_baseline",
+  "Delta_B_barrier",
+  "Delta_C_generic",
+  "SA_ace3_full_960",
+  "SA_ace3_hvp_960",
+  "SA_ace3_lowmode_960",
+  "SA_ace3_none_0",
+  "SA_ace3_rand_960",
+  "SA_ace3_targ_960",
+  "SA_pair_none_0",
+  "SAx_rand960_anchor",
+  "SB_ace3_full_192",
+  "SB_ace3_full_960",
+  "SB_ace3_hvp_960",
+  "SB_ace3_hvp_rand_960",
+  "SB_ace3_lowmode_960",
+  "SB_ace3_rand_192",
+  "SB_ace3_rand_960",
+  "SB_ace3_targ_960",
+  "SB_ace3_targhvp_960",
+  "SB_pair_full_960",
+  "SB_pair_rand_960",
+  "SBx_anchor_only",
+  "SBx_rand960_anchor",
+  "SBx_rand960_anchor_full",
+  "SC_ace3_al1",
+  "SC_ace3_al2",
+  "ace_2body_EF",
+  "ace_2body_EFH",
+  "ace_3body_EF",
+  "ace_3body_EFH",
+  "ace_3body_EFH_R",
+  "ace_3body_EF_R",
+  "ace_3body_L_EF",
+  "ace_3body_L_EFH",
+  "ace_4body_EF",
+  "ace_4body_EFH",
+  "ace_4body_EFH_R",
+  "ace_4body_EF_R",
+  "ace_4body_L_EF",
+  "ace_4body_L_EFH",
+  "pair_EF",
+  "pair_EFH",
+  "pair_EFH_R",
+  "pair_EF_R",
+  "raw_MACE",
+  "xTB"
+ ],
+ "budgets": {
+  "full": "11 starts x 2 Sella settings x 250 steps",
+  "quick": "7 starts x 1 setting",
+  "arms": [
+   192,
+   960
+  ]
+ },
+ "seeds": {
+  "pools": [
+   100,
+   101,
+   200,
+   201
+  ],
+  "anchors": 77,
+  "arms": "1000+N",
+  "active": "from model name"
+ },
+ "stopped": [
+  "REG_16"
+ ],
+ "not_run": [
+  "B+F+1.0H(far) topology",
+  "SB_ace3_curv_*, SA_ace3_curv_*, SA_ace3_hvp_rand_960, SA_ace3_targhvp_960 topology"
+ ],
+ "infrastructure_failures": [
+  "ace_2body_* first attempts: ACEpotentials 0.10.3 evaluate_ed fails for order 1 (rerun through the basis route)",
+  "ace_3body_EF_R first attempt: Julia evaluator lost to a full system drive (rerun)",
+  "several queue stops to protect disk and memory (2026-11-30)"
+ ]
+}

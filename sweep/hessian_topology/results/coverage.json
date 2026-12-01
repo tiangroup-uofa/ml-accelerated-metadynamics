@@ -1,0 +1,80 @@
+{
+ "Delta-B training (Phase C, DA part)": {
+  "n": 76,
+  "reactant_basin": 16,
+  "barrier_region_2p1_2p6": 28,
+  "product_basin": 13,
+  "asym_gt_0p3": 0,
+  "asym_gt_0p6": 0,
+  "nearest_rmsd": {
+   "xTB_TS": 0.08942843513357601,
+   "spurious_sym_min": 0.10864316924936486,
+   "spurious_asym_min": 0.3238807816769384
+  }
+ },
+ "setting A base (77 + 43)": {
+  "n": 120,
+  "reactant_basin": 50,
+  "barrier_region_2p1_2p6": 3,
+  "product_basin": 29,
+  "asym_gt_0p3": 1,
+  "asym_gt_0p6": 0,
+  "nearest_rmsd": {
+   "xTB_TS": 0.13335871429927623,
+   "spurious_sym_min": 0.15437712428929534,
+   "spurious_asym_min": 0.3198898696625094
+  }
+ },
+ "A + rand pool": {
+  "n": 918,
+  "reactant_basin": 420,
+  "barrier_region_2p1_2p6": 12,
+  "product_basin": 186,
+  "asym_gt_0p3": 8,
+  "asym_gt_0p6": 0,
+  "nearest_rmsd": {
+   "xTB_TS": 0.12015488782102504,
+   "spurious_sym_min": 0.1378403256905668,
+   "spurious_asym_min": 0.31603907595699277
+  }
+ },
+ "A + targ pool": {
+  "n": 857,
+  "reactant_basin": 432,
+  "barrier_region_2p1_2p6": 6,
+  "product_basin": 168,
+  "asym_gt_0p3": 85,
+  "asym_gt_0p6": 0,
+  "nearest_rmsd": {
+   "xTB_TS": 0.12044200891051077,
+   "spurious_sym_min": 0.13916342592992645,
+   "spurious_asym_min": 0.32115553315652523
+  }
+ },
+ "B + rand pool": {
+  "n": 960,
+  "reactant_basin": 333,
+  "barrier_region_2p1_2p6": 217,
+  "product_basin": 142,
+  "asym_gt_0p3": 2,
+  "asym_gt_0p6": 0,
+  "nearest_rmsd": {
+   "xTB_TS": 0.04721440878319183,
+   "spurious_sym_min": 0.09437125522386705,
+   "spurious_asym_min": 0.307008242353678
+  }
+ },
+ "B + targ pool": {
+  "n": 960,
+  "reactant_basin": 328,
+  "barrier_region_2p1_2p6": 214,
+  "product_basin": 146,
+  "asym_gt_0p3": 101,
+  "asym_gt_0p6": 0,
+  "nearest_rmsd": {
+   "xTB_TS": 0.012533207595897228,
+   "spurious_sym_min": 0.08966125754918827,
+   "spurious_asym_min": 0.320923836587481
+  }
+ }
+}
