@@ -88,7 +88,7 @@ for b, mk in (("ace3", "o"), ("pair", "s")):
         col = ["#008a17" if o == "concerted" else "#dc3c3d" if o == "unstable" else "#f2a600" for o in q.outcome]
         ax.scatter(q.cv, q.certified / q.n_sella, c=col, marker=mk, s=60, edgecolor="white", zorder=3)
         for _, r in q.iterrows():
-            ax.annotate(r["name"].replace("_ace3", "").replace("_pair", " pair"), (r.cv, r.certified / r.n_sella), fontsize=6, xytext=(4, 3), textcoords="offset points")
+            ax.annotate(r["name"].replace("_ace3", "").replace("_pair", " pair"), (r.cv, r.certified / r.n_sella), fontsize=5.5, xytext=(3, 4), textcoords="offset points", rotation=40)
 ax.set(xlabel="grouped-CV score (static energies + forces; lower is better)", ylabel="fraction of Sella runs reaching a certified saddle", title="Static accuracy vs saddle-search success")
 ax.legend([plt.Line2D([], [], marker="o", ls="", color=c) for c in ("#008a17", "#f2a600", "#dc3c3d")], ["concerted", "spurious/other", "unstable"], fontsize=8)
 fig.savefig(F / "static_vs_search.png")
@@ -96,7 +96,7 @@ fig.savefig(F / "static_vs_search.png")
 # ---------------- figure: conditioning and regularisation
 C = json.load(open(R / "conditioning.json"))
 G = pd.read_csv(R / "reg.csv")
-fig, ax = plt.subplots(1, 3, figsize=(13, 4), layout="constrained")
+fig, ax = plt.subplots(1, 3, figsize=(13.5, 4.4), layout="constrained")
 cols = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
 for c, (k, v) in zip(cols, [(k, v) for k, v in C.items() if not k.endswith("|cv")]):
     ax[0].semilogy(v, color=c, lw=1.6, label=k)
@@ -113,15 +113,19 @@ ax[2].plot(G.TS_lowest, y, "o", color="#257de0", ms=4)
 ax[2].axvline(-394, color="k", ls="--", lw=1)
 ax[2].set_yticks(y)
 ax[2].set_yticklabels([f"{r.solver} {r.rule}: {r.scaling[:26]}" for r in G.itertuples()], fontsize=5)
-ax[2].set(xlabel="lowest mode at the xTB TS (cm⁻¹); bar = range over leave-one-fold-out fits", title="Curvature sign is not determined by the data")
+ax[2].set(xlabel="lowest mode at the xTB TS (cm⁻¹)", title="Range over leave-one-fold-out refits")
 fig.savefig(F / "conditioning_regularisation.png")
 
 # ---------------- figure: verified topology comparison (stationary points by mean forming distance)
 def draw(models, fn, title):
     models = [m for m in models if m in topo]
     n = len(models)
-    fig, axs = plt.subplots(1, n, figsize=(3.3 * n, 4), sharey=True, layout="constrained", squeeze=False)
-    for ax, m in zip(axs[0], models):
+    nc = 3 if n > 3 else n
+    nr = -(-n // nc)
+    fig, axs = plt.subplots(nr, nc, figsize=(3.6 * nc, 3.3 * nr), sharey=True, layout="constrained", squeeze=False)
+    for ax in axs.ravel()[n:]:
+        ax.axis("off")
+    for ax, m in zip(axs.ravel(), models):
         d = topo[m]
         pts = {}
         for q in d["minima"]:
@@ -138,11 +142,14 @@ def draw(models, fn, title):
             for k in e["displace"]:
                 if k in pts:
                     ax.plot([xs[0], pts[k][0]], [xs[1], pts[k][1]], "-", color="#52606d" if e["agree"] is not False else "#b0b8c0", lw=1)
-        ax.invert_xaxis()
+        if not pts:
+            ax.text(0.5, 0.5, "no converged minima", ha="center", transform=ax.transAxes, fontsize=8)
+        ax.set_xlim(4.6, 1.4)
         ax.set_title(f"{m}\n{outcome(d)}", fontsize=8)
         ax.set_xlabel("mean forming C–C (Å)")
         ax.set_ylim(-75, 45)
-    axs[0, 0].set_ylabel("E above reactant complex (kcal/mol)")
+    for r_ in range(nr):
+        axs[r_, 0].set_ylabel("E above model's R (kcal/mol)")
     fig.suptitle(title, fontsize=9)
     fig.savefig(F / fn)
 

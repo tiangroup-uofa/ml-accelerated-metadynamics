@@ -353,12 +353,12 @@ ul.task-list li input[type="checkbox"] {
 <div class="cap">
 <p>Fixed-geometry scan, relative to the 3.30 Å frame. Use the buttons to toggle models. <a href="assets/hessian_ace/fixed_scan_profile.csv">Download the numbers</a>.</p>
 </div>
-<p><strong>Optimised stationary points.</strong> Each model’s own certified saddles and minima, with a direct CI-NEB band for orientation. A circle between the reactant and product basins is an extra minimum that xTB does not have.</p>
+<p><strong>Optimised stationary points.</strong> Each model’s own certified saddles and minima, from the independent verification. A circle between the reactant and product basins is an extra minimum that xTB does not have.</p>
 <div id="hx-neb">
 
 </div>
 <div class="cap">
-<p>Stationary points of each model, with a direct reactant → product CI-NEB band. <strong>The direct bands shown for xTB, raw MACE and the core pairwise models did not converge</strong> (dashed): they start from separately relaxed, differently oriented complexes, and some contain unphysical images. Use the stationary points, not the dashed bands. Connectivity rests on downhill relaxation from certified saddles and on converged bands between neighbouring minima.</p>
+<p>Stationary points of each model. <strong>The direct reactant → product CI-NEB bands for xTB, raw MACE and the core pairwise models did not converge</strong> and are not drawn: they start from separately relaxed, differently oriented complexes, and some contain unphysical images. Connectivity rests on downhill relaxation from certified saddles and on converged bands between neighbouring minima.</p>
 </div>
 </section>
 <section id="sec-modes" class="level2">
@@ -704,7 +704,7 @@ ul.task-list li input[type="checkbox"] {
 
 </div>
 <div class="cap">
-<p>Stationary-point graphs. R, P: reactant complex and product basins; Is, Ia: symmetric and one-bond intermediates (amber). Numbers on edges are saddle energies above the model’s reactant complex (kcal/mol). Solid: both downhill methods agree on the end points; dashed: they differ. A missing edge means it was not found with the starts tried, not that it does not exist.</p>
+<p>Stationary-point graphs. R, P: reactant complex and product basins; Is, Ia: symmetric and one-bond intermediates (amber). Numbers on edges are saddle energies above the model’s reactant complex (kcal/mol). Solid: both downhill methods ran and agree on the end points; dashed: quick check, only one downhill method was run; dotted: the two methods differ. Energies are omitted where the model’s reactant well is unphysical. A missing edge means it was not found with the starts tried, not that it does not exist.</p>
 </div>
 </section>
 <section id="sec-data" class="level2">
@@ -919,7 +919,7 @@ ul.task-list li input[type="checkbox"] {
     var b = box("hx-neb"); if (!b) return; var T = D.topology || {}, ms = Object.keys(T).filter(function (m) { return T[m].neb.some(function (n) { return n.E; }); });
     if (!ms.length) { b.p.textContent = "Independent path calculations are still running; this panel fills when they are committed."; return; }
     var sel = h("select"); ms.forEach(function (m) { var o = h("option", null, T[m].label); o.value = m; sel.appendChild(o); }); sel.setAttribute("aria-label", "model"); b.c.appendChild(document.createTextNode("Model ")); b.c.appendChild(sel);
-    var leg = h("span", "", "line: CI-NEB (solid converged, dashed not converged) · ▲ certified saddle · ● minimum"); b.c.appendChild(leg);
+    var leg = h("span", "", "▲ certified saddle · ● minimum (bands that did not converge are not drawn)"); b.c.appendChild(leg);
     function draw() {
       var t = T[sel.value], n0 = t.neb[0], ys = [], pts = [];
       t.saddles.forEach(function (s) { if (s.dE != null && Math.abs(s.dE) < 120) pts.push({ x: (s.forming[0] + s.forming[1]) / 2, y: s.dE, k: "s", l: "saddle S" + s.k + "  " + s.forming.join(" / ") + " Å<br>ν " + fmt(s.nu) + " cm⁻¹, ΔE " + fmt(s.dE) }); });
@@ -927,7 +927,7 @@ ul.task-list li input[type="checkbox"] {
       pts.forEach(function (p) { ys.push(p.y); }); t.neb.forEach(function (n) { if (n.E) ys = ys.concat(n.E.filter(function (v) { return Math.abs(v) < 120; })); });
       var f = frame(b.p, 820, 380, { l: 56, r: 14, t: 10, b: 42 }), a = axes(f, 1.4, 4.2, Math.min.apply(0, ys) - 4, Math.max.apply(0, ys) + 5, "mean forming C–C distance (Å), product to the right", "E relative to the model's reactant complex (kcal/mol)", true), base = {};
       t.minima.forEach(function (m) { base[m.cls] = m.dE; });
-      if (n0 && n0.E) { var q = n0.E.map(function (e, i) { return a.X(Math.min(4.2, n0.d[i])) + "," + a.Y(e); }).join(" "); el("polyline", { points: q, fill: "none", stroke: COL[t.label] || "#257de0", "stroke-width": 2, "stroke-dasharray": n0.converged ? "" : "6 4" }, f.svg); }
+      if (n0 && n0.E && n0.converged) { var q = n0.E.map(function (e, i) { return a.X(Math.min(4.2, n0.d[i])) + "," + a.Y(e); }).join(" "); el("polyline", { points: q, fill: "none", stroke: COL[t.label] || "#257de0", "stroke-width": 2, "stroke-dasharray": n0.converged ? "" : "6 4" }, f.svg); }
       pts.forEach(function (p) { var x = a.X(Math.min(4.2, p.x)), y = a.Y(p.y), e = p.k === "s" ? el("path", { d: "M" + x + " " + (y - 7) + "L" + (x + 6.5) + " " + (y + 5) + "L" + (x - 6.5) + " " + (y + 5) + "Z", fill: "#dc3c3d", stroke: "#fff", "stroke-width": 1.5 }, f.svg) : el("circle", { cx: x, cy: y, r: 5.5, fill: "#2e6f95", stroke: "#fff", "stroke-width": 1.5 }, f.svg); e.addEventListener("mousemove", function (ev) { showTip(f, ev, p.l + " kcal/mol"); }); e.addEventListener("mouseleave", function () { f.tip.style.display = "none"; }); });
     }
     sel.onchange = draw; draw();
@@ -1002,9 +1002,9 @@ ul.task-list li input[type="checkbox"] {
       var t = T[m], g = h("div", "g"); g.appendChild(h("b", null, t.label)); var f = el("svg", { viewBox: "0 0 260 150" }, g), nodes = {}, mins = t.minima.filter(function (q) { return q.dE != null && Math.abs(q.dE) < 300; });
       var cls = { reactant: [], intermediate_asym: [], intermediate_sym: [], product: [] }; mins.forEach(function (q) { if (cls[q.cls]) cls[q.cls].push(q); });
       Object.keys(cls).forEach(function (c, i) { cls[c].slice(0, 3).forEach(function (q, j) { nodes[q.k] = { x: 32 + i * 66, y: 40 + j * 42, q: q }; }); });
-      t.edges.forEach(function (e, i) { var a = nodes[e.displace[0]], b = nodes[e.displace[1]]; if (!a || !b) return; var up = 18 + i * 3; el("path", { d: "M" + a.x + " " + a.y + "Q" + ((a.x + b.x) / 2) + " " + ((a.y + b.y) / 2 - up) + " " + b.x + " " + b.y, fill: "none", stroke: e.agree ? "#52606d" : "#b0b8c0", "stroke-width": 1.6, "stroke-dasharray": e.agree ? "" : "4 3" }, f); var s = t.saddles.filter(function (q) { return q.k === e.saddle; })[0]; var tx = el("text", { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - up / 2 - 3, "text-anchor": "middle" }, f); tx.setAttribute("style", "font-size:10px"); tx.textContent = s && s.dE != null ? fmt(s.dE.toFixed(1)) : ""; });
+      t.edges.forEach(function (e, i) { var a = nodes[e.displace[0]], b = nodes[e.displace[1]]; if (!a || !b) return; var up = 18 + i * 3; el("path", { d: "M" + a.x + " " + a.y + "Q" + ((a.x + b.x) / 2) + " " + ((a.y + b.y) / 2 - up) + " " + b.x + " " + b.y, fill: "none", stroke: e.agree ? "#52606d" : "#b0b8c0", "stroke-width": 1.6, "stroke-dasharray": e.agree === true ? "" : e.agree === false ? "1 3" : "4 3" }, f); var s = t.saddles.filter(function (q) { return q.k === e.saddle; })[0]; var tx = el("text", { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - up / 2 - 3, "text-anchor": "middle" }, f); tx.setAttribute("style", "font-size:10px"); tx.textContent = s && s.dE != null && t.reaction != null && t.reaction > -90 && t.reaction < -30 ? fmt(s.dE.toFixed(1)) : ""; });
       Object.keys(nodes).forEach(function (k) { var n = nodes[k], lab = { reactant: "R", product: "P", intermediate_sym: "Is", intermediate_asym: "Ia" }[n.q.cls]; el("circle", { cx: n.x, cy: n.y, r: 13, fill: n.q.cls.indexOf("inter") === 0 ? "#fdf8ec" : "#f4f7f9", stroke: n.q.cls.indexOf("inter") === 0 ? "#a86b00" : "#2e6f95", "stroke-width": 1.6 }, f); el("text", { x: n.x, y: n.y + 4, "text-anchor": "middle", class: "t" }, f).textContent = lab; });
-      var p = h("div", "cap", (t.concerted.length ? "one-step saddle found" : "no one-step R→P saddle found") + (t.path.found ? "; certified R→P path, highest saddle " + fmt(t.path.barrier_from_R.toFixed(1)) + " kcal/mol" : "; no complete certified R→P path")); g.appendChild(p); r.appendChild(g);
+      var phys = t.reaction != null && t.reaction > -90 && t.reaction < -30; var p = h("div", "cap", (t.concerted.length ? "one-step saddle found" : "no one-step R→P saddle found") + (t.path.found ? (phys ? "; R→P path found, highest saddle " + fmt(t.path.barrier_from_R.toFixed(1)) + " kcal/mol" : "; its reactant well is unphysical, so no barrier is given") : "; no complete certified R→P path") + (t.quick ? ". Quick check: one downhill method." : ".")); g.appendChild(p); r.appendChild(g);
     });
   })();
 })();
