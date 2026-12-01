@@ -1,0 +1,276 @@
+{
+ "variance_captured_pc12": 0.7543957154543693,
+ "per_component": [
+  0.5809233056157318,
+  0.17347240983863751,
+  0.10923691658850392,
+  0.0680173017531401
+ ],
+ "plane_basis": "SVD of Cartesian TS displacements about the xTB TS (origin)",
+ "points": [
+  {
+   "model": "xTB",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 1.1043121441254867e-15,
+   "coords": [
+    -9.488114339292807e-16,
+    5.755003170443635e-16
+   ],
+   "imag_vector_plane_capture": 0.13844605112678543,
+   "soft_real_vector_plane_capture": 0.5607269119932632,
+   "freq": -393.5921416925418
+  },
+  {
+   "model": "raw_MACE",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.134323878524994,
+   "coords": [
+    -0.12353735464782213,
+    -0.22422730613982078
+   ],
+   "imag_vector_plane_capture": 0.03553908257103444,
+   "soft_real_vector_plane_capture": 0.682117316987713,
+   "freq": -738.1314084141763
+  },
+  {
+   "model": "Delta_B_barrier",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.12824269538613542,
+   "coords": [
+    0.4440628045590305,
+    -0.36002312382949475
+   ],
+   "imag_vector_plane_capture": 0.1453389515295834,
+   "soft_real_vector_plane_capture": 0.6801062009432344,
+   "freq": -358.2641656831589
+  },
+  {
+   "model": "Delta_B_barrier",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.13922569691562642,
+   "coords": [
+    -0.14986201014076642,
+    -0.3092774271954343
+   ],
+   "imag_vector_plane_capture": 0.012512691236060304,
+   "soft_real_vector_plane_capture": 0.6855790130764102,
+   "freq": -739.2602741237738
+  },
+  {
+   "model": "B+F(near)",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.12396630981437577,
+   "coords": [
+    0.40038051892210025,
+    -0.3585394572849904
+   ],
+   "imag_vector_plane_capture": 0.14723297025724932,
+   "soft_real_vector_plane_capture": 0.6686351508734597,
+   "freq": -349.4968170387486
+  },
+  {
+   "model": "B+F(near)",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.14007650843262387,
+   "coords": [
+    -0.15310232217550981,
+    -0.31585765143369077
+   ],
+   "imag_vector_plane_capture": 0.012414038468949293,
+   "soft_real_vector_plane_capture": 0.6804670201735368,
+   "freq": -730.3190187382417
+  },
+  {
+   "model": "B+F+0.1H(near)",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.11578571171834455,
+   "coords": [
+    0.3677972755926434,
+    -0.34710137900341365
+   ],
+   "imag_vector_plane_capture": 0.10478880623731837,
+   "soft_real_vector_plane_capture": 0.6730066294939498,
+   "freq": -362.2353561660495
+  },
+  {
+   "model": "B+F+0.1H(near)",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.1371299237980901,
+   "coords": [
+    -0.13083544569195638,
+    -0.3101510522985829
+   ],
+   "imag_vector_plane_capture": 0.012384388107621847,
+   "soft_real_vector_plane_capture": 0.6659836099094564,
+   "freq": -744.7665528045464
+  },
+  {
+   "model": "B+F+0.3H(near)",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.12291711351072973,
+   "coords": [
+    0.3660280657168319,
+    -0.3685945392941585
+   ],
+   "imag_vector_plane_capture": 0.052408253700692395,
+   "soft_real_vector_plane_capture": 0.763086816677312,
+   "freq": -321.8169477111906
+  },
+  {
+   "model": "B+F+0.3H(near)",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.14155168732214132,
+   "coords": [
+    -0.050145412226673056,
+    -0.29726395349970486
+   ],
+   "imag_vector_plane_capture": 0.012577581427808172,
+   "soft_real_vector_plane_capture": 0.6592853669457363,
+   "freq": -695.2094374099057
+  },
+  {
+   "model": "B+F+1.0H(near)",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.14493707652491672,
+   "coords": [
+    -0.2666858988377926,
+    -0.0574568877058777
+   ],
+   "imag_vector_plane_capture": 0.21902473374721254,
+   "soft_real_vector_plane_capture": 0.683760510208964,
+   "freq": -163.07729539643273
+  },
+  {
+   "model": "B+F+1.0H(near)",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.1533025239958003,
+   "coords": [
+    -0.012913234826217077,
+    -0.2887484056411367
+   ],
+   "imag_vector_plane_capture": 0.013743408285142467,
+   "soft_real_vector_plane_capture": 0.6761334685885271,
+   "freq": -713.1719265139008
+  },
+  {
+   "model": "ace_3body_EF",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.1828644902552556,
+   "coords": [
+    -0.11880667147619324,
+    0.572455488637531
+   ],
+   "imag_vector_plane_capture": 0.5519169529286017,
+   "soft_real_vector_plane_capture": 0.4911463494500666,
+   "freq": -244.57265810469795
+  },
+  {
+   "model": "ace_3body_EF",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.2565663819911036,
+   "coords": [
+    0.7718697097631149,
+    0.7780082588226075
+   ],
+   "imag_vector_plane_capture": 0.11292642463354988,
+   "soft_real_vector_plane_capture": 0.5884706932704185,
+   "freq": -451.7126410912811
+  },
+  {
+   "model": "ace_3body_EFH",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.15115593840381514,
+   "coords": [
+    -0.17287316918443266,
+    -0.24043133465187877
+   ],
+   "imag_vector_plane_capture": 0.005381723559737402,
+   "soft_real_vector_plane_capture": 0.5298060461278823,
+   "freq": -1182.6242250130192
+  },
+  {
+   "model": "ace_3body_EFH",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.12302334211758727,
+   "coords": [
+    0.11654209146894873,
+    0.3542412205634649
+   ],
+   "imag_vector_plane_capture": 0.6569934401582029,
+   "soft_real_vector_plane_capture": 0.6906288904245366,
+   "freq": -501.78819408239366
+  },
+  {
+   "model": "ace_4body_EF",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.10625096058741522,
+   "coords": [
+    0.10134086786900742,
+    0.22581993277399026
+   ],
+   "imag_vector_plane_capture": 0.3258633943092878,
+   "soft_real_vector_plane_capture": 0.6814007401069758,
+   "freq": -365.1107763872478
+  },
+  {
+   "model": "ace_4body_EFH",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.1465389925685969,
+   "coords": [
+    -0.02457820603118923,
+    -0.08155386156984507
+   ],
+   "imag_vector_plane_capture": 0.025236610321559,
+   "soft_real_vector_plane_capture": 0.6190295281253193,
+   "freq": -804.3151550759864
+  },
+  {
+   "model": "ace_4body_EFH",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.5063227975636461,
+   "coords": [
+    2.6121510319598884,
+    0.9364501823124176
+   ],
+   "imag_vector_plane_capture": 0.2927412226100621,
+   "soft_real_vector_plane_capture": 0.4674385579832364,
+   "freq": -396.02911346543226
+  },
+  {
+   "model": "ace_4body_EFH",
+   "S": 2,
+   "rmsd_fixed_to_xTB": 0.1371395678188941,
+   "coords": [
+    0.16133018980558855,
+    0.31991397892183115
+   ],
+   "imag_vector_plane_capture": 0.5527169750221662,
+   "soft_real_vector_plane_capture": 0.702998612204357,
+   "freq": -316.2962070890701
+  },
+  {
+   "model": "pair_EF",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.31655906740581674,
+   "coords": [
+    1.781299035153648,
+    -0.7689118401497517
+   ],
+   "imag_vector_plane_capture": 0.053667213056993235,
+   "soft_real_vector_plane_capture": 0.4712444881053477,
+   "freq": -409.119918577239
+  },
+  {
+   "model": "pair_EFH",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.31959999786124366,
+   "coords": [
+    1.793676425354134,
+    -0.780122180763736
+   ],
+   "imag_vector_plane_capture": 0.050420168239451536,
+   "soft_real_vector_plane_capture": 0.471908659214404,
+   "freq": -384.74819311433885
+  }
+ ]
+}

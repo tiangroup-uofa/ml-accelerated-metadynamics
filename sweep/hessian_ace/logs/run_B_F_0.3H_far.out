@@ -1,0 +1,11 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with ~/.cache\mace/MACE-OFF23_small.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+B+F+0.3H(far) {"rxn_from_Rmin": -51.28536044310187, "overall_barrier_from_Rmin": 20.283015150503804, "overall_barrier_from_frag": 18.10360175464007, "single_step_R_to_P": [], "n_intermediates": 2}
+  S 0 [2.353 2.641] -360 7.77 ['intermediate', 'intermediate'] rmsd 0.215
+  S 1 [1.957 1.957] -1008 20.28 ['product', 'intermediate'] rmsd 0.149
+  min 0 intermediate [2.41 3.72] [ 60. 103.] 2.53 nimag 0
+  min 1 intermediate [2.36 2.36] [ 87. 250.] 5.85 nimag 0
+  min 2 product [1.52 1.52] [188. 376.] -47.17 nimag 0
+  min 3 reactant [3.39 3.41] [-39.  49.] 0.0 nimag 1
+  min 4 product [1.51 1.51] [171. 250.] -51.29 nimag 0
