@@ -1,0 +1,13 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with ~/.cache\mace/MACE-OFF23_small.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+xTB
+   TS_xtb True True 1 [2.315 2.315] [-394.  119.  174.  254.]  4
+   TS_mace True True 6 [2.315 2.315] [-394.  119.  174.  254.]  15
+   TS_delta True True 6 [2.315 2.315] [-394.  119.  174.  254.]  15
+   scan_08 True True 4 [2.315 2.315] [-394.  118.  173.  254.]  14
+   scan_09 True True 3 [2.315 2.315] [-394.  119.  171.  254.]  10
+   scan_11 True True 3 [2.315 2.315] [-394.  119.  174.  254.]  9
+   scan_12 True True 4 [2.315 2.315] [-394.  119.  174.  254.]  12
+  conn [('TS_xtb', True, 'reactant', 'product', True, True)]
+  primary {'start': 'TS_xtb', 'forming': [2.3153040545043004, 2.3153045668453323], 'rmsd_fixed': 0.0016198611416504006, 'rmsd_sym': 0.0016196620515259474, 'barrier_from_complex': 6.9116230947342165, 'barrier_from_fragments': 5.1823980383876895, 'rxn_from_complex': -63.73208700111549} -393.5921416925418 {'freqs': [-51.651293770024175, 12.644113118655843, 27.699697839620768, 38.39964522666076], 'forming': [3.7316165987466485, 3.7430771403432446], 'energy': -484.99598221044573, 'fmax': 0.0009023037976860542} {'freqs': [44.30346271008408, 227.2908704751503, 405.12516928951146, 432.1263018103057], 'forming': [1.5372817304341275, 1.5372814155179744], 'energy': -487.7596670544102, 'fmax': 0.0009777023530674735}

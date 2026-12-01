@@ -1,0 +1,12 @@
+# regenerable xtb side products (kept: in.xyz, hessian, in.engrad, vibspectrum, xtbopt.xyz)
+**/charges
+**/wbo
+**/energy
+**/gradient
+**/g98.out
+**/xtbtopo.mol
+**/*.log
+!results/run.log
+# one directory per finite-difference displacement; summarised in results/audit_checks.json
+xtb_audit/fd/
+xtb_audit/offst/

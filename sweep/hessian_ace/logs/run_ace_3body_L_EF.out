@@ -1,0 +1,12 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with ~/.cache\mace/MACE-OFF23_small.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+ace_3body_L_EF
+   TS_xtb False False 60 [2.372 2.044] [-154107.  -23109.  -17941.  -15757.]  405
+   TS_mace False False 60 [1.984 2.118] [-117797.   -8414.   -5458.   -1827.]  416
+   TS_delta False False 60 [2.342 2.561] [-1274655.  -196078.  -115851.   -67991.]  326
+   scan_08 False False 60 [2.609 2.56 ] [-117619.   -6271.   -1137.    -935.]  325
+   scan_09 False False 60 [2.383 2.523] [-218022.  -11788.   -8230.   -6094.]  324
+   scan_11 False False 60 [2.31  2.066] [-26793404. -21922480.  -3399224.  -1838829.]  326
+   scan_12 False False 60 [2.271 2.231] [-11504739. -10985770.  -6551260.  -3876395.]  233
+  conn []

@@ -1,0 +1,22 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with ~/.cache\mace/MACE-OFF23_small.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+xtb H 0 5
+xtb H 20 42
+xtb H 40 80
+xtb H 60 118
+xtb H 80 157
+xtb H 100 196
+xtb H 120 235
+xtb H 140 274
+xtb H 160 313
+mace H 0 11
+mace H 20 177
+mace H 40 296
+mace H 60 419
+mace H 80 535
+mace H 100 629
+mace H 120 720
+mace H 140 814
+mace H 160 906
+{"counts": {"excluded_near_TS": 65, "test_nbhd": 53, "train": 41, "val": 16, "test_ts": 1}, "check": {"R": 0.07892930604546924, "P": 0.05861933073923087, "TS_xtb": 0.011018980329666306}}

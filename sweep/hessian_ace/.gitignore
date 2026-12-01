@@ -1,0 +1,8 @@
+# rebuildable feature caches (0.1-1.1 GB each): gen_feat.py / gen_feat2.py
+data/feat_*.npz
+data/_*
+__pycache__/
+# machine-specific paths; copy env.example.sh
+env.sh
+# private correspondence, not for a public repository
+MEETING_UPDATE.md

@@ -1,0 +1,156 @@
+{
+ "variance_captured_pc12": 0.7784676596318469,
+ "per_component": [
+  0.4290517127420551,
+  0.3494159468897919,
+  0.13663041867453077,
+  0.05406081275047004
+ ],
+ "plane_basis": "SVD of Cartesian TS displacements about the xTB TS (origin)",
+ "points": [
+  {
+   "model": "xTB",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 1.1043121441254867e-15,
+   "coords": [
+    -1.6272348895033558e-15,
+    -2.437290090577702e-16
+   ],
+   "imag_vector_plane_capture": 0.7366446736497566,
+   "soft_real_vector_plane_capture": 0.3255302442079506,
+   "freq": -393.5921416925418
+  },
+  {
+   "model": "raw_MACE",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.134323878524994,
+   "coords": [
+    0.5452738531113437,
+    0.13409784240900474
+   ],
+   "imag_vector_plane_capture": 0.11583789766994775,
+   "soft_real_vector_plane_capture": 0.4174209825457064,
+   "freq": -738.1314084141763
+  },
+  {
+   "model": "Delta_B_barrier",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.12824269538613542,
+   "coords": [
+    -0.25717995672817784,
+    0.6481648402887815
+   ],
+   "imag_vector_plane_capture": 0.6681679463934674,
+   "soft_real_vector_plane_capture": 0.49400841718447663,
+   "freq": -358.2641656831589
+  },
+  {
+   "model": "Delta_B_barrier",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.13922569691562642,
+   "coords": [
+    0.5145169818117962,
+    0.21388985199627653
+   ],
+   "imag_vector_plane_capture": 0.08409499870511129,
+   "soft_real_vector_plane_capture": 0.454499110529899,
+   "freq": -739.2602741237738
+  },
+  {
+   "model": "B+F(near)",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.12396630981437577,
+   "coords": [
+    -0.23801868113252933,
+    0.6258001091551205
+   ],
+   "imag_vector_plane_capture": 0.6638997817731356,
+   "soft_real_vector_plane_capture": 0.4991213537950006,
+   "freq": -349.4968170387486
+  },
+  {
+   "model": "B+F(near)",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.14007650843262387,
+   "coords": [
+    0.5149628687645598,
+    0.21977500094705188
+   ],
+   "imag_vector_plane_capture": 0.08707170851569887,
+   "soft_real_vector_plane_capture": 0.45421197266779095,
+   "freq": -730.3190187382417
+  },
+  {
+   "model": "B+F+0.1H(near)",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.11578571171834455,
+   "coords": [
+    -0.25380415790164107,
+    0.555835345801115
+   ],
+   "imag_vector_plane_capture": 0.6263911627578997,
+   "soft_real_vector_plane_capture": 0.5175244740820547,
+   "freq": -362.2353561660495
+  },
+  {
+   "model": "B+F+0.1H(near)",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.1371299237980901,
+   "coords": [
+    0.5195643734227151,
+    0.2074697534743219
+   ],
+   "imag_vector_plane_capture": 0.08044548991823353,
+   "soft_real_vector_plane_capture": 0.4325772266315851,
+   "freq": -744.7665528045464
+  },
+  {
+   "model": "B+F+0.3H(near)",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.12291711351072973,
+   "coords": [
+    -0.26676837849244306,
+    0.4796888994610422
+   ],
+   "imag_vector_plane_capture": 0.556803933713791,
+   "soft_real_vector_plane_capture": 0.48147739736048906,
+   "freq": -321.8169477111906
+  },
+  {
+   "model": "B+F+0.3H(near)",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.14155168732214132,
+   "coords": [
+    0.5368647622125353,
+    0.177901517881433
+   ],
+   "imag_vector_plane_capture": 0.05832697661963319,
+   "soft_real_vector_plane_capture": 0.4027953095711637,
+   "freq": -695.2094374099057
+  },
+  {
+   "model": "B+F+1.0H(near)",
+   "S": 0,
+   "rmsd_fixed_to_xTB": 0.14493707652491672,
+   "coords": [
+    0.038234623430367015,
+    -0.14798668383357044
+   ],
+   "imag_vector_plane_capture": 0.2719760090719416,
+   "soft_real_vector_plane_capture": 0.4717231651111131,
+   "freq": -163.07729539643273
+  },
+  {
+   "model": "B+F+1.0H(near)",
+   "S": 1,
+   "rmsd_fixed_to_xTB": 0.1533025239958003,
+   "coords": [
+    0.5503887812872985,
+    0.16478454928750483
+   ],
+   "imag_vector_plane_capture": 0.028625892091957664,
+   "soft_real_vector_plane_capture": 0.4100273665393392,
+   "freq": -713.1719265139008
+  }
+ ]
+}

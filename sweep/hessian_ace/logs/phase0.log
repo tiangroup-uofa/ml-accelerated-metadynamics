@@ -1,0 +1,139 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with ~/.cache\mace/MACE-OFF23_small.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+{
+ "mace_fd_vs_autodiff_max": {
+  "autodiff_asymmetry": 2.1316282072803006e-14,
+  "mace_central_0.02": 0.0726514739387838,
+  "mace_central_0.01": 0.01811521296080798,
+  "mace_central_0.005": 0.004525777595304703,
+  "mace_central_0.002": 0.0007239883474028375,
+  "mace_central_0.001": 0.00018099221787082342,
+  "mace_central_0.0001": 1.8099145933092586e-06,
+  "mace_forward_0.01": 1.4735980416684527,
+  "mace_forward_0.001": 0.1466339548050115,
+  "mace_forward_0.0001": 0.014656015232020536
+ },
+ "xtb_own_fd_vs_xtb_hess": {
+  "central_0.02": {
+   "asym": 0.04806214794123598,
+   "vs_xtb_hess_max": 0.10408603142827388,
+   "rms": 0.008276568952656002,
+   "freq0": -393.7559536458154
+  },
+  "central_0.01": {
+   "asym": 0.012010875896315554,
+   "vs_xtb_hess_max": 0.025775240114889186,
+   "rms": 0.001999108216150106,
+   "freq0": -393.9887709740893
+  },
+  "central_0.005": {
+   "asym": 0.002979944783341182,
+   "vs_xtb_hess_max": 0.011018980329666306,
+   "rms": 0.001276202730217782,
+   "freq0": -394.04706162429613
+  },
+  "central_0.0026458": {
+   "asym": 0.0008219892639260706,
+   "vs_xtb_hess_max": 0.01330209144325778,
+   "rms": 0.0013694559435418023,
+   "freq0": -394.06116856704136
+  },
+  "central_0.001": {
+   "asym": 0.00036095719994189146,
+   "vs_xtb_hess_max": 0.014057381718870943,
+   "rms": 0.0014249798222308071,
+   "freq0": -394.0656589083109
+  },
+  "forward_0.0026458": {
+   "asym": 0.7637765997710488,
+   "vs_xtb_hess_max": 0.3899278808227251,
+   "rms": 0.02606683223808712,
+   "freq0": -394.22084180293376
+  },
+  "forward_0.001": {
+   "asym": 0.28807367035232545,
+   "vs_xtb_hess_max": 0.14971445204105294,
+   "rms": 0.009896934100535272,
+   "freq0": -394.12501823444364
+  }
+ },
+ "raw_MACE_at_xTB_TS": {
+  "g_dot_v_forces": -2.2128508805446097,
+  "dEds_5pt": -2.2128507917310953,
+  "vHv": 0.9995609738739437,
+  "d2E_5pt": 0.999559143413838,
+  "fmax": 1.8369715522673844
+ },
+ "leakage": {
+  "TS_xtb": {
+   "nearest_scan": [
+    0.004097891998346731,
+    "scan_10"
+   ],
+   "nearest_train_rattle": [
+    0.08912916296609628,
+    "g_0045.xyz"
+   ]
+  },
+  "TS_mace": {
+   "nearest_scan": [
+    0.11114388860031627,
+    "scan_12"
+   ],
+   "nearest_train_rattle": [
+    0.12178231127672666,
+    "g_0052.xyz"
+   ]
+  },
+  "TS_delta": {
+   "nearest_scan": [
+    0.16982545052317585,
+    "scan_09"
+   ],
+   "nearest_train_rattle": [
+    0.1760079163650056,
+    "g_0046.xyz"
+   ]
+  },
+  "test_parents": [
+   2,
+   4,
+   6,
+   8,
+   11,
+   13,
+   15,
+   18
+  ],
+  "test_parents_inside_pilot_near_set": [
+   2,
+   4,
+   6,
+   8,
+   11,
+   13,
+   15,
+   18
+  ],
+  "test_parents_inside_pilot_far_set": [
+   2,
+   4,
+   6,
+   15,
+   18
+  ],
+  "min_rmsd_test_rattle_to_its_unrattled_parent": 0.07650782415034744,
+  "phaseC_manifest_parent_is_scan_index": true
+ },
+ "pilot_loss": {
+  "energy_rows": 0,
+  "hessian_rows": "upper triangle incl. diagonal, off-diagonals counted once (Frobenius would be x2)",
+  "hess_rows_near": 24696,
+  "force_rows_extra_near": 1008,
+  "force_rows_phaseC": 12648,
+  "row_weights": "force rows 1 (eV/A), Hessian rows w (eV/A^2); no per-row, per-type or per-config normalisation",
+  "ridge": 0.001,
+  "basis": "48 unscaled pair functions; ridge acts equally on all columns; 6 of 48 are unused for CH only chemistry"
+ }
+}
