@@ -1,0 +1,9 @@
+{
+ "rule": "Final pre-registered split (written before any training): held-out = parents 8-12, TS structures, and\nany structure within 0.12 A RMSD of the xTB TS; validation = parents 1,3,6,14,16; rest train.",
+ "counts": {
+  "train": 77,
+  "test_nbhd": 55,
+  "val": 43,
+  "test_ts": 1
+ }
+}

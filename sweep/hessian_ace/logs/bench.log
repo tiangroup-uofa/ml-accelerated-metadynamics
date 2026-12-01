@@ -1,0 +1,23 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with ~/.cache\mace/MACE-OFF23_small.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+{
+ "unit": "ms (median of 5)",
+ "threads": 8,
+ "cpu": 16,
+ "xTB energy+gradient (CLI, 1 process, includes startup)": 63.81209986284375,
+ "xTB Hessian (96 gradients, 12 parallel)": 1211.6372999735177,
+ "MACE energy+forces": 49.917199881747365,
+ "MACE Hessian (autodiff)": 2955.0822998862714,
+ "MACE+pair Delta_B_barrier: E+F": 51.58159998245537,
+ "pair-only Hessian Delta_B_barrier": 8.964400039985776,
+ "ACE correction only (ace_3body_EF): E+F via Julia server": 0.6216499023139477,
+ "ACE correction only (ace_3body_EF): Hessian via FD": 31.344099901616573,
+ "MACE+ACE (ace_3body_EF): E+F": 50.47999997623265,
+ "ACE correction only (ace_3body_L_EF): E+F via Julia server": 0.9806499583646655,
+ "ACE correction only (ace_3body_L_EF): Hessian via FD": 41.79589985869825,
+ "MACE+ACE (ace_3body_L_EF): E+F": 50.65239989198744,
+ "ACE correction only (ace_4body_L_EF): E+F via Julia server": 0.8679000893607736,
+ "ACE correction only (ace_4body_L_EF): Hessian via FD": 32.05089992843568,
+ "MACE+ACE (ace_4body_L_EF): E+F": 49.47500000707805
+}
