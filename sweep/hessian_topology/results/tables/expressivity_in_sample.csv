@@ -1,0 +1,7 @@
+basis,hess_rmse,lowest,overlap,n_imag
+pair,0.422,-292.9,0.977,2
+ace_2body,0.379,-299.3,0.985,2
+ace_3body,0.137,-378.0,0.996,1
+ace_4body,0.137,-371.8,0.998,1
+ace_3body_L,0.097,-390.4,0.999,1
+ace_4body_L,0.035,-388.4,1.0,1

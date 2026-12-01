@@ -28,6 +28,8 @@ website:
             href: p4-iterative.qmd
       - text: "Current work"
         href: current-work.qmd
+      - text: "Hessian & ACE"
+        href: hessian-ace.qmd
       - text: "Methods"
         href: methods.qmd
       - text: "Studies"

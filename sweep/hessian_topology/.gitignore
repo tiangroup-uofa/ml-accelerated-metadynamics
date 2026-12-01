@@ -1,0 +1,5 @@
+env.sh
+__pycache__/
+MEETING_UPDATE.md
+data/feat_*.npz
+data/_*
