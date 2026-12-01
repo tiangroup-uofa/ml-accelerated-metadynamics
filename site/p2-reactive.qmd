@@ -3,6 +3,14 @@ title: "Pillar 2 — Reactive chemistry"
 subtitle: "Where the two potentials diverge: a Diels–Alder benchmark from raw energetics to cross-PES transition-state validation."
 ---
 
+::: {.methodnote}
+[Erratum, 30 November 2026]{.lbl}
+The GFN2-xTB reaction energy of −57.6 kcal/mol uses a stored product geometry that is not a minimum (two imaginary modes,
+eclipsed ring). With both endpoints relaxed it is −67.8 kcal/mol. The numbers below are unchanged.
+See [Hessian & ACE](hessian-ace.qmd#sec-errata).
+:::
+
+
 ::: {.question}
 [Scientific question]{.pillar-section-label}
 Does the strong equilibrium agreement of [Pillar 1](p1-validation.qmd) survive

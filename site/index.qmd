@@ -45,6 +45,8 @@ A conservative pairwise correction, trained mostly on barrier-region data and ap
 without touching the foundation model, brings the certified saddle to 6.33 kcal/mol
 against the frozen xTB reactant geometry, or 8.23 kcal/mol against the reactant relaxed
 on the corrected model — versus 6.7 for xTB. [Pillar 3](p3-correction.qmd)
+**Update (30 Nov 2026):** that saddle is one of two, with a spurious minimum between them, so it is not the complete
+reaction barrier; see [Hessian & ACE](hessian-ace.qmd).
 :::
 
 ::: {}
@@ -142,7 +144,8 @@ barriers differ by 29–31 kcal/mol, a genuine difference between the two surfac
 [Can a lightweight correction close the gap without retraining?]{.q}
 
 [[Demonstrated]{.tag .demo} **Largely, once.** Certified saddle 6.33 (frozen xTB
-reactant) / 8.23 (model-relaxed reactant) vs xTB 6.7 kcal/mol.]{.hit}
+reactant) / 8.23 (model-relaxed reactant) vs xTB 6.7 kcal/mol; later found to be one of two saddles
+([Hessian & ACE](hessian-ace.qmd)).]{.hit}
 :::
 
 ::: {.pillar-card}

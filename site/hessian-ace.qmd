@@ -1,0 +1,232 @@
+---
+title: "Hessian-Informed Delta Learning and Reaction Topology"
+subtitle: "Adding a correction that fixes energies and forces can still give the wrong reaction. This page shows where, with what evidence, and what is not known."
+format:
+  html:
+    toc-depth: 2
+    include-after-body:
+      - _hessian_ace_data.html
+      - _hessian_ace_viz.html
+---
+
+::: {.hero-status .stacked}
+<span>[Completed]{.tag .demo} pilot audit, saddle searches, mode comparison</span>
+<span>[Preliminary]{.tag .wip} linear ACE with a held-out transition-state region</span>
+<span>[Negative]{.tag .neg} Hessian labels have not repaired the topology</span>
+<span>[Pending]{.tag .open} any comparison with DFT</span>
+:::
+
+::: {.scope}
+[Reference]{.lbl}
+Everything here compares with **GFN2-xTB**, with **MACE-OFF23 small** frozen as the baseline. xTB is the chosen
+reference, not the truth: for this reaction it underestimates the barrier. "Closer to xTB" never means "more accurate".
+All barriers are potential-energy barriers, not free energies.
+:::
+
+::: {.question}
+[Scientific question]{.pillar-section-label}
+If a cheap correction makes a machine-learned potential match energies and forces, does it also keep the right
+transition state, the right bond-forming mode, and the right connection from reactant to product? If not, do
+Hessian labels or a more expressive linear basis help?
+:::
+
+## Why energies and forces may not be enough {#sec-why}
+
+A transition state is defined by curvature. Its Hessian has exactly one negative eigenvalue, and that eigenvector
+points along the reaction. A fit can be accurate on average and still put the wrong curvature in the one direction
+that matters. Even correct local curvature does not guarantee the right **topology**: which minima exist, how many
+saddles lie between them, and which saddle joins which minima. Local derivative error and reaction topology are
+different questions, so we measure them separately.
+
+Hessian-supervised residual learning adds second derivatives to the training targets. Following a suggestion by
+Dr. Tian, we also replaced the pairwise correction with a **linear Atomic Cluster Expansion**
+([Kovács et al. 2021](https://doi.org/10.1021/acs.jctc.1c00647)), which adds angular and many-body terms while staying
+linear in its coefficients, so energies, forces and Hessians all enter one least-squares problem.
+
+::: {.pipeline}
+::: {.step}
+**Atomic geometry**
+16 atoms, butadiene + ethylene
+:::
+
+[→]{.arrow}
+
+::: {.step}
+**Frozen MACE + linear correction**
+E~MACE~(R) + Σ c~k~ B~k~(R)
+:::
+
+[→]{.arrow}
+
+::: {.step .ref}
+**One corrected energy**
+a single scalar function E(R)
+:::
+
+[→]{.arrow}
+
+::: {.step}
+**Forces and Hessian**
+F = −∇E, H = ∇²E
+:::
+:::
+
+Forces and Hessians are always derivatives of the same energy. Nothing predicts a Hessian separately.
+
+## How we got here {#sec-timeline}
+
+| When | Step | Status |
+|---|---|---|
+| July 2026 | [Diels–Alder benchmark](04-diels-alder.qmd): xTB saddle at 2.315 Å, −394 cm⁻¹ | [Completed]{.tag .demo} |
+| July–Aug 2026 | [Pairwise Delta correction](08-corrections.qmd) of MACE toward xTB | [Completed]{.tag .demo}, barrier later reinterpreted |
+| 30 Nov 2026 | Hessian pilot: force accuracy without the right curvature | [Corrected]{.tag .wip}, see [errata](#sec-errata) |
+| 30 Nov 2026 | Audit of the near-linear raw-MACE displacement curve: a real gradient, not a bug | [Completed]{.tag .demo} |
+| 30 Nov 2026 | Group discussion: compare saddle positions and modes; try linear ACE | — |
+| 30 Nov 2026 | Saddle searches and eigenmode matching; spurious intermediate found | [Completed]{.tag .demo} |
+| 30 Nov 2026 | Linear ACE with the transition-state region held out | [Preliminary]{.tag .wip} |
+| 30 Nov – 1 Dec 2026 | Independent verification of the topology (Sella, IRC-type descent, NEB) | see [below](#sec-topology) |
+
+## Reaction energy profiles {#sec-profile}
+
+**Fixed geometries.** Every point is a single-point energy on the same 19 xTB-relaxed scan frames. Nothing is
+relaxed on the model being shown, so this is not a reaction path for any model except (approximately) xTB.
+
+::: {#hx-profile}
+:::
+
+::: {.cap}
+Fixed-geometry scan, relative to the 3.30 Å frame. Use the buttons to toggle models.
+[Download the numbers](assets/hessian_ace/fixed_scan_profile.csv).
+:::
+
+**Optimised paths.** Each model's own CI-NEB path from its reactant complex to its product, with its own stationary
+points. A circle between the reactant and product basins is an extra minimum that xTB does not have.
+
+::: {#hx-neb}
+:::
+
+::: {.cap}
+Optimised band and stationary points of each model, from the independent verification. Dashed bands did not reach the
+force tolerance and are diagnostic only.
+:::
+
+## Hessian eigenmodes {#sec-modes}
+
+Two geometries answer different questions. **At the fixed xTB transition state**, all models are compared on one
+structure; it is not a stationary point for MACE or any correction, so this compares local surfaces. **At each model's own
+saddle**, modes are compared where each model has its own transition state.
+
+::: {#hx-spectra}
+:::
+
+::: {.cap}
+All 42 vibrational modes; negative means imaginary. "Matched" pairs modes by eigenvector overlap, not by order.
+[Summary table](assets/hessian_ace/modes_at_xtb_TS.csv).
+:::
+
+::: {#hx-heat}
+:::
+
+::: {.cap}
+Absolute cosine between mass-weighted eigenvectors at the fixed xTB transition state. A clean diagonal means the modes
+correspond one to one.
+:::
+
+{{< include _hessian_ace_modes_table.md >}}
+
+## Where the saddles are {#sec-ts}
+
+::: {#hx-ts}
+:::
+
+::: {.cap}
+Optimised saddles only, aligned to the xTB transition state (symmetry-equivalent images allowed), in the plane that
+captures most of the displacement between the pilot models' saddles. Hover for the fraction each point and mode has inside
+the plane. ACE saddles are projected into this plane but do not define it. [Table](assets/hessian_ace/saddles.csv).
+:::
+
+## Can the correction represent the Hessian at all? {#sec-express}
+
+::: {#hx-express}
+:::
+
+::: {.cap}
+**In-sample capacity only.** Each basis is fitted to the xTB transition-state Hessian alone and evaluated on that same
+Hessian. This measures what the form can represent, not whether it generalises. [Table](assets/hessian_ace/expressivity_in_sample.csv).
+:::
+
+## What happens as Hessian labels are weighted more {#sec-ablation}
+
+The training set excludes the whole transition-state region (parents with forming bonds 2.12–2.52 Å). For each
+Hessian weight the ridge is chosen on validation data.
+
+::: {#hx-abl}
+:::
+
+::: {.cap}
+Dependence on the Hessian weight; nothing from the transition state is used to choose anything.
+[Table](assets/hessian_ace/ablation.csv). With Hessian labels, validation Hessian error falls; held-out force error near
+the transition state rises at large weights. Saddle-search outcomes for these fits are in the next section.
+:::
+
+## Reaction topology {#sec-topology}
+
+{{< include _hessian_ace_topology.md >}}
+
+::: {#hx-graphs}
+:::
+
+::: {.cap}
+Stationary-point graphs. R, P: reactant complex and product basins; Is, Ia: symmetric and one-bond intermediates (amber).
+Numbers on edges are saddle energies above the model's reactant complex (kcal/mol). Solid: both downhill methods agree on
+the end points; dashed: they differ. A missing edge means it was not found with the starts tried, not that it does not exist.
+:::
+
+## Cost {#sec-cost}
+
+{{< include _hessian_ace_cost.md >}}
+
+## Key findings so far {#sec-findings}
+
+{{< include _hessian_ace_findings.md >}}
+
+## Limitations {#sec-limits}
+
+::: {.keyresult .caution}
+[Read before quoting any number]{.lbl}
+
+- **Reference:** GFN2-xTB, not DFT. No statement here is about physical accuracy.
+- **Leakage in the first pilot:** its `near` Hessian set contained a structure 0.004 Å from the xTB transition state, and its
+  force tests shared parents with training frames. Pilot `near` results at the transition state are close to in-sample.
+- **Saddle searches are finite.** A failed or unconverged search does not prove that a stationary point does not exist.
+- **Soft reactant complexes:** different relaxed complexes differ by up to several kcal/mol, so barriers measured from them do too.
+- **Post-hoc choices:** the held-out rule was changed once before training, and a second ridge rule was added after unstable
+  surfaces were seen. Both are logged.
+- **Generality:** one reaction, one 16-atom system, one baseline size, small training sets.
+- **Projection figure:** our own quantitative construction; it is not a copy of any group sketch.
+- **Literature:** the review is incomplete, and no claim of novelty is made here.
+- **Numerics:** results can depend on optimiser settings; some large ACE fits are nearly unregularised and unstable.
+:::
+
+## Errata {#sec-errata}
+
+Earlier results are kept as they were published and corrected openly in
+[ERRATA.md](https://github.com/tiangroup-uofa/ml-accelerated-metadynamics/blob/main/sweep/hessian_ace/ERRATA.md):
+
+- The corrected-MACE saddle at **6.33 kcal/mol** (frozen xTB reactant; 8.23 model-relaxed) is real, but it is one of two
+  saddles. The second lies 10.7 kcal/mol above the model's relaxed complex, so 6.33 is **not the complete reactant → product
+  barrier**.
+- The xTB reaction energy **−57.6 kcal/mol** used a product geometry with two imaginary modes. With both endpoints relaxed it
+  is **−67.8 kcal/mol**.
+
+## Sources {.unnumbered}
+
+::: {.studylinks}
+[Saddles and ACE study](https://github.com/tiangroup-uofa/ml-accelerated-metadynamics/tree/main/sweep/hessian_ace){.primary}
+[Hessian pilot](https://github.com/tiangroup-uofa/ml-accelerated-metadynamics/tree/main/sweep/hessian_delta)
+[Topology verification](https://github.com/tiangroup-uofa/ml-accelerated-metadynamics/tree/main/sweep/hessian_topology)
+[Methods & evidence standards](methods.qmd)
+:::
+
+Kovács, D. P. et al. *J. Chem. Theory Comput.* 2021, [10.1021/acs.jctc.1c00647](https://doi.org/10.1021/acs.jctc.1c00647) ·
+[ACEpotentials.jl](https://github.com/ACEsuit/ACEpotentials.jl)

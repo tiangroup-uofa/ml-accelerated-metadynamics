@@ -25,7 +25,7 @@
     "href": "p3-correction.html",
     "title": "Pillar 3 — Post-training correction",
     "section": "",
-    "text": "Scientific question Can a lightweight post-training correction adapt a pretrained MACE toward a chosen reference, without fine-tuning the foundation model?"
+    "text": "Erratum, 30 November 2026 The corrected-MACE saddle reported here as 6.33 kcal/mol (8.23 from the model-relaxed reactant) is a certified saddle on that surface, but a later search found a second, higher one (10.7 kcal/mol above the model-relaxed reactant complex) with a spurious minimum between them. 6.33 is therefore not the complete reactant → product barrier. The numbers below are unchanged. See Hessian & ACE."
   },
   {
     "objectID": "p3-correction.html#why-we-tested-it",
@@ -130,7 +130,7 @@
     "href": "index.html#sec-answers",
     "title": "ML-Accelerated Metadynamics",
     "section": "The project in six answers",
-    "text": "The project in six answers\n\n\nWhat are we trying to do? Run enhanced sampling (metadynamics) on a machine-learned surrogate while keeping the accuracy of the quantum-chemical reference it replaces — and know, with evidence, where that substitution holds and where it does not.\n\n\nWhy pretrained MACE with enhanced sampling? Metadynamics needs long trajectories of force evaluations. A pretrained MACE model (MACE-OFF23 here) is cheap per step and scales roughly linearly, while the reference (GFN2-xTB) does not: MACE’s measured cost relative to xTB falls from 2.5× to 1.0× between 60 and 150 atoms. On equilibrium water it already reproduces the reference. Pillar 1\n\n\nWhat did the Diels–Alder benchmark reveal? Force directions agree closely along the reaction path (mean cosine 0.982) and the two potentials place the transition state in the same region — but they describe a materially different reactive surface: MACE’s barrier is 35.8–37.2 kcal/mol depending on the estimator, against 6.7 for xTB. The difference is concentrated at the transition state and survives every methodological control. Pillar 2\n\n\nWhat did targeted correction accomplish? A conservative pairwise correction, trained mostly on barrier-region data and applied without touching the foundation model, brings the certified saddle to 6.33 kcal/mol against the frozen xTB reactant geometry, or 8.23 kcal/mol against the reactant relaxed on the corrected model — versus 6.7 for xTB. Pillar 3\n\n\nWhat failed or remains unresolved? Repeating the correction with more targeted reference data did not keep improving it: the scan barrier degraded from 9.87 to 13.91 kcal/mol over 42 extra reference calculations. Handing corrected-model saddles to the reference optimizer reached the reference transition state in only 3 of 6 cases, and no tested descriptor predicted which. Pillar 4\n\n\nWhat are we testing next? Whether the newer MACE-OMOL and MACE-POLAR foundation models give a useful surface for a catalytic reaction — the Sn-β-catalysed glucose C2→C1 hydride transfer. On a reconstructed cluster both find a certified hydride-transfer saddle, but they disagree on the barrier by about 36–41 kJ/mol. Which is closer to DFT is not yet known: the Gaussian reference calculations have not arrived. Current work"
+    "text": "The project in six answers\n\n\nWhat are we trying to do? Run enhanced sampling (metadynamics) on a machine-learned surrogate while keeping the accuracy of the quantum-chemical reference it replaces — and know, with evidence, where that substitution holds and where it does not.\n\n\nWhy pretrained MACE with enhanced sampling? Metadynamics needs long trajectories of force evaluations. A pretrained MACE model (MACE-OFF23 here) is cheap per step and scales roughly linearly, while the reference (GFN2-xTB) does not: MACE’s measured cost relative to xTB falls from 2.5× to 1.0× between 60 and 150 atoms. On equilibrium water it already reproduces the reference. Pillar 1\n\n\nWhat did the Diels–Alder benchmark reveal? Force directions agree closely along the reaction path (mean cosine 0.982) and the two potentials place the transition state in the same region — but they describe a materially different reactive surface: MACE’s barrier is 35.8–37.2 kcal/mol depending on the estimator, against 6.7 for xTB. The difference is concentrated at the transition state and survives every methodological control. Pillar 2\n\n\nWhat did targeted correction accomplish? A conservative pairwise correction, trained mostly on barrier-region data and applied without touching the foundation model, brings the certified saddle to 6.33 kcal/mol against the frozen xTB reactant geometry, or 8.23 kcal/mol against the reactant relaxed on the corrected model — versus 6.7 for xTB. Pillar 3 Update (30 Nov 2026): that saddle is one of two, with a spurious minimum between them, so it is not the complete reaction barrier; see Hessian & ACE.\n\n\nWhat failed or remains unresolved? Repeating the correction with more targeted reference data did not keep improving it: the scan barrier degraded from 9.87 to 13.91 kcal/mol over 42 extra reference calculations. Handing corrected-model saddles to the reference optimizer reached the reference transition state in only 3 of 6 cases, and no tested descriptor predicted which. Pillar 4\n\n\nWhat are we testing next? Whether the newer MACE-OMOL and MACE-POLAR foundation models give a useful surface for a catalytic reaction — the Sn-β-catalysed glucose C2→C1 hydride transfer. On a reconstructed cluster both find a certified hydride-transfer saddle, but they disagree on the barrier by about 36–41 kJ/mol. Which is closer to DFT is not yet known: the Gaussian reference calculations have not arrived. Current work"
   },
   {
     "objectID": "index.html#sec-pipeline",
@@ -144,7 +144,7 @@
     "href": "index.html#sec-findings",
     "title": "ML-Accelerated Metadynamics",
     "section": "Findings",
-    "text": "Findings\nEach pillar is a 2–4 minute read. The detailed Studies remain the source of truth for methodology, full tables, and controls; the Methods page defines every estimator used below.\n\n\nPILLAR 1\n\nEquilibrium validation\nDoes off-the-shelf MACE-OFF23 reproduce GFN2-xTB for equilibrium water?\nDemonstrated Yes. Forces correlate at r = 0.991–0.992 and MD reproduces the O–O structure.\n\n\n\nPILLAR 2\n\nReactive benchmark\nDoes that agreement survive bond-forming chemistry?\nDemonstrated Only partly. Force directions and TS region agree; barriers differ by 29–31 kcal/mol, a genuine difference between the two surfaces.\n\n\n\nPILLAR 3\n\nTargeted correction\nCan a lightweight correction close the gap without retraining?\nDemonstrated Largely, once. Certified saddle 6.33 (frozen xTB reactant) / 8.23 (model-relaxed reactant) vs xTB 6.7 kcal/mol.\n\n\n\nPILLAR 4\n\nIteration and handoff\nDoes more targeted data, or handing off to the reference, keep improving it?\nNegative result No. Iteration 0 stayed the best model; only 3 of 6 handoffs reached the reference TS.\n\n\n\nCURRENT WORK\n\nSn-β glucose hydride transfer\nCan MACE-OMOL / MACE-POLAR give a useful starting surface for a catalytic reaction?\nWork in progress OMOL and POLAR saddles certified on a reconstructed cluster; barriers differ by about 36–41 kJ/mol; accuracy against DFT pending."
+    "text": "Findings\nEach pillar is a 2–4 minute read. The detailed Studies remain the source of truth for methodology, full tables, and controls; the Methods page defines every estimator used below.\n\n\nPILLAR 1\n\nEquilibrium validation\nDoes off-the-shelf MACE-OFF23 reproduce GFN2-xTB for equilibrium water?\nDemonstrated Yes. Forces correlate at r = 0.991–0.992 and MD reproduces the O–O structure.\n\n\n\nPILLAR 2\n\nReactive benchmark\nDoes that agreement survive bond-forming chemistry?\nDemonstrated Only partly. Force directions and TS region agree; barriers differ by 29–31 kcal/mol, a genuine difference between the two surfaces.\n\n\n\nPILLAR 3\n\nTargeted correction\nCan a lightweight correction close the gap without retraining?\nDemonstrated Largely, once. Certified saddle 6.33 (frozen xTB reactant) / 8.23 (model-relaxed reactant) vs xTB 6.7 kcal/mol; later found to be one of two saddles (Hessian & ACE).\n\n\n\nPILLAR 4\n\nIteration and handoff\nDoes more targeted data, or handing off to the reference, keep improving it?\nNegative result No. Iteration 0 stayed the best model; only 3 of 6 handoffs reached the reference TS.\n\n\n\nCURRENT WORK\n\nSn-β glucose hydride transfer\nCan MACE-OMOL / MACE-POLAR give a useful starting surface for a catalytic reaction?\nWork in progress OMOL and POLAR saddles certified on a reconstructed cluster; barriers differ by about 36–41 kJ/mol; accuracy against DFT pending."
   },
   {
     "objectID": "index.html#sec-numbers",
@@ -166,293 +166,6 @@
     "title": "ML-Accelerated Metadynamics",
     "section": "What we learned",
     "text": "What we learned\n\nDemonstrated A pretrained MACE model can agree closely with a reference at equilibrium and still represent a materially different reactive surface. Equilibrium validation does not license reactive use.\nDemonstrated Matching a barrier is not the same as matching a saddle: scan maxima, NEB images, and certified saddles on the same model differ by up to 3.5 kcal/mol, and the reactant reference moves the result by another 1.9 kcal/mol.\nDemonstrated Where the correction data goes matters more than how much there is — at equal budget, barrier-region data moved the barrier; generic data did not.\nInterpretation The failure of iteration is consistent with a capacity limit of a radial pairwise correction. This is a hypothesis, not a result.\nOpen question Whether a richer correction converges on the same budget — and whether the newer MACE-OMOL / MACE-POLAR models start closer for catalytic chemistry.\n\n\nReference, not ground truth GFN2-xTB is the chosen alignment target, not ground truth. This project has not established a higher-level (DFT or experimental) barrier for this reaction, so which surface is physically closer is not assessed here. Matching xTB is reference-matching, never “improved accuracy”."
-  },
-  {
-    "objectID": "09-handoff.html",
-    "href": "09-handoff.html",
-    "title": "Study 09 — Reference handoff: cost and diagnostics",
-    "section": "",
-    "text": "Scientific question Given the Phase C corrected model and the iterative loop of Pillar 4, does handing a corrected-model saddle to Sella on the GFN2-xTB surface reduce the reference cost of reaching the verified xTB transition state — and is there an observable that says when to hand off?\nTwo linked experiments (Aug 21), both negative. Full write-ups: handoff benchmark · handoff diagnostics. All numbers below are read from sweep/corrections/aug21_handoff/results.json and sweep/corrections/aug21_diagnostics/*.json."
-  },
-  {
-    "objectID": "09-handoff.html#sec-method",
-    "href": "09-handoff.html#sec-method",
-    "title": "Study 09 — Reference handoff: cost and diagnostics",
-    "section": "Method",
-    "text": "Method\n\nSame settings for every case: Sella, Cartesian coordinates, order = 1, fmax = 1e−4 eV/Å, 500 steps, on GFN2-xTB (electronic temperature 1000 K, 500 SCF iterations), run with sella 2.5.0 — the version used in Phase 2.\nCost metric: genuine Calculator.calculate() calls counted inside the xTB calculator (one call = one SCF giving energy and forces). Sella’s nsteps undercounts by 1.0–2.0× in these runs and is kept only as a cross-check.\nAccounting: candidate n has a prior adaptive cost of 7n reference calls from the loop. The 106 Phase C training references are a separate sunk cost. Hessian certification (96 calls per case) is excluded from every case alike.\nBaseline: the xTB-only route — a sequential relaxed scan from the reactant, then Sella from the scan maximum.\nControl: an IDPP-interpolated guess, which costs no reference calls to produce."
-  },
-  {
-    "objectID": "09-handoff.html#sec-cost",
-    "href": "09-handoff.html#sec-cost",
-    "title": "Study 09 — Reference handoff: cost and diagnostics",
-    "section": "Benchmark — cost to reach the xTB TS",
-    "text": "Benchmark — cost to reach the xTB TS\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncase\nstart\nprior refs\nhandoff calls\ntotal\nreached TS\nforming C–C\nbarrier\n\n\n\n\nbaseline scan + Sella\nxTB scan maximum\n547 (scan)\n35\n582\nyes\n2.3153 Å\n6.71\n\n\niter00\ncorrected-MACE saddle\n0\n97\n97\nyes\n2.3153 Å\n6.71\n\n\niter01\ncorrected-MACE saddle\n7\n43\n50\nyes\n2.3153 Å\n6.71\n\n\niter02\ncorrected-MACE saddle\n14\n520\n534\nno\n2.3153 Å\n6.71\n\n\niter03\nscan-max fallback\n21\n431\n452\nno\n3.7378 Å\n−0.20\n\n\niter04\ncorrected-MACE saddle\n28\n506\n534\nno\n2.3153 Å\n6.71\n\n\niter05\nscan-max fallback\n35\n69\n104\nyes\n2.3153 Å\n6.71\n\n\nIDPP control\ninterpolation\n0\n75\n75\nyes\n2.3153 Å\n6.71\n\n\n\n\n\n\n\nTotal marginal xTB cost by handoff iteration. Crosses are failed handoffs; the horizontal lines are the xTB-only baseline (582) and the IDPP control (75).\n\n\n\n\n\nHandoff calls alone, excluding the cost of producing each starting point.\n\n\n\nKey result — negative Only 3 of 6 handoffs reached the TS, with no trend in iteration number (successful totals 97, 50, 104 at n = 0, 1, 5; failures at n = 2, 3, 4). The baseline’s cost is dominated by its scan (547 of 582 calls), and a zero-cost IDPP guess reaches the same TS in 75 calls. Measured against that cheapest working alternative, only one handoff (iteration 1, 50 calls) is cheaper, and nothing identified it in advance.\n\n\nWhat “failed” means here Iterations 2 and 4 reach the right structure — forming C–C 2.3153 Å, 0.0016 Å RMSD from the xTB TS, 6.71 kcal/mol — but never tighten below the pre-registered fmax = 1e−4 within 500 steps (they reach 1e−3 in 45 and 54 steps, like the successes). Iteration 3 is the only genuine wrong-basin failure: it converges to a reactant-basin stationary point (forming C–C 3.74 Å, −0.20 kcal/mol, reaction-mode overlap 5e−5). The threshold was not loosened after the fact; this is reported as threshold sensitivity, not a redefinition of the result.\n\nEvery successful run lands on the same structure: forming C–C 2.3153 Å, 6.71 kcal/mol, principal imaginary mode −393.4 cm⁻¹ — the verified xTB TS (2.315 Å, 6.7 kcal/mol, −394 cm⁻¹)."
-  },
-  {
-    "objectID": "09-handoff.html#sec-diagnostics",
-    "href": "09-handoff.html#sec-diagnostics",
-    "title": "Study 09 — Reference handoff: cost and diagnostics",
-    "section": "Diagnostics — is there a handoff signal?",
-    "text": "Diagnostics — is there a handoff signal?\nThe follow-up (777 further xTB evaluations) measured reproducibility, 14 descriptors of every starting geometry, and near-identical starting points.\n\nReproducibility\n\n\n\ncase\ncalls in 3 replicates\noutcome\n\n\n\n\niter01\n44, 44, 44\nreached the TS in all three\n\n\niter02\n519, 519, 519\ndid not converge in all three\n\n\niter03\n2079, 1351, 1934\nfailed in all three, by different routes\n\n\n\nThe qualitative outcome reproduces. iter03 dissociates the complex in every replicate (final forming C–C 4.03 / 4.92 / 5.21 Å) but along a different path each time: on a flat, dissociative surface, bit-level differences in xTB’s threaded SCF are amplified. Its cost should be read as “large and unstable”, not as one number.\n\n\nNear-twin starting geometries\n\n\n\n\n\n\n\n\n\n\npair\nKabsch RMSD between them\nmedian descriptor difference\noutcomes\ncost ratio\n\n\n\n\niter01 vs iter04\n0.0217 Å\n9.5%\n43 calls (reached) vs 506 (failed)\n11.8×\n\n\niter05 vs iter03\n0.0068 Å\n2.5%\n69 calls (reached) vs 431 (failed)\n6.2×\n\n\n\n\n\n\nLeft: xTB residual force at the handoff geometry against outcome. Right: the two near-twin pairs, descriptor by descriptor.\n\n\n\nKey result — negative No tested pre-handoff descriptor predicts success. Starting geometries 0.007 Å apart, with descriptors matching to 2.5%, have opposite outcomes. The intuitive rule is wrong: the IDPP start has the largest xTB residual force (4.99 eV/Å) and succeeds; iter03 (0.46) and iter02 (0.69) have small residual forces and fail.\n\n\nDemonstrated Within these seven cases, no single starting-state descriptor separates success from failure, and two near-twin pairs diverge.\nInterpretation At the resolution that separates real candidates, the outcome does not behave as a smooth function of the starting state, so a pre-handoff criterion may be the wrong shape of solution.\nOpen question A run-time guard — abort if the forming C–C leaves 1.5–3.0 Å, or if fmax has not reached 1e−3 within ~60 steps — would have caught every expensive case here, but has not been tested prospectively. Testing any pre-handoff rule would need on the order of 20–30 candidates, ideally from more than one reaction."
-  },
-  {
-    "objectID": "09-handoff.html#sec-caveats",
-    "href": "09-handoff.html#sec-caveats",
-    "title": "Study 09 — Reference handoff: cost and diagnostics",
-    "section": "Caveats",
-    "text": "Caveats\n\nOne reaction, one system, one correction family.\nThe 547-call scan cost depends on the sequential relaxed-scan protocol chosen.\nStrict Hessian certification is unreliable on the xTB surface here. Identical structures (same forming distance, barrier, and −393.4 cm⁻¹ principal mode) intermittently show 1–3 imaginary modes because soft reactant-side van der Waals modes sit near the 50 cm⁻¹ cutoff. The benchmark therefore reports reached the reference saddle (structure and principal-mode identity) separately from strict Hessian cleanliness.\nThis is not active learning: the loop used a fixed, hand-specified query rule with no acquisition function or uncertainty estimate.\nA prediction made before the experiment — that the IDPP control would fail — was wrong."
-  },
-  {
-    "objectID": "09-handoff.html#related",
-    "href": "09-handoff.html#related",
-    "title": "Study 09 — Reference handoff: cost and diagnostics",
-    "section": "Related",
-    "text": "Related\n\nPillar 4 — iterative correction and handoff Study 08 — the iterative loop Methods — what counts as a transition state"
-  },
-  {
-    "objectID": "07-cv-design.html",
-    "href": "07-cv-design.html",
-    "title": "Study 07 — Collective-variable scoping",
-    "section": "",
-    "text": "Metadynamics needs collective variables to bias along. We compute a battery of seven candidate CVs on trajectories spanning the distinct states (stable droplet, fragmenting droplet, big droplet, drifting cluster, monomer dissociation) and ask which are informative, non-redundant, and capture the processes we care about."
-  },
-  {
-    "objectID": "07-cv-design.html#what-separates-the-states",
-    "href": "07-cv-design.html#what-separates-the-states",
-    "title": "Study 07 — Collective-variable scoping",
-    "section": "What separates the states",
-    "text": "What separates the states\nBetween/within-state variance ratio (higher = more discriminating):\n\n\n\nCV\nseparation\ndefined on\n\n\n\n\ncoord_OO (O–O coordination)\n50.9\nall\n\n\nn_hbond_pm (angular H-bonds/mol)\n12.6\nall\n\n\nasphericity\n4.9\ndroplets\n\n\nq_tet (tetrahedral order)\n1.4\ndroplets\n\n\nmax_OO\n1.0\nall\n\n\nRg\n1.0\nall\n\n\nmax_OH\n0.8\nall\n\n\n\nO–O coordination and the angular H-bond count separate the states best. max_OH scores low only because a single state dissociates — but it’s the only CV that fires there, so it’s an essential orthogonal chemical coordinate."
-  },
-  {
-    "objectID": "07-cv-design.html#the-7-cvs-collapse-to-3-directions",
-    "href": "07-cv-design.html#the-7-cvs-collapse-to-3-directions",
-    "title": "Study 07 — Collective-variable scoping",
-    "section": "The 7 CVs collapse to ~3 directions",
-    "text": "The 7 CVs collapse to ~3 directions\nRedundant families (|r| &gt; 0.9): Rg ≈ max_OO (size); coord_OO ≈ n_hbond_pm ≈ −asphericity (network integrity). PCA: PC1 (43%) = network integrity, PC2 (30%) = size + dissociation — 73% in two components, and the states separate cleanly in that plane.\n\n\n\nStates in CV space: droplets cluster at high network integrity (left); the drifting cluster traces a path across as its network breaks; the dissociating monomer splits off along the O–H axis.\n\n\n\n\n\nCV correlation — the redundancy structure (size family, network family)."
-  },
-  {
-    "objectID": "07-cv-design.html#recommended-cv-set-minimal-non-redundant",
-    "href": "07-cv-design.html#recommended-cv-set-minimal-non-redundant",
-    "title": "Study 07 — Collective-variable scoping",
-    "section": "Recommended CV set (minimal, non-redundant)",
-    "text": "Recommended CV set (minimal, non-redundant)\n\nNetwork integrity — mean O–O coordination or angular H-bond count (pick one).\nSize / spread — Rg (or max_OO).\nChemistry — max_OH + a per-oxygen O–H coordination for proton transfer.\n\n\n\n\n\n\n\nImportantCaveat & next step\n\n\n\nThis separates different systems, so some discriminating power reflects size, not slow dynamics within one droplet. For choosing what to bias, the sharper question — which CV captures the slow reorganization within a single droplet — needs a time-lagged analysis (TICA / VAMP) or a learned CV on one system’s trajectory. That’s the next step, on top of this physically-motivated shortlist.\n\n\nFull findings — FINDINGS_cv_design.md →"
-  },
-  {
-    "objectID": "05-mace.html",
-    "href": "05-mace.html",
-    "title": "Study 05 — MACE-OFF23 surrogate",
-    "section": "",
-    "text": "The main direction: can a machine-learned potential carry the workflow to larger systems? We compare MACE-OFF23 (DFT-trained, ωB97M-D3BJ) against GFN2-xTB — first on static forces/energies, then in actual MD."
-  },
-  {
-    "objectID": "05-mace.html#static-forces-energies-track-closely",
-    "href": "05-mace.html#static-forces-energies-track-closely",
-    "title": "Study 05 — MACE-OFF23 surrogate",
-    "section": "Static: forces & energies track closely",
-    "text": "Static: forces & energies track closely\nOn the droplet trajectories, force components correlate at r ≈ 0.99 and relative energies agree to ~2–3 meV/atom. And the scaling is the prize: MACE is ~linear while xTB is ~O(N³), so MACE’s relative cost falls across the size ladder — by 150 atoms they are equal, and beyond that the MLIP wins.\n\n\n\nn\natoms\nforce r\nforce RMSE\nrel-E\nMACE cost vs xTB\n\n\n\n\n20\n60\n0.992\n0.185 eV/Å\n3.3 meV/atom\n2.5×\n\n\n30\n90\n0.992\n0.190 eV/Å\n2.5 meV/atom\n1.6×\n\n\n50\n150\n0.991\n0.198 eV/Å\n2.3 meV/atom\n1.0×\n\n\n\n\n\n\nForce parity (left) — tight along the diagonal, r ≈ 0.99. Relative energies (right) track frame-by-frame."
-  },
-  {
-    "objectID": "05-mace.html#dynamics-same-droplet-structure-in-md",
-    "href": "05-mace.html#dynamics-same-droplet-structure-in-md",
-    "title": "Study 05 — MACE-OFF23 surrogate",
-    "section": "Dynamics: same droplet structure in MD",
-    "text": "Dynamics: same droplet structure in MD\nRunning unbiased NVT MD with each potential, MACE-OFF23 reproduces the droplet structure, not just static forces — the go-ahead for MACE-driven sampling.\n\n\n\n\nO–O 1st peak\nR_g\nmean coordination\ncondensed?\n\n\n\n\nGFN2-xTB\n2.83 Å\n3.78 ± 0.07 Å\n4.01\nyes\n\n\nMACE-OFF23\n2.83 Å\n3.85 ± 0.05 Å\n3.72\nyes\n\n\n\n\n\n\nO–O pair distribution (left) is essentially identical — same H-bond peak at 2.83 Å; droplet-size distributions (right) overlap.\n\n\n\n\n\n\n\n\nNoteOff-the-shelf, no fine-tuning\n\n\n\nMACE-OFF23 is DFT-trained, not fit to xTB — so this is two independent methods agreeing, and where they differ MACE is presumably the more accurate one. Fine-tuning would be the lever only if we later want it matched to a specific reference.\n\n\n\n\n\n\n\n\nNoteThroughput — resolved\n\n\n\nAn early MD run looked slow (~2817 ms/step) but that was CPU contention (it ran during large downloads), not a real cost. Clean benchmark: ~37 ms/step (float32, 4 threads) — on par with xTB at n=20, and faster than O(N³) xTB beyond ~n=50. MACE MD / metadynamics is viable; no config blocker remains."
-  },
-  {
-    "objectID": "05-mace.html#next",
-    "href": "05-mace.html#next",
-    "title": "Study 05 — MACE-OFF23 surrogate",
-    "section": "Next",
-    "text": "Next\n\nExtend the size ladder past n=50 (n=100, 200) to confirm MACE overtakes xTB.\nMACE-driven metadynamics (ASE/PLUMED) — which unlocks biasing along proper collective variables. Which CV is the open question: coordination numbers, per-O O–H (proton transfer), tetrahedral order, or a learned CV.\n\nStatic findings — FINDINGS_mace.md → · MD findings — FINDINGS_mace_md.md →"
-  },
-  {
-    "objectID": "03-droplets.html",
-    "href": "03-droplets.html",
-    "title": "Study 03 — Large vacuum droplets",
-    "section": "",
-    "text": "Scaling the free clusters up, every size holds together as a single droplet at low bias: stable radius of gyration, zero molecules evaporated, all O–H intact — the opposite of the tiny n=2–4 clusters, and with GFN2 retained (no periodic box needed).\n\n\n\nn\nR_g start → end\nfraction in droplet\nevaporated\nO–H\n\n\n\n\n20\n3.61 → 3.96 Å\n1.00\n0\nintact\n\n\n30\n4.45 → 4.18 Å\n1.00\n0\nintact\n\n\n50\n4.99 → 4.95 Å\n1.00\n0\nintact\n\n\n\n\n\n\nRadius of gyration stays flat and no molecule evaporates, all three sizes (low bias)."
-  },
-  {
-    "objectID": "03-droplets.html#size-suppresses-evaporation",
-    "href": "03-droplets.html#size-suppresses-evaporation",
-    "title": "Study 03 — Large vacuum droplets",
-    "section": "",
-    "text": "Scaling the free clusters up, every size holds together as a single droplet at low bias: stable radius of gyration, zero molecules evaporated, all O–H intact — the opposite of the tiny n=2–4 clusters, and with GFN2 retained (no periodic box needed).\n\n\n\nn\nR_g start → end\nfraction in droplet\nevaporated\nO–H\n\n\n\n\n20\n3.61 → 3.96 Å\n1.00\n0\nintact\n\n\n30\n4.45 → 4.18 Å\n1.00\n0\nintact\n\n\n50\n4.99 → 4.95 Å\n1.00\n0\nintact\n\n\n\n\n\n\nRadius of gyration stays flat and no molecule evaporates, all three sizes (low bias)."
-  },
-  {
-    "objectID": "03-droplets.html#and-reveals-a-bias-scaling-artifact",
-    "href": "03-droplets.html#and-reveals-a-bias-scaling-artifact",
-    "title": "Study 03 — Large vacuum droplets",
-    "section": "…and reveals a bias-scaling artifact",
-    "text": "…and reveals a bias-scaling artifact\nRaising kpush from 0.008 → 0.05 at n = 30 barely perturbs the droplet. That is not intrinsic robustness: the bias is a function of global RMSD spread over all degrees of freedom, so the same nominal kpush is far gentler on a 90-atom droplet than on a dimer.\n\n\n\n\n\n\nImportantImplication\n\n\n\nA single kpush number does not transfer across system sizes. This is the empirical case for a size-normalized (per-molecule / per-atom) bias.\n\n\nFull findings — FINDINGS_large.md →"
-  },
-  {
-    "objectID": "01-sweep.html",
-    "href": "01-sweep.html",
-    "title": "Study 01 — Bias × size",
-    "section": "",
-    "text": "Sweeping bias strength kpush against cluster size shows the RMSD bias preferentially rips whatever bond is weakest. A lone water resists and only dissociates at high bias — it has to break a covalent O–H (~5 eV). Hydrogen-bonded clusters come apart even at the lowest bias, because the intermolecular H-bond (~0.2 eV) snaps first. The tetramer is the most robust, held by more H-bonds.\n\n\n\nFraction of the 20 ps run each cluster stayed intact (one fragment, all O–H present). Reading across a row, more bias breaks clusters sooner.\n\n\n\n\n\n\n\n\nTipTakeaway\n\n\n\nWhat breaks depends on what holds the system together: a global-RMSD bias just maximizes structural novelty, and the cheapest way to do that is to snap the weakest bond — which for clusters means evaporation, not rearrangement.\n\n\nFull findings — FINDINGS.md →"
-  },
-  {
-    "objectID": "01-sweep.html#the-bias-breaks-the-weakest-bond",
-    "href": "01-sweep.html#the-bias-breaks-the-weakest-bond",
-    "title": "Study 01 — Bias × size",
-    "section": "",
-    "text": "Sweeping bias strength kpush against cluster size shows the RMSD bias preferentially rips whatever bond is weakest. A lone water resists and only dissociates at high bias — it has to break a covalent O–H (~5 eV). Hydrogen-bonded clusters come apart even at the lowest bias, because the intermolecular H-bond (~0.2 eV) snaps first. The tetramer is the most robust, held by more H-bonds.\n\n\n\nFraction of the 20 ps run each cluster stayed intact (one fragment, all O–H present). Reading across a row, more bias breaks clusters sooner.\n\n\n\n\n\n\n\n\nTipTakeaway\n\n\n\nWhat breaks depends on what holds the system together: a global-RMSD bias just maximizes structural novelty, and the cheapest way to do that is to snap the weakest bond — which for clusters means evaporation, not rearrangement.\n\n\nFull findings — FINDINGS.md →"
-  },
-  {
-    "objectID": "02-pbc.html",
-    "href": "02-pbc.html",
-    "title": "Study 02 — Periodicity & temperature",
-    "section": "",
-    "text": "An 8-water periodic box stays condensed for the whole run (max O–O oscillates 6–7 Å, never leaves the cell) while the gas-phase cluster separates past 100 Å. Periodicity removes the evaporation channel — though it forces GFN1, since GFN2 has no PBC multipoles in this build, so gas (GFN2) and periodic (GFN1) results are not at the same level of theory.\n\n\n\nPeriodic box stays bounded (≤ 7.7 Å); the gas-phase cluster evaporates past 100 Å."
-  },
-  {
-    "objectID": "02-pbc.html#confinement-fixes-evaporation",
-    "href": "02-pbc.html#confinement-fixes-evaporation",
-    "title": "Study 02 — Periodicity & temperature",
-    "section": "",
-    "text": "An 8-water periodic box stays condensed for the whole run (max O–O oscillates 6–7 Å, never leaves the cell) while the gas-phase cluster separates past 100 Å. Periodicity removes the evaporation channel — though it forces GFN1, since GFN2 has no PBC multipoles in this build, so gas (GFN2) and periodic (GFN1) results are not at the same level of theory.\n\n\n\nPeriodic box stays bounded (≤ 7.7 Å); the gas-phase cluster evaporates past 100 Å."
-  },
-  {
-    "objectID": "02-pbc.html#a-big-oo-gap-is-drift-not-dissociation",
-    "href": "02-pbc.html#a-big-oo-gap-is-drift-not-dissociation",
-    "title": "Study 02 — Periodicity & temperature",
-    "section": "A big O–O gap is drift, not dissociation",
-    "text": "A big O–O gap is drift, not dissociation\nA complementary CV pair resolves the ambiguity: checking the intramolecular O–H shows the clusters are intact molecules drifting apart, not dissociating — only the lone water truly breaks a bond. Higher temperature just makes intact molecules escape faster (max O–O 81 → 143 Å over 200 → 350 K).\n\n\n\nGas trimer: three intact waters drift to the corners, each keeping its two O–H bonds — drift, not dissociation.\n\n\nFull findings — FINDINGS_phase2.md →"
-  },
-  {
-    "objectID": "04-diels-alder.html",
-    "href": "04-diels-alder.html",
-    "title": "Study 04 — Diels–Alder reaction",
-    "section": "",
-    "text": "This is the detailed study behind Pillar 2 — Reactive chemistry. The pillar page carries the headline argument; this page keeps the full methodology, tables, convergence tests, and the troubleshooting that is worth recording."
-  },
-  {
-    "objectID": "04-diels-alder.html#sec-baseline",
-    "href": "04-diels-alder.html#sec-baseline",
-    "title": "Study 04 — Diels–Alder reaction",
-    "section": "1 · Baseline reaction benchmark",
-    "text": "1 · Baseline reaction benchmark\nUsing the same RMSD machinery pulled toward a product (xtb --path), the reaction runs: both new C–C σ-bonds form. But the path’s reported “barrier” (101 kcal/mol) is a biased-path artifact — the driver had to escalate the bias to connect. A relaxed concerted scan plus a Sella saddle optimization gives the real answer.\n\n\n\n\n\n\n\nQuantity\nValue\n\n\n\n\nForming C–C at TS\n2.32 Å (symmetric)\n\n\nImaginary frequency\n−394 cm⁻¹ (exactly one)\n\n\nConcerted barrier\n6.7 kcal/mol (scan and Sella agree)\n\n\nReaction energy\n−57.6 kcal/mol\n\n\nStepwise (first bond) barrier\n19.3 kcal/mol — concerted is preferred\n\n\n--path “barrier”\n101 kcal/mol — not physical\n\n\n\n\n\n\nConcerted reaction profile: barrier 6.7 kcal/mol at forming-bond distance 2.32 Å, then downhill to the product.\n\n\n\n\n\n\n\n\nTipTies back to the metadynamics theme\n\n\n\nEnhanced sampling finds that a transition is reachable, but a quantitative barrier needs a proper TS treatment — the RMSD bias alone is chemically blind. (Also: xtb has no TS optimizer — --optts is not a flag; use Sella. And read the vibspectrum file for frequencies, not the --hess stdout.)\n\n\nFull findings — FINDINGS_diels_alder.md →"
-  },
-  {
-    "objectID": "04-diels-alder.html#sec-mechanism",
-    "href": "04-diels-alder.html#sec-mechanism",
-    "title": "Study 04 — Diels–Alder reaction",
-    "section": "2 · Mechanism and energetics",
-    "text": "2 · Mechanism and energetics\nDoes the MACE-OFF23 surrogate get reaction energetics right with no fine-tuning? xTB has a built-in path search; MACE doesn’t, so we build the profile with a climbing-image NEB (ASE) and compare.\n\n\n\n\n\n\n\n\nquantity\nGFN2-xTB (built-in path)\nMACE-OFF23\n\n\n\n\nactivation barrier — CI-NEB highest image (13 images; band convergence not recorded)\n—\n37.20 kcal/mol\n\n\nactivation barrier — Sella saddle refined from that image\n6.7 kcal/mol (verified saddle)\n36.2 kcal/mol\n\n\nreaction energy\n−57.6 kcal/mol\n−36.1 kcal/mol\n\n\nTS forming C–C (refined saddle)\n2.32 Å\n2.03 / 1.98 Å (slightly asynchronous)\n\n\n\nBoth MACE barriers are measured from the MACE reactant relaxed with the forming bonds pinned. See the estimator glossary.\n\n\n\nMinimum energy path and energetics: MACE-OFF23 (CI-NEB) vs GFN2-xTB (built-in path).\n\n\nOutcome (2): same TS location (~2.0–2.3 Å), very different energetics. Which surface is physically closer is not assessed here: the project has not established a higher-level (DFT or experimental) reference for this reaction. The refined MACE TS is a genuine first-order saddle (one imaginary mode, −740 cm⁻¹) and slightly asynchronous — MACE makes the perfectly synchronous geometry a second-order saddle.\nBoth potentials agree the reaction is a concerted, synchronous cycloaddition — the two forming bonds contract together (b1 ≈ b2 along the whole path), with only MACE’s TS marginally asynchronous (2.03 / 1.98 Å). They differ in energetics, not mechanism.\n\n\n\nForming-bond evolution: b1 and b2 contract synchronously for both methods; MACE’s TS carries a small 0.05 Å asynchrony.\n\n\nReference, not ground truth: xTB (6.7 / −57.6 kcal/mol) is the alignment target for every later experiment, and MACE-OFF23 (35.8–37.2 / −36.1) differs from it by ~30 and ~21 kcal/mol. Neither is compared here against an established higher-level reference."
-  },
-  {
-    "objectID": "04-diels-alder.html#sec-divergence",
-    "href": "04-diels-alder.html#sec-divergence",
-    "title": "Study 04 — Diels–Alder reaction",
-    "section": "3 · Where the potentials diverge",
-    "text": "3 · Where the potentials diverge\nThe disagreement is a reactive-region effect. The energy difference ΔE = E_MACE − E_xTB is ~0 for the separated reactants, grows as the bonds form, peaks in the TS region, and leaves a persistent ~+23 kcal/mol product offset — not a constant shift.\n\n\n\nEnergy-difference profile (both potentials relaxed at each point along the reaction coordinate).\n\n\nAnd the forces: on rattled reaction-path geometries the MACE and xTB force vectors are directionally almost identical (cosine 0.98), but the magnitude gap (RMSE) spikes in the TS region — exactly where the energy difference peaks.\n\n\n\nForce RMSE and cosine similarity along the path — agreement is near-perfect in the reactant/product basins and degrades only in the TS region.\n\n\n\nRegion-wise error partition\n152 rattled path geometries partitioned into five regions by forming C–C distance, with raw MACE-vs-xTB force RMSE, cosine, and energy discrepancy per region.\n\n\n\n\n\n\n\n\n\nregion (forming C–C)\nforce RMSE (eV/Å)\ncosine\nΔE vs reactant (kcal/mol)\n\n\n\n\nreactant basin (&gt;2.9 Å)\n0.39\n0.996\n0 (ref)\n\n\npre-TS rising (2.4–2.9)\n0.43\n0.991\n8.7\n\n\nTS region (1.96–2.4)\n0.83\n0.950\n36.5\n\n\npost-TS (1.7–1.96)\n0.96\n0.964\n31.3\n\n\nproduct basin (&lt;1.7 Å)\n0.33\n0.997\n23.1\n\n\n\n\n\n\nRegion-wise MACE↔︎xTB force RMSE and cosine: near-perfect in the basins, degrading sharply through the TS / post-TS region.\n\n\n\n\n\n\n\n\nNoteCareful with the “why”\n\n\n\nThat the errors concentrate in the distorted barrier region is directly measured here. The natural explanation — that such highly distorted geometries are under-represented in the foundation model’s training distribution — is a supported hypothesis, not a demonstrated fact; this dataset shows where the error is, not why. It motivates, but does not prove, targeted data enrichment.\n\n\n\n\n\n\n\n\nNoteWhat this tells the correction framework\n\n\n\nMACE and xTB agree on geometry, mechanism, and force direction (cosine 0.98) and disagree on energy/force magnitude, localized in the bond-forming region. So a global energy shift is ruled out (ΔE is zero at the reactant); the direction-agrees / magnitude-differs signature points to a force-scaling correction, and the localization points to an environment/coordination-dependent (or delta) form. The NEB pipeline already wraps every potential in a CorrectedCalculator with these plug-in models — see Study 08."
-  },
-  {
-    "objectID": "04-diels-alder.html#sec-controls",
-    "href": "04-diels-alder.html#sec-controls",
-    "title": "Study 04 — Diels–Alder reaction",
-    "section": "4 · Methodological controls",
-    "text": "4 · Methodological controls\nThe obvious objection to the ~30 kcal/mol gap: MACE used NEB, xTB used its built-in path search, so maybe the gap is a path-method mismatch. Three controls close that off.\n\nMACE’s barrier is method-invariant\nAcross the constrained relaxed scan (36.05), the CI-NEB highest image (37.20), and the Sella saddle refined from it (36.2), MACE gives the same answer to within 1.2 kcal/mol. The CI-NEB highest image is also stable with respect to image count — 35.9 ± 1.0 kcal/mol for ≥11 NEB images (9 images is too few: the barrier collapses to ~18 and the TS drifts to 2.5 Å) — although none of these runs recorded whether the band optimization itself converged, and the 13-image band contains one collapsed image that the analysis excluded. The converged estimators are the relaxed scan and the Sella saddles.\n\n\n\nHighest-image barrier vs NEB image count: stable for ≥11 images; 9 is under-resolved. Band-optimization convergence was not recorded for these runs.\n\n\n\n\nThe xtb-python stability gate\nBefore running xTB through the same NEB driver, the backend was gated: single-points, forces, and geometry optimization are reproducible, with repeat-evaluation energy scatter of 5.08e−14 eV (machine precision), a converged optimization at fmax 0.021, and ~4.4 ms per call. The robust settings (electronic_temperature=1000, max_iterations=500, accuracy=1.0) do not perturb path energetics.\n\n\nThe standardized NEB control did not meet its criteria\nBoth potentials were run through the identical 13-image CI-NEB (k = 0.5, FIRE or NEBOptimizer, fmax 0.05, climbing image, same concerted-scan seed), with recorded convergence and physical-band checks.\n\n\n\n\n\n\n\n\n\nstandardized run\nbarrier (highest physical image)\nband optimization\nphysical band?\n\n\n\n\nMACE, NEBOptimizer\n36.5 kcal/mol\nnot converged (47 steps, final NEB force 25.5 eV/Å)\nno — collapsed image 11, one ordering inversion\n\n\nMACE, FIRE\n37.2 kcal/mol\nnot converged (800-step cap, final NEB force 1312 eV/Å)\nno — collapsed and scrambled image 11\n\n\nxTB, NEBOptimizer / FIRE\n251.6 / 241.2 kcal/mol\n—\nno — no physical path\n\n\n\nSo the control is not a converged MACE band. It is used only diagnostically: its MACE highest physical images (36.5, 37.2) agree with the converged estimators — the relaxed scan (36.05) and the Sella saddles (36.2, 35.81) — to within 1.4 kcal/mol, and nothing more is claimed for it. Why the MACE bands did not converge is not established. For xTB the band never forms a physical path, and the apparent barrier is meaningless.\n\n\n\nStandardized NEB control: the MACE highest physical image (~36–37 kcal/mol, from an unconverged band) and the xTB relaxed-scan reference, shown because the xTB band forms no physical path under the identical settings.\n\n\n\n\n\n\n\n\nImportantThe xTB failure is not a backend failure\n\n\n\nThe same xtb-python that passed the stability gate produces clean single points; the repository attributes the failure to the band optimization on xTB’s surface under these settings rather than to the backend. The valid xTB reference therefore stays the constrained relaxed scan + verified TS (6.7 kcal/mol). Because MACE’s converged estimators (relaxed scan 36.05; Sella saddles 36.2 and 35.81) agree to within 0.4 kcal/mol, the ~29 kcal/mol gap is a genuine difference between the two potential-energy surfaces — not the original path-method mismatch.\n\n\nJul 31 follow-up findings — FINDINGS_jul31.md →"
-  },
-  {
-    "objectID": "04-diels-alder.html#sec-cross-pes",
-    "href": "04-diels-alder.html#sec-cross-pes",
-    "title": "Study 04 — Diels–Alder reaction",
-    "section": "5 · Cross-PES transition-state validation",
-    "text": "5 · Cross-PES transition-state validation\nIf path search is not the explanation, the sharper question is whether the two potentials even share a transition state.\n\nGeometry verification\nAll three structures were confirmed as the exact geometries associated with the reported 6.7 kcal/mol result: C₆H₁₀ throughout, matched atom ordering, forming pairs (0,5) and (3,4). Reactant start.xyz (3.35 Å forming C–C), TS ts_opt.xyz (2.315 Å, Sella-refined and Hessian-verified), product end.xyz (1.54 Å new σ-bonds).\n\n\nIdentical frozen geometries\nEvaluating both potentials on those exact structures, with no relaxation, removes path search as a variable entirely.\n\n\n\non frozen xTB geometries\nGFN2-xTB\nMACE-OFF23\ndifference\n\n\n\n\nbarrier\n6.7 kcal/mol\n27.9 kcal/mol\n21.2\n\n\nreaction energy\n−57.6\n−36.2\n21.4\n\n\nmax atomic force at the TS\n0.00093 eV/Å\n1.84 eV/Å\n—\n\n\nforce norm at the TS\n—\n4.11 eV/Å\n—\n\n\n\n\n\n\nBoth potentials on the same three frozen xTB geometries.\n\n\nThe xTB TS is a true stationary point on xTB’s surface but carries 1.84 eV/Å of MACE force — nearly 40× a typical 0.05 eV/Å convergence threshold. It is not a stationary point on the MACE surface.\n\n\nThe MACE saddle, found from the xTB TS\nUsing the xTB TS as the initial guess for a Sella saddle search on MACE:\n\n\n\n\nGFN2-xTB saddle\nMACE saddle (Sella from the xTB TS)\n\n\n\n\nforming C–C\n2.315 Å\n1.976 / 2.031 Å (mean 2.004)\n\n\nbarrier\n6.7 kcal/mol\n35.8 kcal/mol\n\n\nimaginary modes\n1 (−394 cm⁻¹)\n1\n\n\nconvergence\n—\n66 iterations, fmax 8.0e−6 eV/Å\n\n\ndisplacement between the two saddles\n—\n0.316 Å\n\n\n\n\n\n\nLeft: the xTB TS is not stationary on MACE. Right: two distinct but nearby saddles, and every δx perturbation recovers the same one.\n\n\nThis recovered saddle agrees with the saddle refined independently from the CI-NEB image (35.81 vs 36.2 kcal/mol, each measured from its own reactant reference; 2.004 vs 2.005 Å mean forming C–C) — two different starting points converging on the same structure. (Earlier versions of this page called the 36.0 value a CI-NEB result; 36.0 is the relaxed-scan maximum, and the CI-NEB highest image is 37.20.)\n\n\nδx robustness\nDisplacing the MACE saddle along its imaginary mode and re-running Sella from each perturbed structure:\n\n\n\n\n\n\n\n\n\n\nperturbation\niterations\nfinal fmax (eV/Å)\nRMSD to reference (Å)\nbarrier (kcal/mol)\n\n\n\n\n−0.05 Å\n38\n8.9e−6\n5.0e−6\n35.806\n\n\n−0.02 Å\n30\n9.3e−6\n2.4e−6\n35.806\n\n\n+0.02 Å\n37\n8.9e−6\n1.6e−6\n35.806\n\n\n+0.05 Å\n61\n9.1e−6\n1.6e−6\n35.806\n\n\nspread\n—\n—\n&lt; 1e−5\n0.000\n\n\n\nAll four recover the same saddle. It is well isolated, not an optimizer artifact.\n\n\n\n\n\n\nNoteHessian convention\n\n\n\nThe Phase 1 Hessian was mass-unweighted, so its eigenvalue→cm⁻¹ conversion produced a non-physical magnitude. The count of imaginary modes was unaffected (mass weighting is a congruence transform and preserves the sign structure by Sylvester’s law of inertia), and no conclusion depended on the numeric value. Later work uses a properly mass-weighted Hessian, validated by reproducing xTB’s own vibspectrum value at the xTB TS: −394.1 cm⁻¹ against the reference −394, with the six translation/rotation modes cleanly separated (next-lowest −13.3 cm⁻¹)."
-  },
-  {
-    "objectID": "04-diels-alder.html#sec-interpretation",
-    "href": "04-diels-alder.html#sec-interpretation",
-    "title": "Study 04 — Diels–Alder reaction",
-    "section": "6 · Final interpretation",
-    "text": "6 · Final interpretation\nDirectly demonstrated. On identical frozen geometries the two potentials disagree by 21.2 kcal/mol on the barrier; the xTB TS is not a MACE stationary point (1.84 eV/Å); Sella from that TS converges to a genuine first-order MACE saddle 0.316 Å away at 35.8 kcal/mol, matching the independent NEB result; and that saddle is robustly recovered from ±0.05 Å perturbations with zero barrier spread.\nSupported interpretation. The two surfaces describe nearby but distinct saddle regions. The barrier disagreement is intrinsic to the potentials rather than an artifact of methodology or convergence.\nNot demonstrated. Which method is physically more accurate cannot be settled from this experiment: no higher-level (DFT or experimental) reference has been established for this reaction in the project. Nothing here establishes that the foundation model’s training set lacks these geometries, and nothing transfers automatically to other reactions.\nTwo claims that are easy to conflate stay separate: nearby TS geometry and matching TS energy are different achievements, and this system has the first without the second.\nPhase 1 complete findings — PHASE1_COMPLETE_FINDINGS.md → · NEB findings — FINDINGS_neb.md →"
-  },
-  {
-    "objectID": "06-kpush.html",
-    "href": "06-kpush.html",
-    "title": "Study 06 — kpush should scale with size",
-    "section": "",
-    "text": "xTB’s bias is a Gaussian in root-mean-square deviation, \\(V = k_\\text{push}\\,e^{-\\alpha\\,\\mathrm{RMSD}^2}\\) with \\(\\mathrm{RMSD}^2 = \\frac1N\\sum_i|x_i-x_i^\\text{ref}|^2\\). The bias force on an atom,\n\\[F_i = k_\\text{push}\\,\\alpha\\,e^{-\\alpha\\,\\mathrm{RMSD}^2}\\,\\frac{2}{N}\\,(x_i-x_i^\\text{ref}),\\]\ncarries an explicit 1/N — the same kpush pushes each atom \\(1/N\\) as hard in a bigger system. To keep the per-atom bias effect constant, kpush must scale ∝ N (per-atom; per-molecule is the same with \\(N=3\\times\\#\\text{waters}\\)).\n\n\n\nFixed kpush follows the 1/N line (diluted); N-scaled kpush holds the per-atom force constant across n=3→96 atoms."
-  },
-  {
-    "objectID": "06-kpush.html#the-law",
-    "href": "06-kpush.html#the-law",
-    "title": "Study 06 — kpush should scale with size",
-    "section": "",
-    "text": "xTB’s bias is a Gaussian in root-mean-square deviation, \\(V = k_\\text{push}\\,e^{-\\alpha\\,\\mathrm{RMSD}^2}\\) with \\(\\mathrm{RMSD}^2 = \\frac1N\\sum_i|x_i-x_i^\\text{ref}|^2\\). The bias force on an atom,\n\\[F_i = k_\\text{push}\\,\\alpha\\,e^{-\\alpha\\,\\mathrm{RMSD}^2}\\,\\frac{2}{N}\\,(x_i-x_i^\\text{ref}),\\]\ncarries an explicit 1/N — the same kpush pushes each atom \\(1/N\\) as hard in a bigger system. To keep the per-atom bias effect constant, kpush must scale ∝ N (per-atom; per-molecule is the same with \\(N=3\\times\\#\\text{waters}\\)).\n\n\n\nFixed kpush follows the 1/N line (diluted); N-scaled kpush holds the per-atom force constant across n=3→96 atoms."
-  },
-  {
-    "objectID": "06-kpush.html#empirical-confirmation",
-    "href": "06-kpush.html#empirical-confirmation",
-    "title": "Study 06 — kpush should scale with size",
-    "section": "Empirical confirmation",
-    "text": "Empirical confirmation\nThe trimer first fragments at kpush = 0.008, so the N-scaling predicts the 30-water droplet reaches the same per-atom bias at kpush ≈ 0.008 × 90/9 = 0.08. The droplet is intact up to 0.05 — and at ~0.08 it starts shedding a molecule, right on the prediction.\n\n\n\nIntact through kpush 0.05; onset of fragmentation at the N-scaled ~0.08.\n\n\n\n\n\n\n\n\nNoteCaveat\n\n\n\nThe onset is soft because size changes two things at once: it dilutes the per-atom force (1/N — corrected here) and raises cohesion (more H-bonds per interior molecule). The kpush ∝ N law fixes the first exactly; the second means a big droplet still resists a bit more than bare force-scaling predicts.\n\n\nPractical rule: set kpush per atom, kpush_eff = kpush_ref · N / N_ref, so bias strength is comparable across cluster sizes.\nFull findings — FINDINGS_kpush_scaling.md →"
-  },
-  {
-    "objectID": "08-corrections.html",
-    "href": "08-corrections.html",
-    "title": "Study 08 — Post-training corrections",
-    "section": "",
-    "text": "This is the detailed study behind Pillar 3 — Post-training correction and Pillar 4 — Iterative calibration. Those pages carry the argument; this page keeps the full tables, controls, and limitations."
-  },
-  {
-    "objectID": "08-corrections.html#sec-motivation",
-    "href": "08-corrections.html#sec-motivation",
-    "title": "Study 08 — Post-training corrections",
-    "section": "1 · Motivation",
-    "text": "1 · Motivation\nThe Diels–Alder benchmark (Study 04) showed MACE and xTB agree on force direction but differ in magnitude, localized in the reactive region. A systematic, localized residual is the kind of thing a small model can absorb. The question is whether a lightweight post-training correction — fit on paired MACE/xTB forces, with no foundation-model retraining — can remove it.\nBase = MACE-OFF23, target = GFN2-xTB (a cheap stand-in for the eventual DFT reference); all applied through the existing CorrectedCalculator, which leaves the foundation model untouched."
-  },
-  {
-    "objectID": "08-corrections.html#sec-architectures",
-    "href": "08-corrections.html#sec-architectures",
-    "title": "Study 08 — Post-training corrections",
-    "section": "2 · Correction architectures",
-    "text": "2 · Correction architectures\nFour models: global (F′ = αF), affine (+ energy shift), element (per-element force scaling, non-conservative), and a conservative delta (energy = fitted radial pair potentials, forces = −∇, linear least-squares fit).\nThe delta is a sum of Gaussian radial basis functions per element pair — 48 coefficients across 6 pair channels, 3.6 Å cutoff, ridge 1e−3 — fit on the force residual F_xTB − F_MACE. Because it is an energy expression differentiated analytically, it is conservative and therefore MD- and metadynamics-safe."
-  },
-  {
-    "objectID": "08-corrections.html#sec-benchmark",
-    "href": "08-corrections.html#sec-benchmark",
-    "title": "Study 08 — Post-training corrections",
-    "section": "3 · Initial benchmark",
-    "text": "3 · Initial benchmark\n\n\n\n\n\n\n\n\n\n\n\nmodel\nval force RMSE ↓\nDA barrier (scan max)\nDA ΔE\ndroplet Rg (Å)\nconservative\n\n\n\n\nbaseline (MACE)\nref\n36.0\n−40.6\n3.94\nyes\n\n\nglobal / affine\n8%\n32.3\n−36.5\n3.9–4.0\nyes\n\n\nelement\n9%\n36.0 (inert)\n−40.6\n4.02\nno\n\n\ndelta\n16%\n11.7\n−57.1\n3.71\nyes\n\n\nxTB (target)\n—\n6.7\n−57.6\n3.89*\n—\n\n\n\n* xTB R_g from this benchmark’s own short NVT run of the n = 20 droplet; the Phase C and iterative experiments use a separate xTB run (3.77 Å). The ~0.1 Å spread between runs is run-to-run variability (why).\n\nForces: corrections fix magnitude, not direction\nForce direction is already aligned (cosine 0.985); the delta removes the most magnitude error (16%), scalar corrections ~8–9%.\n\n\n\nHeld-out force RMSE per correction, by domain.\n\n\n\n\nDiels–Alder: the delta is transformative, the others are not\nA modest force improvement yields a large energetics correction — the delta captures the bonding-region residual that integrates into the reaction energetics: reaction energy −40.6 → −57.1 (target −57.6, essentially exact) and barrier 36 → 11.7 (target 6.7). Scalar corrections only apply α; element-scaling is energetically inert.\n\n\n\nCorrected MACE reaction profiles and energetics vs the xTB target.\n\n\n\n\nWater: MACE was already right; corrections don’t help (and can hurt)\nBaseline MACE already matches the xTB droplet; no correction improves agreement, and this first delta slightly over-compacts it (Rg 3.71 vs 3.89) — a reactive-data-dominated correction mildly degrading already-good equilibrium behaviour. Section 5 shows how targeted enrichment avoids this.\n\n\n\nDroplet O–O distribution and size vs the xTB reference.\n\n\nFull findings — FINDINGS_corrections.md →"
-  },
-  {
-    "objectID": "08-corrections.html#sec-localization",
-    "href": "08-corrections.html#sec-localization",
-    "title": "Study 08 — Post-training corrections",
-    "section": "4 · Barrier-region error localization",
-    "text": "4 · Barrier-region error localization\nIf the error concentrates at the barrier (Study 04), the correction’s training data should too. Held-out force errors on a strict no-leakage split by parent path geometry (test parents never contribute to any fit):\n\n\n\n\n\n\n\n\n\n\nregion\nraw MACE\nbaseline Delta\nbarrier-enriched Delta\ngeneric control\n\n\n\n\noverall\n0.556\n0.432\n0.456\n0.427\n\n\nTS region\n0.712\n0.519\n0.487\n0.532\n\n\nTS + post-TS\n0.906\n0.714\n0.688\n0.734\n\n\ncosine, TS region\n0.970\n0.981\n0.983\n0.980\n\n\n\n\n\n\nRegion-wise held-out force error.\n\n\nThe barrier-enriched model has the lowest barrier-region error but is slightly worse overall (0.456 vs 0.432) — the fixed-capacity Delta reallocates toward the barrier at a small cost in the basins where all models already agree."
-  },
-  {
-    "objectID": "08-corrections.html#sec-targeted",
-    "href": "08-corrections.html#sec-targeted",
-    "title": "Study 08 — Post-training corrections",
-    "section": "5 · Targeted vs generic calibration",
-    "text": "5 · Targeted vs generic calibration\nThe controlled experiment: identical architecture and hyperparameters, identical data budget — 32 extra configurations either way — placed either in the barrier region (forming C–C ≈ 1.7–2.4 Å) or sampled generically.\n\n\n\n\n\n\n\n\n\nmodel\nbarrier (constrained scan)\nreaction energy\nTS forming C–C\n\n\n\n\nraw MACE\n36.0\n−40.6\n2.02 Å\n\n\nbaseline Delta\n14.1\n−47.3\n2.02 Å\n\n\nbarrier-enriched Delta\n9.9\n−50.7\n2.62 Å\n\n\ngeneric control (equal count)\n15.0\n−51.1\n2.02 Å\n\n\nxTB (target)\n6.7\n−57.6\n2.32 Å\n\n\n\n\n\n\nCorrected reaction profiles.\n\n\nBarrier-region data moved the barrier 14.1 → 9.9; the same number of generic configurations did essentially nothing (14.1 → 15.0). Where the data goes matters more than how much of it there is.\n\nWater is preserved\n\n\n\n\nO–O peak\ndroplet Rg\n\n\n\n\nraw MACE\n2.84 Å\n3.90 Å\n\n\nbaseline Delta\n2.74 Å\n3.82 Å\n\n\nbarrier-enriched Delta\n2.74 Å\n3.82 Å\n\n\nxTB (Phase C reference run)\n2.84 Å\n3.77 Å\n\n\n\n\n\n\nDroplet O–O distribution and size.\n\n\nBarrier enrichment leaves water identical to the baseline Delta. The pairwise Delta has separate channels per element pair, so added C–C/C–H data touches only the carbon channels and leaves the O–O/O–H channels that govern water untouched — clean selectivity.\nJul 31 follow-up findings — FINDINGS_jul31.md →"
-  },
-  {
-    "objectID": "08-corrections.html#sec-scan-vs-saddle",
-    "href": "08-corrections.html#sec-scan-vs-saddle",
-    "title": "Study 08 — Post-training corrections",
-    "section": "6 · Scan versus saddle: a methodological refinement",
-    "text": "6 · Scan versus saddle: a methodological refinement\nThe 9.9 kcal/mol above is a constrained-scan barrier: the maximum along a path with both forming C–C distances held equal and everything else relaxed. That is a cheap, useful estimator, but the constrained path is not guaranteed to pass through the true saddle.\nRunning a Sella first-order saddle search on the same barrier-enriched Delta and certifying it with a mass-weighted Hessian gives a different, better-founded number:\n\n\n\n\n\n\n\n\n\nestimator, same corrected model\nbarrier\nforming C–C\ncertification\n\n\n\n\nconstrained scan\n9.9 kcal/mol\n2.617 Å\nnot a stationary point\n\n\ncertified first-order saddle, vs frozen xTB reactant\n6.33 kcal/mol\n2.428 Å\n1 imaginary mode, −358.3 cm⁻¹\n\n\nsame saddle, vs reactant relaxed on the corrected model\n8.23 kcal/mol\n2.428 Å\nsame\n\n\nxTB reference\n6.7 kcal/mol\n2.315 Å\n1 imaginary mode, −394 cm⁻¹\n\n\n\nThe certified saddle also sits 0.173 Å (RMSD) from the xTB TS, and its reaction-mode overlap with the forming-bond coordinate is 0.381 — a genuine Diels–Alder mode, though less pure than xTB’s own 0.801.\n\n\n\n\n\n\nImportantBoth numbers are real; they measure different things\n\n\n\n9.9 kcal/mol is the constrained-scan estimator and remains correct for that quantity — it is what the earlier write-ups reported and it has not been withdrawn. 6.33 kcal/mol is the certified saddle on the same model. The scan overestimates by ≈3.5 kcal/mol here because its constrained path misses the saddle by ~0.19 Å in the forming C–C coordinate. Both are tracked separately; neither replaces the other."
-  },
-  {
-    "objectID": "08-corrections.html#sec-iterative",
-    "href": "08-corrections.html#sec-iterative",
-    "title": "Study 08 — Post-training corrections",
-    "section": "7 · Iterative correction experiment",
-    "text": "7 · Iterative correction experiment\nIf targeted calibration works once, does repeating it keep working? The loop: find the current corrected saddle → query xTB there → add the data → refit the same Delta → re-search. Run as a controlled experiment with a hand-fixed query rule; no acquisition function or uncertainty estimate was involved.\nOne iteration. Relaxed scan (giving both a scan barrier and a Sella seed) → Sella saddle search → TS validity gate (converged, exactly one imaginary mode, forming C–C in 1.5–3.0 Å, reaction-mode overlap ≥ 0.30) → xTB query at that geometry → a packet of the saddle plus ±0.05/±0.10 Å along the imaginary mode plus 2 isotropic 0.05 Å perturbations = 7 new xTB calculations → refit on the cumulative dataset.\nHeld fixed: architecture and every hyperparameter; a 48-configuration held-out reactive split never trained on.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\niter\ncum. xTB calls\nSella stationary-point barrier (frozen xTB R; bracketed = uncertified)\nscan barrier\nforming C–C\ncertified?\nimaginary mode\nxTB |F|max at TS\nheld-out TS+post\nwater Rg\n\n\n\n\n0\n7\n6.33\n9.87\n2.428 Å\nyes\n−358.3 cm⁻¹\n0.770\n0.6879\n3.738\n\n\n1\n14\n9.72\n10.51\n1.996 Å\nyes\n−758.1\n2.805\n0.6880\n3.690\n\n\n2\n21\n7.11\n12.50\n2.415 Å\nyes\n−333.4\n0.686\n0.6973\n3.841\n\n\n3\n28\n(8.62)\n12.75\n2.519 Å\nno (2 modes)\n−309.6\n0.461\n0.6966\n3.796\n\n\n4\n35\n9.46\n13.54\n2.046 Å\nyes\n−461.3\n2.340\n0.6987\n3.803\n\n\n5\n42\n(9.25)\n13.91\n2.519 Å\nno (2 modes)\n−312.8\n0.428\n0.7113\n3.834\n\n\nxTB target\n—\n6.7\n6.7\n2.315 Å\n1 mode\n0\n—\n3.77\n\n\n\n\n\n\n\n\nBarrier vs iteration.\n\n\n\n\n\nTS position and certification vs iteration.\n\n\n\n\n\nxTB residual force at the corrected saddle.\n\n\n\n\n\nHeld-out reactive error and water stability.\n\n\nIteration 0 was the best model of the run. Across 5 iterations and 42 additional xTB reference calculations, the certified saddle barrier oscillated away from target (6.33 → 9.46 kcal/mol at the last certified iteration, error 0.37 → 2.76; against the model-relaxed reactant 8.23 → 13.98; earlier versions quoted 0.37 → 2.55, whose endpoint is the uncertified iteration 5) and the scan barrier degraded monotonically (9.87 → 13.91). Held-out TS+post-TS error rose 0.6879 → 0.7113 (+3.4%); overall rose 0.4556 → 0.4704 (+3.3%). Water stayed within MD noise throughout (Rg 3.690–3.841, per-iteration σ 0.037–0.086, no condensation).\nThe fit is not diverging. Delta coefficient norms across iterations: 6.051, 5.953, 5.988, 5.966, 5.947, 6.111. This is a fixed capacity being reallocated, not an unstable regression.\n\n\n\n\n\n\nNoteMethod control — seeding the saddle search\n\n\n\nAn earlier version of the loop seeded each saddle search from the xTB TS, the strategy that works for raw MACE. On a corrected surface it fails: Sella converges to a spurious reactant-basin saddle at 3.20 Å whose imaginary mode is orthogonal to bond formation (overlap 1.2e−06, versus ~0.14 for a random direction in 48 DOF) and whose “barrier” is −3.84 kcal/mol — below the reactant. Querying xTB there degraded the model (scan barrier 9.87 → 12.91). That run is retained as a negative control. The fix — seeding from each iteration’s own relaxed-scan maximum, plus the validity gate — follows the project’s standing convention of seeding saddle searches from a relaxed scan.\n\n\n\n\n\n\n\n\nNoteA metric not to over-read\n\n\n\nThe cosine between corrected and xTB forces at a converged saddle is meaningless: the corrected force there is ~1e−4 eV/Å by construction, so the cosine is a 0/0 noise ratio (observed values 0.296, 0.003, 0.108, −0.663, 0.011, −0.654, with no physical trend). The interpretable quantity is xTB’s own residual force at the corrected saddle, tabulated above, which oscillates over 0.43–2.81 eV/Å with no systematic decrease."
-  },
-  {
-    "objectID": "08-corrections.html#sec-limitations",
-    "href": "08-corrections.html#sec-limitations",
-    "title": "Study 08 — Post-training corrections",
-    "section": "8 · Limitations and next question",
-    "text": "8 · Limitations and next question\nReference, not truth. xTB is the chosen proof-of-concept target, not ground truth. No higher-level (DFT or experimental) barrier has been established for this reaction in the project, so matching xTB demonstrates reference-matching, not improved physical accuracy.\nEnergetic before geometric. Even the best corrected saddle sits 0.173 Å from the xTB TS. Energy agreement outran geometry agreement.\nScope. One reaction, one correction family, one acquisition rule, one budget. Nothing here transfers automatically to other systems.\nNot demonstrated. No active learning was implemented — no acquisition metric, no uncertainty estimate, no autonomous sampling — so this says nothing about active learning in general. And the pairwise Delta has not been shown incapable of matching the xTB saddle; only that it did not, under this rule and budget.\nNext question — is correction-model capacity the bottleneck? Two observations point that way: the Delta is a sum of radial pair potentials with no angular or many-body terms, while a cycloaddition saddle’s position and curvature depend on angular reorganization of the forming ring; and xTB is never near-stationary at the corrected saddle, so force-matching there asks the correction to reproduce a large reference gradient at a point the model believes is stationary. The discriminating experiment holds the acquisition rule fixed and varies expressiveness — angular/three-body terms, a larger cutoff, more radial channels. That behaviour is consistent with a correction-capacity limitation, which is a supported hypothesis, not a demonstrated result.\nPhase 2 findings — PHASE2_ITERATIVE_CORRECTION_FINDINGS.md →"
   },
   {
     "objectID": "current-work.html",
@@ -546,6 +259,391 @@
     "text": "Background and provenance\nReference. S. H. Mushrif, J. J. Varghese, C. B. Krishnamurthy, Solvation dynamics and energetics of intramolecular hydride transfer reactions in biomass conversion, Phys. Chem. Chem. Phys. 17, 4961–4969 (2015), DOI 10.1039/C4CP05063K.\nThe immediate experiment is narrower than the original study: whether these models give a physically meaningful transition pathway between known initial and final states, initially without reproducing the full explicit-solvent metadynamics.\nThe reconstructed model. Tian built a 42-atom vacuum model by hand: open-chain glucose bound to a SiH₃-capped Sn site, C₆H₂₂O₁₀Si₃Sn, interpreting the literature drawing. He relaxed it with MACE-POLAR-1-S and ran a relaxed scan, a Sella saddle search and a Hessian. These are not the paper’s coordinates. The neutral singlet charge state is an inferred model choice, not literature-confirmed.\nSources: audit/omol_benchmark/ (curated benchmark results), OMOL_BENCHMARK_REPORT.md, audit/tian_tt_test/ (tian_polar_summary.json, input_validation.json, structure_views.png) and input/tian_tt_test/provenance.json.\n\nWhy new foundation models\nMACE-OFF23, used for the Diels–Alder benchmark, was trained on organic chemistry and has no tin. MACE-OMOL-0 and MACE-POLAR-1 cover elements up to Z = 83, Sn included, and both take the system’s total charge and spin multiplicity as inputs. MACE-POLAR adds long-range electrostatics. This is the first test of the project’s pipeline on a catalytic, metal-containing system.\n\n\nPipeline and checks\nExercised on the real cluster by this benchmark:\n\n\nStrict structure validation that refuses to start a calculation on invalid input\nEndpoint relaxation, CI-NEB, Sella saddle refinement, mass-weighted Hessian (standard) and ±imaginary-mode connectivity\nBarriers and reaction energies always reported against a named reference state — the relaxed input endpoints, or the minima connected to the saddle\nTotal charge and multiplicity always set explicitly; the models otherwise default silently to a neutral singlet\nGFN2-xTB as a third method under the same protocol (used here as a structural check)\n\n\nAdded with the benchmark, after review:\n\n\nA saddle is certified only with a converged Sella search on record, one imaginary mode, a hydride-transfer mode, and valid ± minima\nEach ± side minimum must keep its Sn shell, bound water, heavy-atom bonds and hydride state relative to the input structure; an invalid side gives no reference energy\nNEB status is reported separately from the saddle label, so an unconverged NEB can never be mistaken for a converged path\n\n\nBuilt, tested on synthetic fixtures only Gaussian-log ingestion, DFT-against-MACE energy and force metrics, and a sparse-DFT-label experiment framework. They have never been run on real Gaussian output. A metadynamics readiness checklist exists; no MACE metadynamics has been launched.\n\n\nBlocked on authoritative information\nWork in progress The production configuration for authoritative structures still stops before loading a model, by design, until these are supplied:\n\n\nAuthoritative reactant coordinates\nAuthoritative product coordinates\nTotal charge\nSpin multiplicity\nAtom mapping (which atoms are C1, C2, the transferring hydride, Sn, and the coordinating oxygens)\nThe original CPMD collective-variable parameters d₀, p, q\nFixed / capped-atom policy for the cluster model\nThe intended solvent / cluster representation for this experiment\n\n\n\n\nWhat the literature does and does not establish\nThe paper itself is closed access and has not been read in full; the points below come from its abstract and from a thesis that reproduces its Fig. 1 (M. A. Y. Ali, MSc thesis, University of Alberta, 2025). Nothing here has been checked against the paper’s full text.\n\nLiterature Protocols. The paper uses CPMD-metadynamics with explicit water or methanol, a CPMD-metadynamics run without solvent, and implicit-solvent DFT (abstract). The thesis’s own dataset is a 20,000-timestep gas-phase run; whether it is the paper’s solvent-free run is not established.\nLiterature, as drawn Model. The thesis figure adapted from the paper draws the site as a SiH₃-capped Sn cluster, Sn(–O–SiH₃)₃, with open-chain glucose bound through its C1 and C2 oxygens and the water formed at the site remaining on Sn.\nLiterature, secondary Collective variables. CV1 is the coordination number of C1 with the two hydrogens H1 and H2; CV2 is the coordination number of C2 with the same two hydrogens, using CPMD’s rational coordination function.\nUnknown CV parameters d₀, p, q. The project’s code computes these CVs with placeholder parameters that are explicitly flagged as unconfirmed, and refuses to compare against the reference basin values until the originals are supplied.\nUnknown Charge and multiplicity — not stated in either source.\n\n\nNot a reference value The “≈82 kJ/mol barrier” sometimes quoted for this reaction comes from data tips on the thesis’s gas-phase metadynamics free-energy plot, not from a verified published value. It is a free-energy difference from a biased-sampling run; an endpoint-to-endpoint NEB or Sella calculation gives a potential-energy barrier, and the two are not directly comparable. It is not used here as ground truth.\n\nThe code and its tests are in sweep/sn_beta_hydride/, with the full literature audit in its README."
   },
   {
+    "objectID": "08-corrections.html",
+    "href": "08-corrections.html",
+    "title": "Study 08 — Post-training corrections",
+    "section": "",
+    "text": "Erratum, 30 November 2026 The corrected-MACE saddle reported here as 6.33 kcal/mol (8.23 from the model-relaxed reactant) is a certified saddle on that surface, but a later search found a second, higher one (10.7 kcal/mol above the model-relaxed reactant complex) with a spurious minimum between them. 6.33 is therefore not the complete reactant → product barrier. The numbers below are unchanged. See Hessian & ACE.\nThis is the detailed study behind Pillar 3 — Post-training correction and Pillar 4 — Iterative calibration. Those pages carry the argument; this page keeps the full tables, controls, and limitations."
+  },
+  {
+    "objectID": "08-corrections.html#sec-motivation",
+    "href": "08-corrections.html#sec-motivation",
+    "title": "Study 08 — Post-training corrections",
+    "section": "1 · Motivation",
+    "text": "1 · Motivation\nThe Diels–Alder benchmark (Study 04) showed MACE and xTB agree on force direction but differ in magnitude, localized in the reactive region. A systematic, localized residual is the kind of thing a small model can absorb. The question is whether a lightweight post-training correction — fit on paired MACE/xTB forces, with no foundation-model retraining — can remove it.\nBase = MACE-OFF23, target = GFN2-xTB (a cheap stand-in for the eventual DFT reference); all applied through the existing CorrectedCalculator, which leaves the foundation model untouched."
+  },
+  {
+    "objectID": "08-corrections.html#sec-architectures",
+    "href": "08-corrections.html#sec-architectures",
+    "title": "Study 08 — Post-training corrections",
+    "section": "2 · Correction architectures",
+    "text": "2 · Correction architectures\nFour models: global (F′ = αF), affine (+ energy shift), element (per-element force scaling, non-conservative), and a conservative delta (energy = fitted radial pair potentials, forces = −∇, linear least-squares fit).\nThe delta is a sum of Gaussian radial basis functions per element pair — 48 coefficients across 6 pair channels, 3.6 Å cutoff, ridge 1e−3 — fit on the force residual F_xTB − F_MACE. Because it is an energy expression differentiated analytically, it is conservative and therefore MD- and metadynamics-safe."
+  },
+  {
+    "objectID": "08-corrections.html#sec-benchmark",
+    "href": "08-corrections.html#sec-benchmark",
+    "title": "Study 08 — Post-training corrections",
+    "section": "3 · Initial benchmark",
+    "text": "3 · Initial benchmark\n\n\n\n\n\n\n\n\n\n\n\nmodel\nval force RMSE ↓\nDA barrier (scan max)\nDA ΔE\ndroplet Rg (Å)\nconservative\n\n\n\n\nbaseline (MACE)\nref\n36.0\n−40.6\n3.94\nyes\n\n\nglobal / affine\n8%\n32.3\n−36.5\n3.9–4.0\nyes\n\n\nelement\n9%\n36.0 (inert)\n−40.6\n4.02\nno\n\n\ndelta\n16%\n11.7\n−57.1\n3.71\nyes\n\n\nxTB (target)\n—\n6.7\n−57.6\n3.89*\n—\n\n\n\n* xTB R_g from this benchmark’s own short NVT run of the n = 20 droplet; the Phase C and iterative experiments use a separate xTB run (3.77 Å). The ~0.1 Å spread between runs is run-to-run variability (why).\n\nForces: corrections fix magnitude, not direction\nForce direction is already aligned (cosine 0.985); the delta removes the most magnitude error (16%), scalar corrections ~8–9%.\n\n\n\nHeld-out force RMSE per correction, by domain.\n\n\n\n\nDiels–Alder: the delta is transformative, the others are not\nA modest force improvement yields a large energetics correction — the delta captures the bonding-region residual that integrates into the reaction energetics: reaction energy −40.6 → −57.1 (target −57.6, essentially exact) and barrier 36 → 11.7 (target 6.7). Scalar corrections only apply α; element-scaling is energetically inert.\n\n\n\nCorrected MACE reaction profiles and energetics vs the xTB target.\n\n\n\n\nWater: MACE was already right; corrections don’t help (and can hurt)\nBaseline MACE already matches the xTB droplet; no correction improves agreement, and this first delta slightly over-compacts it (Rg 3.71 vs 3.89) — a reactive-data-dominated correction mildly degrading already-good equilibrium behaviour. Section 5 shows how targeted enrichment avoids this.\n\n\n\nDroplet O–O distribution and size vs the xTB reference.\n\n\nFull findings — FINDINGS_corrections.md →"
+  },
+  {
+    "objectID": "08-corrections.html#sec-localization",
+    "href": "08-corrections.html#sec-localization",
+    "title": "Study 08 — Post-training corrections",
+    "section": "4 · Barrier-region error localization",
+    "text": "4 · Barrier-region error localization\nIf the error concentrates at the barrier (Study 04), the correction’s training data should too. Held-out force errors on a strict no-leakage split by parent path geometry (test parents never contribute to any fit):\n\n\n\n\n\n\n\n\n\n\nregion\nraw MACE\nbaseline Delta\nbarrier-enriched Delta\ngeneric control\n\n\n\n\noverall\n0.556\n0.432\n0.456\n0.427\n\n\nTS region\n0.712\n0.519\n0.487\n0.532\n\n\nTS + post-TS\n0.906\n0.714\n0.688\n0.734\n\n\ncosine, TS region\n0.970\n0.981\n0.983\n0.980\n\n\n\n\n\n\nRegion-wise held-out force error.\n\n\nThe barrier-enriched model has the lowest barrier-region error but is slightly worse overall (0.456 vs 0.432) — the fixed-capacity Delta reallocates toward the barrier at a small cost in the basins where all models already agree."
+  },
+  {
+    "objectID": "08-corrections.html#sec-targeted",
+    "href": "08-corrections.html#sec-targeted",
+    "title": "Study 08 — Post-training corrections",
+    "section": "5 · Targeted vs generic calibration",
+    "text": "5 · Targeted vs generic calibration\nThe controlled experiment: identical architecture and hyperparameters, identical data budget — 32 extra configurations either way — placed either in the barrier region (forming C–C ≈ 1.7–2.4 Å) or sampled generically.\n\n\n\n\n\n\n\n\n\nmodel\nbarrier (constrained scan)\nreaction energy\nTS forming C–C\n\n\n\n\nraw MACE\n36.0\n−40.6\n2.02 Å\n\n\nbaseline Delta\n14.1\n−47.3\n2.02 Å\n\n\nbarrier-enriched Delta\n9.9\n−50.7\n2.62 Å\n\n\ngeneric control (equal count)\n15.0\n−51.1\n2.02 Å\n\n\nxTB (target)\n6.7\n−57.6\n2.32 Å\n\n\n\n\n\n\nCorrected reaction profiles.\n\n\nBarrier-region data moved the barrier 14.1 → 9.9; the same number of generic configurations did essentially nothing (14.1 → 15.0). Where the data goes matters more than how much of it there is.\n\nWater is preserved\n\n\n\n\nO–O peak\ndroplet Rg\n\n\n\n\nraw MACE\n2.84 Å\n3.90 Å\n\n\nbaseline Delta\n2.74 Å\n3.82 Å\n\n\nbarrier-enriched Delta\n2.74 Å\n3.82 Å\n\n\nxTB (Phase C reference run)\n2.84 Å\n3.77 Å\n\n\n\n\n\n\nDroplet O–O distribution and size.\n\n\nBarrier enrichment leaves water identical to the baseline Delta. The pairwise Delta has separate channels per element pair, so added C–C/C–H data touches only the carbon channels and leaves the O–O/O–H channels that govern water untouched — clean selectivity.\nJul 31 follow-up findings — FINDINGS_jul31.md →"
+  },
+  {
+    "objectID": "08-corrections.html#sec-scan-vs-saddle",
+    "href": "08-corrections.html#sec-scan-vs-saddle",
+    "title": "Study 08 — Post-training corrections",
+    "section": "6 · Scan versus saddle: a methodological refinement",
+    "text": "6 · Scan versus saddle: a methodological refinement\nThe 9.9 kcal/mol above is a constrained-scan barrier: the maximum along a path with both forming C–C distances held equal and everything else relaxed. That is a cheap, useful estimator, but the constrained path is not guaranteed to pass through the true saddle.\nRunning a Sella first-order saddle search on the same barrier-enriched Delta and certifying it with a mass-weighted Hessian gives a different, better-founded number:\n\n\n\n\n\n\n\n\n\nestimator, same corrected model\nbarrier\nforming C–C\ncertification\n\n\n\n\nconstrained scan\n9.9 kcal/mol\n2.617 Å\nnot a stationary point\n\n\ncertified first-order saddle, vs frozen xTB reactant\n6.33 kcal/mol\n2.428 Å\n1 imaginary mode, −358.3 cm⁻¹\n\n\nsame saddle, vs reactant relaxed on the corrected model\n8.23 kcal/mol\n2.428 Å\nsame\n\n\nxTB reference\n6.7 kcal/mol\n2.315 Å\n1 imaginary mode, −394 cm⁻¹\n\n\n\nThe certified saddle also sits 0.173 Å (RMSD) from the xTB TS, and its reaction-mode overlap with the forming-bond coordinate is 0.381 — a genuine Diels–Alder mode, though less pure than xTB’s own 0.801.\n\n\n\n\n\n\nImportantBoth numbers are real; they measure different things\n\n\n\n9.9 kcal/mol is the constrained-scan estimator and remains correct for that quantity — it is what the earlier write-ups reported and it has not been withdrawn. 6.33 kcal/mol is the certified saddle on the same model. The scan overestimates by ≈3.5 kcal/mol here because its constrained path misses the saddle by ~0.19 Å in the forming C–C coordinate. Both are tracked separately; neither replaces the other."
+  },
+  {
+    "objectID": "08-corrections.html#sec-iterative",
+    "href": "08-corrections.html#sec-iterative",
+    "title": "Study 08 — Post-training corrections",
+    "section": "7 · Iterative correction experiment",
+    "text": "7 · Iterative correction experiment\nIf targeted calibration works once, does repeating it keep working? The loop: find the current corrected saddle → query xTB there → add the data → refit the same Delta → re-search. Run as a controlled experiment with a hand-fixed query rule; no acquisition function or uncertainty estimate was involved.\nOne iteration. Relaxed scan (giving both a scan barrier and a Sella seed) → Sella saddle search → TS validity gate (converged, exactly one imaginary mode, forming C–C in 1.5–3.0 Å, reaction-mode overlap ≥ 0.30) → xTB query at that geometry → a packet of the saddle plus ±0.05/±0.10 Å along the imaginary mode plus 2 isotropic 0.05 Å perturbations = 7 new xTB calculations → refit on the cumulative dataset.\nHeld fixed: architecture and every hyperparameter; a 48-configuration held-out reactive split never trained on.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\niter\ncum. xTB calls\nSella stationary-point barrier (frozen xTB R; bracketed = uncertified)\nscan barrier\nforming C–C\ncertified?\nimaginary mode\nxTB |F|max at TS\nheld-out TS+post\nwater Rg\n\n\n\n\n0\n7\n6.33\n9.87\n2.428 Å\nyes\n−358.3 cm⁻¹\n0.770\n0.6879\n3.738\n\n\n1\n14\n9.72\n10.51\n1.996 Å\nyes\n−758.1\n2.805\n0.6880\n3.690\n\n\n2\n21\n7.11\n12.50\n2.415 Å\nyes\n−333.4\n0.686\n0.6973\n3.841\n\n\n3\n28\n(8.62)\n12.75\n2.519 Å\nno (2 modes)\n−309.6\n0.461\n0.6966\n3.796\n\n\n4\n35\n9.46\n13.54\n2.046 Å\nyes\n−461.3\n2.340\n0.6987\n3.803\n\n\n5\n42\n(9.25)\n13.91\n2.519 Å\nno (2 modes)\n−312.8\n0.428\n0.7113\n3.834\n\n\nxTB target\n—\n6.7\n6.7\n2.315 Å\n1 mode\n0\n—\n3.77\n\n\n\n\n\n\n\n\nBarrier vs iteration.\n\n\n\n\n\nTS position and certification vs iteration.\n\n\n\n\n\nxTB residual force at the corrected saddle.\n\n\n\n\n\nHeld-out reactive error and water stability.\n\n\nIteration 0 was the best model of the run. Across 5 iterations and 42 additional xTB reference calculations, the certified saddle barrier oscillated away from target (6.33 → 9.46 kcal/mol at the last certified iteration, error 0.37 → 2.76; against the model-relaxed reactant 8.23 → 13.98; earlier versions quoted 0.37 → 2.55, whose endpoint is the uncertified iteration 5) and the scan barrier degraded monotonically (9.87 → 13.91). Held-out TS+post-TS error rose 0.6879 → 0.7113 (+3.4%); overall rose 0.4556 → 0.4704 (+3.3%). Water stayed within MD noise throughout (Rg 3.690–3.841, per-iteration σ 0.037–0.086, no condensation).\nThe fit is not diverging. Delta coefficient norms across iterations: 6.051, 5.953, 5.988, 5.966, 5.947, 6.111. This is a fixed capacity being reallocated, not an unstable regression.\n\n\n\n\n\n\nNoteMethod control — seeding the saddle search\n\n\n\nAn earlier version of the loop seeded each saddle search from the xTB TS, the strategy that works for raw MACE. On a corrected surface it fails: Sella converges to a spurious reactant-basin saddle at 3.20 Å whose imaginary mode is orthogonal to bond formation (overlap 1.2e−06, versus ~0.14 for a random direction in 48 DOF) and whose “barrier” is −3.84 kcal/mol — below the reactant. Querying xTB there degraded the model (scan barrier 9.87 → 12.91). That run is retained as a negative control. The fix — seeding from each iteration’s own relaxed-scan maximum, plus the validity gate — follows the project’s standing convention of seeding saddle searches from a relaxed scan.\n\n\n\n\n\n\n\n\nNoteA metric not to over-read\n\n\n\nThe cosine between corrected and xTB forces at a converged saddle is meaningless: the corrected force there is ~1e−4 eV/Å by construction, so the cosine is a 0/0 noise ratio (observed values 0.296, 0.003, 0.108, −0.663, 0.011, −0.654, with no physical trend). The interpretable quantity is xTB’s own residual force at the corrected saddle, tabulated above, which oscillates over 0.43–2.81 eV/Å with no systematic decrease."
+  },
+  {
+    "objectID": "08-corrections.html#sec-limitations",
+    "href": "08-corrections.html#sec-limitations",
+    "title": "Study 08 — Post-training corrections",
+    "section": "8 · Limitations and next question",
+    "text": "8 · Limitations and next question\nReference, not truth. xTB is the chosen proof-of-concept target, not ground truth. No higher-level (DFT or experimental) barrier has been established for this reaction in the project, so matching xTB demonstrates reference-matching, not improved physical accuracy.\nEnergetic before geometric. Even the best corrected saddle sits 0.173 Å from the xTB TS. Energy agreement outran geometry agreement.\nScope. One reaction, one correction family, one acquisition rule, one budget. Nothing here transfers automatically to other systems.\nNot demonstrated. No active learning was implemented — no acquisition metric, no uncertainty estimate, no autonomous sampling — so this says nothing about active learning in general. And the pairwise Delta has not been shown incapable of matching the xTB saddle; only that it did not, under this rule and budget.\nNext question — is correction-model capacity the bottleneck? Two observations point that way: the Delta is a sum of radial pair potentials with no angular or many-body terms, while a cycloaddition saddle’s position and curvature depend on angular reorganization of the forming ring; and xTB is never near-stationary at the corrected saddle, so force-matching there asks the correction to reproduce a large reference gradient at a point the model believes is stationary. The discriminating experiment holds the acquisition rule fixed and varies expressiveness — angular/three-body terms, a larger cutoff, more radial channels. That behaviour is consistent with a correction-capacity limitation, which is a supported hypothesis, not a demonstrated result.\nPhase 2 findings — PHASE2_ITERATIVE_CORRECTION_FINDINGS.md →"
+  },
+  {
+    "objectID": "06-kpush.html",
+    "href": "06-kpush.html",
+    "title": "Study 06 — kpush should scale with size",
+    "section": "",
+    "text": "xTB’s bias is a Gaussian in root-mean-square deviation, \\(V = k_\\text{push}\\,e^{-\\alpha\\,\\mathrm{RMSD}^2}\\) with \\(\\mathrm{RMSD}^2 = \\frac1N\\sum_i|x_i-x_i^\\text{ref}|^2\\). The bias force on an atom,\n\\[F_i = k_\\text{push}\\,\\alpha\\,e^{-\\alpha\\,\\mathrm{RMSD}^2}\\,\\frac{2}{N}\\,(x_i-x_i^\\text{ref}),\\]\ncarries an explicit 1/N — the same kpush pushes each atom \\(1/N\\) as hard in a bigger system. To keep the per-atom bias effect constant, kpush must scale ∝ N (per-atom; per-molecule is the same with \\(N=3\\times\\#\\text{waters}\\)).\n\n\n\nFixed kpush follows the 1/N line (diluted); N-scaled kpush holds the per-atom force constant across n=3→96 atoms."
+  },
+  {
+    "objectID": "06-kpush.html#the-law",
+    "href": "06-kpush.html#the-law",
+    "title": "Study 06 — kpush should scale with size",
+    "section": "",
+    "text": "xTB’s bias is a Gaussian in root-mean-square deviation, \\(V = k_\\text{push}\\,e^{-\\alpha\\,\\mathrm{RMSD}^2}\\) with \\(\\mathrm{RMSD}^2 = \\frac1N\\sum_i|x_i-x_i^\\text{ref}|^2\\). The bias force on an atom,\n\\[F_i = k_\\text{push}\\,\\alpha\\,e^{-\\alpha\\,\\mathrm{RMSD}^2}\\,\\frac{2}{N}\\,(x_i-x_i^\\text{ref}),\\]\ncarries an explicit 1/N — the same kpush pushes each atom \\(1/N\\) as hard in a bigger system. To keep the per-atom bias effect constant, kpush must scale ∝ N (per-atom; per-molecule is the same with \\(N=3\\times\\#\\text{waters}\\)).\n\n\n\nFixed kpush follows the 1/N line (diluted); N-scaled kpush holds the per-atom force constant across n=3→96 atoms."
+  },
+  {
+    "objectID": "06-kpush.html#empirical-confirmation",
+    "href": "06-kpush.html#empirical-confirmation",
+    "title": "Study 06 — kpush should scale with size",
+    "section": "Empirical confirmation",
+    "text": "Empirical confirmation\nThe trimer first fragments at kpush = 0.008, so the N-scaling predicts the 30-water droplet reaches the same per-atom bias at kpush ≈ 0.008 × 90/9 = 0.08. The droplet is intact up to 0.05 — and at ~0.08 it starts shedding a molecule, right on the prediction.\n\n\n\nIntact through kpush 0.05; onset of fragmentation at the N-scaled ~0.08.\n\n\n\n\n\n\n\n\nNoteCaveat\n\n\n\nThe onset is soft because size changes two things at once: it dilutes the per-atom force (1/N — corrected here) and raises cohesion (more H-bonds per interior molecule). The kpush ∝ N law fixes the first exactly; the second means a big droplet still resists a bit more than bare force-scaling predicts.\n\n\nPractical rule: set kpush per atom, kpush_eff = kpush_ref · N / N_ref, so bias strength is comparable across cluster sizes.\nFull findings — FINDINGS_kpush_scaling.md →"
+  },
+  {
+    "objectID": "04-diels-alder.html",
+    "href": "04-diels-alder.html",
+    "title": "Study 04 — Diels–Alder reaction",
+    "section": "",
+    "text": "Erratum, 30 November 2026 The GFN2-xTB reaction energy of −57.6 kcal/mol uses a stored product geometry that is not a minimum (two imaginary modes, eclipsed ring). With both endpoints relaxed it is −67.8 kcal/mol. The numbers below are unchanged. See Hessian & ACE.\nThis is the detailed study behind Pillar 2 — Reactive chemistry. The pillar page carries the headline argument; this page keeps the full methodology, tables, convergence tests, and the troubleshooting that is worth recording."
+  },
+  {
+    "objectID": "04-diels-alder.html#sec-baseline",
+    "href": "04-diels-alder.html#sec-baseline",
+    "title": "Study 04 — Diels–Alder reaction",
+    "section": "1 · Baseline reaction benchmark",
+    "text": "1 · Baseline reaction benchmark\nUsing the same RMSD machinery pulled toward a product (xtb --path), the reaction runs: both new C–C σ-bonds form. But the path’s reported “barrier” (101 kcal/mol) is a biased-path artifact — the driver had to escalate the bias to connect. A relaxed concerted scan plus a Sella saddle optimization gives the real answer.\n\n\n\n\n\n\n\nQuantity\nValue\n\n\n\n\nForming C–C at TS\n2.32 Å (symmetric)\n\n\nImaginary frequency\n−394 cm⁻¹ (exactly one)\n\n\nConcerted barrier\n6.7 kcal/mol (scan and Sella agree)\n\n\nReaction energy\n−57.6 kcal/mol\n\n\nStepwise (first bond) barrier\n19.3 kcal/mol — concerted is preferred\n\n\n--path “barrier”\n101 kcal/mol — not physical\n\n\n\n\n\n\nConcerted reaction profile: barrier 6.7 kcal/mol at forming-bond distance 2.32 Å, then downhill to the product.\n\n\n\n\n\n\n\n\nTipTies back to the metadynamics theme\n\n\n\nEnhanced sampling finds that a transition is reachable, but a quantitative barrier needs a proper TS treatment — the RMSD bias alone is chemically blind. (Also: xtb has no TS optimizer — --optts is not a flag; use Sella. And read the vibspectrum file for frequencies, not the --hess stdout.)\n\n\nFull findings — FINDINGS_diels_alder.md →"
+  },
+  {
+    "objectID": "04-diels-alder.html#sec-mechanism",
+    "href": "04-diels-alder.html#sec-mechanism",
+    "title": "Study 04 — Diels–Alder reaction",
+    "section": "2 · Mechanism and energetics",
+    "text": "2 · Mechanism and energetics\nDoes the MACE-OFF23 surrogate get reaction energetics right with no fine-tuning? xTB has a built-in path search; MACE doesn’t, so we build the profile with a climbing-image NEB (ASE) and compare.\n\n\n\n\n\n\n\n\nquantity\nGFN2-xTB (built-in path)\nMACE-OFF23\n\n\n\n\nactivation barrier — CI-NEB highest image (13 images; band convergence not recorded)\n—\n37.20 kcal/mol\n\n\nactivation barrier — Sella saddle refined from that image\n6.7 kcal/mol (verified saddle)\n36.2 kcal/mol\n\n\nreaction energy\n−57.6 kcal/mol\n−36.1 kcal/mol\n\n\nTS forming C–C (refined saddle)\n2.32 Å\n2.03 / 1.98 Å (slightly asynchronous)\n\n\n\nBoth MACE barriers are measured from the MACE reactant relaxed with the forming bonds pinned. See the estimator glossary.\n\n\n\nMinimum energy path and energetics: MACE-OFF23 (CI-NEB) vs GFN2-xTB (built-in path).\n\n\nOutcome (2): same TS location (~2.0–2.3 Å), very different energetics. Which surface is physically closer is not assessed here: the project has not established a higher-level (DFT or experimental) reference for this reaction. The refined MACE TS is a genuine first-order saddle (one imaginary mode, −740 cm⁻¹) and slightly asynchronous — MACE makes the perfectly synchronous geometry a second-order saddle.\nBoth potentials agree the reaction is a concerted, synchronous cycloaddition — the two forming bonds contract together (b1 ≈ b2 along the whole path), with only MACE’s TS marginally asynchronous (2.03 / 1.98 Å). They differ in energetics, not mechanism.\n\n\n\nForming-bond evolution: b1 and b2 contract synchronously for both methods; MACE’s TS carries a small 0.05 Å asynchrony.\n\n\nReference, not ground truth: xTB (6.7 / −57.6 kcal/mol) is the alignment target for every later experiment, and MACE-OFF23 (35.8–37.2 / −36.1) differs from it by ~30 and ~21 kcal/mol. Neither is compared here against an established higher-level reference."
+  },
+  {
+    "objectID": "04-diels-alder.html#sec-divergence",
+    "href": "04-diels-alder.html#sec-divergence",
+    "title": "Study 04 — Diels–Alder reaction",
+    "section": "3 · Where the potentials diverge",
+    "text": "3 · Where the potentials diverge\nThe disagreement is a reactive-region effect. The energy difference ΔE = E_MACE − E_xTB is ~0 for the separated reactants, grows as the bonds form, peaks in the TS region, and leaves a persistent ~+23 kcal/mol product offset — not a constant shift.\n\n\n\nEnergy-difference profile (both potentials relaxed at each point along the reaction coordinate).\n\n\nAnd the forces: on rattled reaction-path geometries the MACE and xTB force vectors are directionally almost identical (cosine 0.98), but the magnitude gap (RMSE) spikes in the TS region — exactly where the energy difference peaks.\n\n\n\nForce RMSE and cosine similarity along the path — agreement is near-perfect in the reactant/product basins and degrades only in the TS region.\n\n\n\nRegion-wise error partition\n152 rattled path geometries partitioned into five regions by forming C–C distance, with raw MACE-vs-xTB force RMSE, cosine, and energy discrepancy per region.\n\n\n\n\n\n\n\n\n\nregion (forming C–C)\nforce RMSE (eV/Å)\ncosine\nΔE vs reactant (kcal/mol)\n\n\n\n\nreactant basin (&gt;2.9 Å)\n0.39\n0.996\n0 (ref)\n\n\npre-TS rising (2.4–2.9)\n0.43\n0.991\n8.7\n\n\nTS region (1.96–2.4)\n0.83\n0.950\n36.5\n\n\npost-TS (1.7–1.96)\n0.96\n0.964\n31.3\n\n\nproduct basin (&lt;1.7 Å)\n0.33\n0.997\n23.1\n\n\n\n\n\n\nRegion-wise MACE↔︎xTB force RMSE and cosine: near-perfect in the basins, degrading sharply through the TS / post-TS region.\n\n\n\n\n\n\n\n\nNoteCareful with the “why”\n\n\n\nThat the errors concentrate in the distorted barrier region is directly measured here. The natural explanation — that such highly distorted geometries are under-represented in the foundation model’s training distribution — is a supported hypothesis, not a demonstrated fact; this dataset shows where the error is, not why. It motivates, but does not prove, targeted data enrichment.\n\n\n\n\n\n\n\n\nNoteWhat this tells the correction framework\n\n\n\nMACE and xTB agree on geometry, mechanism, and force direction (cosine 0.98) and disagree on energy/force magnitude, localized in the bond-forming region. So a global energy shift is ruled out (ΔE is zero at the reactant); the direction-agrees / magnitude-differs signature points to a force-scaling correction, and the localization points to an environment/coordination-dependent (or delta) form. The NEB pipeline already wraps every potential in a CorrectedCalculator with these plug-in models — see Study 08."
+  },
+  {
+    "objectID": "04-diels-alder.html#sec-controls",
+    "href": "04-diels-alder.html#sec-controls",
+    "title": "Study 04 — Diels–Alder reaction",
+    "section": "4 · Methodological controls",
+    "text": "4 · Methodological controls\nThe obvious objection to the ~30 kcal/mol gap: MACE used NEB, xTB used its built-in path search, so maybe the gap is a path-method mismatch. Three controls close that off.\n\nMACE’s barrier is method-invariant\nAcross the constrained relaxed scan (36.05), the CI-NEB highest image (37.20), and the Sella saddle refined from it (36.2), MACE gives the same answer to within 1.2 kcal/mol. The CI-NEB highest image is also stable with respect to image count — 35.9 ± 1.0 kcal/mol for ≥11 NEB images (9 images is too few: the barrier collapses to ~18 and the TS drifts to 2.5 Å) — although none of these runs recorded whether the band optimization itself converged, and the 13-image band contains one collapsed image that the analysis excluded. The converged estimators are the relaxed scan and the Sella saddles.\n\n\n\nHighest-image barrier vs NEB image count: stable for ≥11 images; 9 is under-resolved. Band-optimization convergence was not recorded for these runs.\n\n\n\n\nThe xtb-python stability gate\nBefore running xTB through the same NEB driver, the backend was gated: single-points, forces, and geometry optimization are reproducible, with repeat-evaluation energy scatter of 5.08e−14 eV (machine precision), a converged optimization at fmax 0.021, and ~4.4 ms per call. The robust settings (electronic_temperature=1000, max_iterations=500, accuracy=1.0) do not perturb path energetics.\n\n\nThe standardized NEB control did not meet its criteria\nBoth potentials were run through the identical 13-image CI-NEB (k = 0.5, FIRE or NEBOptimizer, fmax 0.05, climbing image, same concerted-scan seed), with recorded convergence and physical-band checks.\n\n\n\n\n\n\n\n\n\nstandardized run\nbarrier (highest physical image)\nband optimization\nphysical band?\n\n\n\n\nMACE, NEBOptimizer\n36.5 kcal/mol\nnot converged (47 steps, final NEB force 25.5 eV/Å)\nno — collapsed image 11, one ordering inversion\n\n\nMACE, FIRE\n37.2 kcal/mol\nnot converged (800-step cap, final NEB force 1312 eV/Å)\nno — collapsed and scrambled image 11\n\n\nxTB, NEBOptimizer / FIRE\n251.6 / 241.2 kcal/mol\n—\nno — no physical path\n\n\n\nSo the control is not a converged MACE band. It is used only diagnostically: its MACE highest physical images (36.5, 37.2) agree with the converged estimators — the relaxed scan (36.05) and the Sella saddles (36.2, 35.81) — to within 1.4 kcal/mol, and nothing more is claimed for it. Why the MACE bands did not converge is not established. For xTB the band never forms a physical path, and the apparent barrier is meaningless.\n\n\n\nStandardized NEB control: the MACE highest physical image (~36–37 kcal/mol, from an unconverged band) and the xTB relaxed-scan reference, shown because the xTB band forms no physical path under the identical settings.\n\n\n\n\n\n\n\n\nImportantThe xTB failure is not a backend failure\n\n\n\nThe same xtb-python that passed the stability gate produces clean single points; the repository attributes the failure to the band optimization on xTB’s surface under these settings rather than to the backend. The valid xTB reference therefore stays the constrained relaxed scan + verified TS (6.7 kcal/mol). Because MACE’s converged estimators (relaxed scan 36.05; Sella saddles 36.2 and 35.81) agree to within 0.4 kcal/mol, the ~29 kcal/mol gap is a genuine difference between the two potential-energy surfaces — not the original path-method mismatch.\n\n\nJul 31 follow-up findings — FINDINGS_jul31.md →"
+  },
+  {
+    "objectID": "04-diels-alder.html#sec-cross-pes",
+    "href": "04-diels-alder.html#sec-cross-pes",
+    "title": "Study 04 — Diels–Alder reaction",
+    "section": "5 · Cross-PES transition-state validation",
+    "text": "5 · Cross-PES transition-state validation\nIf path search is not the explanation, the sharper question is whether the two potentials even share a transition state.\n\nGeometry verification\nAll three structures were confirmed as the exact geometries associated with the reported 6.7 kcal/mol result: C₆H₁₀ throughout, matched atom ordering, forming pairs (0,5) and (3,4). Reactant start.xyz (3.35 Å forming C–C), TS ts_opt.xyz (2.315 Å, Sella-refined and Hessian-verified), product end.xyz (1.54 Å new σ-bonds).\n\n\nIdentical frozen geometries\nEvaluating both potentials on those exact structures, with no relaxation, removes path search as a variable entirely.\n\n\n\non frozen xTB geometries\nGFN2-xTB\nMACE-OFF23\ndifference\n\n\n\n\nbarrier\n6.7 kcal/mol\n27.9 kcal/mol\n21.2\n\n\nreaction energy\n−57.6\n−36.2\n21.4\n\n\nmax atomic force at the TS\n0.00093 eV/Å\n1.84 eV/Å\n—\n\n\nforce norm at the TS\n—\n4.11 eV/Å\n—\n\n\n\n\n\n\nBoth potentials on the same three frozen xTB geometries.\n\n\nThe xTB TS is a true stationary point on xTB’s surface but carries 1.84 eV/Å of MACE force — nearly 40× a typical 0.05 eV/Å convergence threshold. It is not a stationary point on the MACE surface.\n\n\nThe MACE saddle, found from the xTB TS\nUsing the xTB TS as the initial guess for a Sella saddle search on MACE:\n\n\n\n\nGFN2-xTB saddle\nMACE saddle (Sella from the xTB TS)\n\n\n\n\nforming C–C\n2.315 Å\n1.976 / 2.031 Å (mean 2.004)\n\n\nbarrier\n6.7 kcal/mol\n35.8 kcal/mol\n\n\nimaginary modes\n1 (−394 cm⁻¹)\n1\n\n\nconvergence\n—\n66 iterations, fmax 8.0e−6 eV/Å\n\n\ndisplacement between the two saddles\n—\n0.316 Å\n\n\n\n\n\n\nLeft: the xTB TS is not stationary on MACE. Right: two distinct but nearby saddles, and every δx perturbation recovers the same one.\n\n\nThis recovered saddle agrees with the saddle refined independently from the CI-NEB image (35.81 vs 36.2 kcal/mol, each measured from its own reactant reference; 2.004 vs 2.005 Å mean forming C–C) — two different starting points converging on the same structure. (Earlier versions of this page called the 36.0 value a CI-NEB result; 36.0 is the relaxed-scan maximum, and the CI-NEB highest image is 37.20.)\n\n\nδx robustness\nDisplacing the MACE saddle along its imaginary mode and re-running Sella from each perturbed structure:\n\n\n\n\n\n\n\n\n\n\nperturbation\niterations\nfinal fmax (eV/Å)\nRMSD to reference (Å)\nbarrier (kcal/mol)\n\n\n\n\n−0.05 Å\n38\n8.9e−6\n5.0e−6\n35.806\n\n\n−0.02 Å\n30\n9.3e−6\n2.4e−6\n35.806\n\n\n+0.02 Å\n37\n8.9e−6\n1.6e−6\n35.806\n\n\n+0.05 Å\n61\n9.1e−6\n1.6e−6\n35.806\n\n\nspread\n—\n—\n&lt; 1e−5\n0.000\n\n\n\nAll four recover the same saddle. It is well isolated, not an optimizer artifact.\n\n\n\n\n\n\nNoteHessian convention\n\n\n\nThe Phase 1 Hessian was mass-unweighted, so its eigenvalue→cm⁻¹ conversion produced a non-physical magnitude. The count of imaginary modes was unaffected (mass weighting is a congruence transform and preserves the sign structure by Sylvester’s law of inertia), and no conclusion depended on the numeric value. Later work uses a properly mass-weighted Hessian, validated by reproducing xTB’s own vibspectrum value at the xTB TS: −394.1 cm⁻¹ against the reference −394, with the six translation/rotation modes cleanly separated (next-lowest −13.3 cm⁻¹)."
+  },
+  {
+    "objectID": "04-diels-alder.html#sec-interpretation",
+    "href": "04-diels-alder.html#sec-interpretation",
+    "title": "Study 04 — Diels–Alder reaction",
+    "section": "6 · Final interpretation",
+    "text": "6 · Final interpretation\nDirectly demonstrated. On identical frozen geometries the two potentials disagree by 21.2 kcal/mol on the barrier; the xTB TS is not a MACE stationary point (1.84 eV/Å); Sella from that TS converges to a genuine first-order MACE saddle 0.316 Å away at 35.8 kcal/mol, matching the independent NEB result; and that saddle is robustly recovered from ±0.05 Å perturbations with zero barrier spread.\nSupported interpretation. The two surfaces describe nearby but distinct saddle regions. The barrier disagreement is intrinsic to the potentials rather than an artifact of methodology or convergence.\nNot demonstrated. Which method is physically more accurate cannot be settled from this experiment: no higher-level (DFT or experimental) reference has been established for this reaction in the project. Nothing here establishes that the foundation model’s training set lacks these geometries, and nothing transfers automatically to other reactions.\nTwo claims that are easy to conflate stay separate: nearby TS geometry and matching TS energy are different achievements, and this system has the first without the second.\nPhase 1 complete findings — PHASE1_COMPLETE_FINDINGS.md → · NEB findings — FINDINGS_neb.md →"
+  },
+  {
+    "objectID": "02-pbc.html",
+    "href": "02-pbc.html",
+    "title": "Study 02 — Periodicity & temperature",
+    "section": "",
+    "text": "An 8-water periodic box stays condensed for the whole run (max O–O oscillates 6–7 Å, never leaves the cell) while the gas-phase cluster separates past 100 Å. Periodicity removes the evaporation channel — though it forces GFN1, since GFN2 has no PBC multipoles in this build, so gas (GFN2) and periodic (GFN1) results are not at the same level of theory.\n\n\n\nPeriodic box stays bounded (≤ 7.7 Å); the gas-phase cluster evaporates past 100 Å."
+  },
+  {
+    "objectID": "02-pbc.html#confinement-fixes-evaporation",
+    "href": "02-pbc.html#confinement-fixes-evaporation",
+    "title": "Study 02 — Periodicity & temperature",
+    "section": "",
+    "text": "An 8-water periodic box stays condensed for the whole run (max O–O oscillates 6–7 Å, never leaves the cell) while the gas-phase cluster separates past 100 Å. Periodicity removes the evaporation channel — though it forces GFN1, since GFN2 has no PBC multipoles in this build, so gas (GFN2) and periodic (GFN1) results are not at the same level of theory.\n\n\n\nPeriodic box stays bounded (≤ 7.7 Å); the gas-phase cluster evaporates past 100 Å."
+  },
+  {
+    "objectID": "02-pbc.html#a-big-oo-gap-is-drift-not-dissociation",
+    "href": "02-pbc.html#a-big-oo-gap-is-drift-not-dissociation",
+    "title": "Study 02 — Periodicity & temperature",
+    "section": "A big O–O gap is drift, not dissociation",
+    "text": "A big O–O gap is drift, not dissociation\nA complementary CV pair resolves the ambiguity: checking the intramolecular O–H shows the clusters are intact molecules drifting apart, not dissociating — only the lone water truly breaks a bond. Higher temperature just makes intact molecules escape faster (max O–O 81 → 143 Å over 200 → 350 K).\n\n\n\nGas trimer: three intact waters drift to the corners, each keeping its two O–H bonds — drift, not dissociation.\n\n\nFull findings — FINDINGS_phase2.md →"
+  },
+  {
+    "objectID": "01-sweep.html",
+    "href": "01-sweep.html",
+    "title": "Study 01 — Bias × size",
+    "section": "",
+    "text": "Sweeping bias strength kpush against cluster size shows the RMSD bias preferentially rips whatever bond is weakest. A lone water resists and only dissociates at high bias — it has to break a covalent O–H (~5 eV). Hydrogen-bonded clusters come apart even at the lowest bias, because the intermolecular H-bond (~0.2 eV) snaps first. The tetramer is the most robust, held by more H-bonds.\n\n\n\nFraction of the 20 ps run each cluster stayed intact (one fragment, all O–H present). Reading across a row, more bias breaks clusters sooner.\n\n\n\n\n\n\n\n\nTipTakeaway\n\n\n\nWhat breaks depends on what holds the system together: a global-RMSD bias just maximizes structural novelty, and the cheapest way to do that is to snap the weakest bond — which for clusters means evaporation, not rearrangement.\n\n\nFull findings — FINDINGS.md →"
+  },
+  {
+    "objectID": "01-sweep.html#the-bias-breaks-the-weakest-bond",
+    "href": "01-sweep.html#the-bias-breaks-the-weakest-bond",
+    "title": "Study 01 — Bias × size",
+    "section": "",
+    "text": "Sweeping bias strength kpush against cluster size shows the RMSD bias preferentially rips whatever bond is weakest. A lone water resists and only dissociates at high bias — it has to break a covalent O–H (~5 eV). Hydrogen-bonded clusters come apart even at the lowest bias, because the intermolecular H-bond (~0.2 eV) snaps first. The tetramer is the most robust, held by more H-bonds.\n\n\n\nFraction of the 20 ps run each cluster stayed intact (one fragment, all O–H present). Reading across a row, more bias breaks clusters sooner.\n\n\n\n\n\n\n\n\nTipTakeaway\n\n\n\nWhat breaks depends on what holds the system together: a global-RMSD bias just maximizes structural novelty, and the cheapest way to do that is to snap the weakest bond — which for clusters means evaporation, not rearrangement.\n\n\nFull findings — FINDINGS.md →"
+  },
+  {
+    "objectID": "03-droplets.html",
+    "href": "03-droplets.html",
+    "title": "Study 03 — Large vacuum droplets",
+    "section": "",
+    "text": "Scaling the free clusters up, every size holds together as a single droplet at low bias: stable radius of gyration, zero molecules evaporated, all O–H intact — the opposite of the tiny n=2–4 clusters, and with GFN2 retained (no periodic box needed).\n\n\n\nn\nR_g start → end\nfraction in droplet\nevaporated\nO–H\n\n\n\n\n20\n3.61 → 3.96 Å\n1.00\n0\nintact\n\n\n30\n4.45 → 4.18 Å\n1.00\n0\nintact\n\n\n50\n4.99 → 4.95 Å\n1.00\n0\nintact\n\n\n\n\n\n\nRadius of gyration stays flat and no molecule evaporates, all three sizes (low bias)."
+  },
+  {
+    "objectID": "03-droplets.html#size-suppresses-evaporation",
+    "href": "03-droplets.html#size-suppresses-evaporation",
+    "title": "Study 03 — Large vacuum droplets",
+    "section": "",
+    "text": "Scaling the free clusters up, every size holds together as a single droplet at low bias: stable radius of gyration, zero molecules evaporated, all O–H intact — the opposite of the tiny n=2–4 clusters, and with GFN2 retained (no periodic box needed).\n\n\n\nn\nR_g start → end\nfraction in droplet\nevaporated\nO–H\n\n\n\n\n20\n3.61 → 3.96 Å\n1.00\n0\nintact\n\n\n30\n4.45 → 4.18 Å\n1.00\n0\nintact\n\n\n50\n4.99 → 4.95 Å\n1.00\n0\nintact\n\n\n\n\n\n\nRadius of gyration stays flat and no molecule evaporates, all three sizes (low bias)."
+  },
+  {
+    "objectID": "03-droplets.html#and-reveals-a-bias-scaling-artifact",
+    "href": "03-droplets.html#and-reveals-a-bias-scaling-artifact",
+    "title": "Study 03 — Large vacuum droplets",
+    "section": "…and reveals a bias-scaling artifact",
+    "text": "…and reveals a bias-scaling artifact\nRaising kpush from 0.008 → 0.05 at n = 30 barely perturbs the droplet. That is not intrinsic robustness: the bias is a function of global RMSD spread over all degrees of freedom, so the same nominal kpush is far gentler on a 90-atom droplet than on a dimer.\n\n\n\n\n\n\nImportantImplication\n\n\n\nA single kpush number does not transfer across system sizes. This is the empirical case for a size-normalized (per-molecule / per-atom) bias.\n\n\nFull findings — FINDINGS_large.md →"
+  },
+  {
+    "objectID": "05-mace.html",
+    "href": "05-mace.html",
+    "title": "Study 05 — MACE-OFF23 surrogate",
+    "section": "",
+    "text": "The main direction: can a machine-learned potential carry the workflow to larger systems? We compare MACE-OFF23 (DFT-trained, ωB97M-D3BJ) against GFN2-xTB — first on static forces/energies, then in actual MD."
+  },
+  {
+    "objectID": "05-mace.html#static-forces-energies-track-closely",
+    "href": "05-mace.html#static-forces-energies-track-closely",
+    "title": "Study 05 — MACE-OFF23 surrogate",
+    "section": "Static: forces & energies track closely",
+    "text": "Static: forces & energies track closely\nOn the droplet trajectories, force components correlate at r ≈ 0.99 and relative energies agree to ~2–3 meV/atom. And the scaling is the prize: MACE is ~linear while xTB is ~O(N³), so MACE’s relative cost falls across the size ladder — by 150 atoms they are equal, and beyond that the MLIP wins.\n\n\n\nn\natoms\nforce r\nforce RMSE\nrel-E\nMACE cost vs xTB\n\n\n\n\n20\n60\n0.992\n0.185 eV/Å\n3.3 meV/atom\n2.5×\n\n\n30\n90\n0.992\n0.190 eV/Å\n2.5 meV/atom\n1.6×\n\n\n50\n150\n0.991\n0.198 eV/Å\n2.3 meV/atom\n1.0×\n\n\n\n\n\n\nForce parity (left) — tight along the diagonal, r ≈ 0.99. Relative energies (right) track frame-by-frame."
+  },
+  {
+    "objectID": "05-mace.html#dynamics-same-droplet-structure-in-md",
+    "href": "05-mace.html#dynamics-same-droplet-structure-in-md",
+    "title": "Study 05 — MACE-OFF23 surrogate",
+    "section": "Dynamics: same droplet structure in MD",
+    "text": "Dynamics: same droplet structure in MD\nRunning unbiased NVT MD with each potential, MACE-OFF23 reproduces the droplet structure, not just static forces — the go-ahead for MACE-driven sampling.\n\n\n\n\nO–O 1st peak\nR_g\nmean coordination\ncondensed?\n\n\n\n\nGFN2-xTB\n2.83 Å\n3.78 ± 0.07 Å\n4.01\nyes\n\n\nMACE-OFF23\n2.83 Å\n3.85 ± 0.05 Å\n3.72\nyes\n\n\n\n\n\n\nO–O pair distribution (left) is essentially identical — same H-bond peak at 2.83 Å; droplet-size distributions (right) overlap.\n\n\n\n\n\n\n\n\nNoteOff-the-shelf, no fine-tuning\n\n\n\nMACE-OFF23 is DFT-trained, not fit to xTB — so this is two independent methods agreeing, and where they differ MACE is presumably the more accurate one. Fine-tuning would be the lever only if we later want it matched to a specific reference.\n\n\n\n\n\n\n\n\nNoteThroughput — resolved\n\n\n\nAn early MD run looked slow (~2817 ms/step) but that was CPU contention (it ran during large downloads), not a real cost. Clean benchmark: ~37 ms/step (float32, 4 threads) — on par with xTB at n=20, and faster than O(N³) xTB beyond ~n=50. MACE MD / metadynamics is viable; no config blocker remains."
+  },
+  {
+    "objectID": "05-mace.html#next",
+    "href": "05-mace.html#next",
+    "title": "Study 05 — MACE-OFF23 surrogate",
+    "section": "Next",
+    "text": "Next\n\nExtend the size ladder past n=50 (n=100, 200) to confirm MACE overtakes xTB.\nMACE-driven metadynamics (ASE/PLUMED) — which unlocks biasing along proper collective variables. Which CV is the open question: coordination numbers, per-O O–H (proton transfer), tetrahedral order, or a learned CV.\n\nStatic findings — FINDINGS_mace.md → · MD findings — FINDINGS_mace_md.md →"
+  },
+  {
+    "objectID": "07-cv-design.html",
+    "href": "07-cv-design.html",
+    "title": "Study 07 — Collective-variable scoping",
+    "section": "",
+    "text": "Metadynamics needs collective variables to bias along. We compute a battery of seven candidate CVs on trajectories spanning the distinct states (stable droplet, fragmenting droplet, big droplet, drifting cluster, monomer dissociation) and ask which are informative, non-redundant, and capture the processes we care about."
+  },
+  {
+    "objectID": "07-cv-design.html#what-separates-the-states",
+    "href": "07-cv-design.html#what-separates-the-states",
+    "title": "Study 07 — Collective-variable scoping",
+    "section": "What separates the states",
+    "text": "What separates the states\nBetween/within-state variance ratio (higher = more discriminating):\n\n\n\nCV\nseparation\ndefined on\n\n\n\n\ncoord_OO (O–O coordination)\n50.9\nall\n\n\nn_hbond_pm (angular H-bonds/mol)\n12.6\nall\n\n\nasphericity\n4.9\ndroplets\n\n\nq_tet (tetrahedral order)\n1.4\ndroplets\n\n\nmax_OO\n1.0\nall\n\n\nRg\n1.0\nall\n\n\nmax_OH\n0.8\nall\n\n\n\nO–O coordination and the angular H-bond count separate the states best. max_OH scores low only because a single state dissociates — but it’s the only CV that fires there, so it’s an essential orthogonal chemical coordinate."
+  },
+  {
+    "objectID": "07-cv-design.html#the-7-cvs-collapse-to-3-directions",
+    "href": "07-cv-design.html#the-7-cvs-collapse-to-3-directions",
+    "title": "Study 07 — Collective-variable scoping",
+    "section": "The 7 CVs collapse to ~3 directions",
+    "text": "The 7 CVs collapse to ~3 directions\nRedundant families (|r| &gt; 0.9): Rg ≈ max_OO (size); coord_OO ≈ n_hbond_pm ≈ −asphericity (network integrity). PCA: PC1 (43%) = network integrity, PC2 (30%) = size + dissociation — 73% in two components, and the states separate cleanly in that plane.\n\n\n\nStates in CV space: droplets cluster at high network integrity (left); the drifting cluster traces a path across as its network breaks; the dissociating monomer splits off along the O–H axis.\n\n\n\n\n\nCV correlation — the redundancy structure (size family, network family)."
+  },
+  {
+    "objectID": "07-cv-design.html#recommended-cv-set-minimal-non-redundant",
+    "href": "07-cv-design.html#recommended-cv-set-minimal-non-redundant",
+    "title": "Study 07 — Collective-variable scoping",
+    "section": "Recommended CV set (minimal, non-redundant)",
+    "text": "Recommended CV set (minimal, non-redundant)\n\nNetwork integrity — mean O–O coordination or angular H-bond count (pick one).\nSize / spread — Rg (or max_OO).\nChemistry — max_OH + a per-oxygen O–H coordination for proton transfer.\n\n\n\n\n\n\n\nImportantCaveat & next step\n\n\n\nThis separates different systems, so some discriminating power reflects size, not slow dynamics within one droplet. For choosing what to bias, the sharper question — which CV captures the slow reorganization within a single droplet — needs a time-lagged analysis (TICA / VAMP) or a learned CV on one system’s trajectory. That’s the next step, on top of this physically-motivated shortlist.\n\n\nFull findings — FINDINGS_cv_design.md →"
+  },
+  {
+    "objectID": "09-handoff.html",
+    "href": "09-handoff.html",
+    "title": "Study 09 — Reference handoff: cost and diagnostics",
+    "section": "",
+    "text": "Scientific question Given the Phase C corrected model and the iterative loop of Pillar 4, does handing a corrected-model saddle to Sella on the GFN2-xTB surface reduce the reference cost of reaching the verified xTB transition state — and is there an observable that says when to hand off?\nTwo linked experiments (Aug 21), both negative. Full write-ups: handoff benchmark · handoff diagnostics. All numbers below are read from sweep/corrections/aug21_handoff/results.json and sweep/corrections/aug21_diagnostics/*.json."
+  },
+  {
+    "objectID": "09-handoff.html#sec-method",
+    "href": "09-handoff.html#sec-method",
+    "title": "Study 09 — Reference handoff: cost and diagnostics",
+    "section": "Method",
+    "text": "Method\n\nSame settings for every case: Sella, Cartesian coordinates, order = 1, fmax = 1e−4 eV/Å, 500 steps, on GFN2-xTB (electronic temperature 1000 K, 500 SCF iterations), run with sella 2.5.0 — the version used in Phase 2.\nCost metric: genuine Calculator.calculate() calls counted inside the xTB calculator (one call = one SCF giving energy and forces). Sella’s nsteps undercounts by 1.0–2.0× in these runs and is kept only as a cross-check.\nAccounting: candidate n has a prior adaptive cost of 7n reference calls from the loop. The 106 Phase C training references are a separate sunk cost. Hessian certification (96 calls per case) is excluded from every case alike.\nBaseline: the xTB-only route — a sequential relaxed scan from the reactant, then Sella from the scan maximum.\nControl: an IDPP-interpolated guess, which costs no reference calls to produce."
+  },
+  {
+    "objectID": "09-handoff.html#sec-cost",
+    "href": "09-handoff.html#sec-cost",
+    "title": "Study 09 — Reference handoff: cost and diagnostics",
+    "section": "Benchmark — cost to reach the xTB TS",
+    "text": "Benchmark — cost to reach the xTB TS\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncase\nstart\nprior refs\nhandoff calls\ntotal\nreached TS\nforming C–C\nbarrier\n\n\n\n\nbaseline scan + Sella\nxTB scan maximum\n547 (scan)\n35\n582\nyes\n2.3153 Å\n6.71\n\n\niter00\ncorrected-MACE saddle\n0\n97\n97\nyes\n2.3153 Å\n6.71\n\n\niter01\ncorrected-MACE saddle\n7\n43\n50\nyes\n2.3153 Å\n6.71\n\n\niter02\ncorrected-MACE saddle\n14\n520\n534\nno\n2.3153 Å\n6.71\n\n\niter03\nscan-max fallback\n21\n431\n452\nno\n3.7378 Å\n−0.20\n\n\niter04\ncorrected-MACE saddle\n28\n506\n534\nno\n2.3153 Å\n6.71\n\n\niter05\nscan-max fallback\n35\n69\n104\nyes\n2.3153 Å\n6.71\n\n\nIDPP control\ninterpolation\n0\n75\n75\nyes\n2.3153 Å\n6.71\n\n\n\n\n\n\n\nTotal marginal xTB cost by handoff iteration. Crosses are failed handoffs; the horizontal lines are the xTB-only baseline (582) and the IDPP control (75).\n\n\n\n\n\nHandoff calls alone, excluding the cost of producing each starting point.\n\n\n\nKey result — negative Only 3 of 6 handoffs reached the TS, with no trend in iteration number (successful totals 97, 50, 104 at n = 0, 1, 5; failures at n = 2, 3, 4). The baseline’s cost is dominated by its scan (547 of 582 calls), and a zero-cost IDPP guess reaches the same TS in 75 calls. Measured against that cheapest working alternative, only one handoff (iteration 1, 50 calls) is cheaper, and nothing identified it in advance.\n\n\nWhat “failed” means here Iterations 2 and 4 reach the right structure — forming C–C 2.3153 Å, 0.0016 Å RMSD from the xTB TS, 6.71 kcal/mol — but never tighten below the pre-registered fmax = 1e−4 within 500 steps (they reach 1e−3 in 45 and 54 steps, like the successes). Iteration 3 is the only genuine wrong-basin failure: it converges to a reactant-basin stationary point (forming C–C 3.74 Å, −0.20 kcal/mol, reaction-mode overlap 5e−5). The threshold was not loosened after the fact; this is reported as threshold sensitivity, not a redefinition of the result.\n\nEvery successful run lands on the same structure: forming C–C 2.3153 Å, 6.71 kcal/mol, principal imaginary mode −393.4 cm⁻¹ — the verified xTB TS (2.315 Å, 6.7 kcal/mol, −394 cm⁻¹)."
+  },
+  {
+    "objectID": "09-handoff.html#sec-diagnostics",
+    "href": "09-handoff.html#sec-diagnostics",
+    "title": "Study 09 — Reference handoff: cost and diagnostics",
+    "section": "Diagnostics — is there a handoff signal?",
+    "text": "Diagnostics — is there a handoff signal?\nThe follow-up (777 further xTB evaluations) measured reproducibility, 14 descriptors of every starting geometry, and near-identical starting points.\n\nReproducibility\n\n\n\ncase\ncalls in 3 replicates\noutcome\n\n\n\n\niter01\n44, 44, 44\nreached the TS in all three\n\n\niter02\n519, 519, 519\ndid not converge in all three\n\n\niter03\n2079, 1351, 1934\nfailed in all three, by different routes\n\n\n\nThe qualitative outcome reproduces. iter03 dissociates the complex in every replicate (final forming C–C 4.03 / 4.92 / 5.21 Å) but along a different path each time: on a flat, dissociative surface, bit-level differences in xTB’s threaded SCF are amplified. Its cost should be read as “large and unstable”, not as one number.\n\n\nNear-twin starting geometries\n\n\n\n\n\n\n\n\n\n\npair\nKabsch RMSD between them\nmedian descriptor difference\noutcomes\ncost ratio\n\n\n\n\niter01 vs iter04\n0.0217 Å\n9.5%\n43 calls (reached) vs 506 (failed)\n11.8×\n\n\niter05 vs iter03\n0.0068 Å\n2.5%\n69 calls (reached) vs 431 (failed)\n6.2×\n\n\n\n\n\n\nLeft: xTB residual force at the handoff geometry against outcome. Right: the two near-twin pairs, descriptor by descriptor.\n\n\n\nKey result — negative No tested pre-handoff descriptor predicts success. Starting geometries 0.007 Å apart, with descriptors matching to 2.5%, have opposite outcomes. The intuitive rule is wrong: the IDPP start has the largest xTB residual force (4.99 eV/Å) and succeeds; iter03 (0.46) and iter02 (0.69) have small residual forces and fail.\n\n\nDemonstrated Within these seven cases, no single starting-state descriptor separates success from failure, and two near-twin pairs diverge.\nInterpretation At the resolution that separates real candidates, the outcome does not behave as a smooth function of the starting state, so a pre-handoff criterion may be the wrong shape of solution.\nOpen question A run-time guard — abort if the forming C–C leaves 1.5–3.0 Å, or if fmax has not reached 1e−3 within ~60 steps — would have caught every expensive case here, but has not been tested prospectively. Testing any pre-handoff rule would need on the order of 20–30 candidates, ideally from more than one reaction."
+  },
+  {
+    "objectID": "09-handoff.html#sec-caveats",
+    "href": "09-handoff.html#sec-caveats",
+    "title": "Study 09 — Reference handoff: cost and diagnostics",
+    "section": "Caveats",
+    "text": "Caveats\n\nOne reaction, one system, one correction family.\nThe 547-call scan cost depends on the sequential relaxed-scan protocol chosen.\nStrict Hessian certification is unreliable on the xTB surface here. Identical structures (same forming distance, barrier, and −393.4 cm⁻¹ principal mode) intermittently show 1–3 imaginary modes because soft reactant-side van der Waals modes sit near the 50 cm⁻¹ cutoff. The benchmark therefore reports reached the reference saddle (structure and principal-mode identity) separately from strict Hessian cleanliness.\nThis is not active learning: the loop used a fixed, hand-specified query rule with no acquisition function or uncertainty estimate.\nA prediction made before the experiment — that the IDPP control would fail — was wrong."
+  },
+  {
+    "objectID": "09-handoff.html#related",
+    "href": "09-handoff.html#related",
+    "title": "Study 09 — Reference handoff: cost and diagnostics",
+    "section": "Related",
+    "text": "Related\n\nPillar 4 — iterative correction and handoff Study 08 — the iterative loop Methods — what counts as a transition state"
+  },
+  {
+    "objectID": "hessian-ace.html",
+    "href": "hessian-ace.html",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "",
+    "text": "Completed pilot audit, saddle searches, mode comparison Preliminary linear ACE with a held-out transition-state region Negative Hessian labels have not repaired the topology Pending any comparison with DFT"
+  },
+  {
+    "objectID": "hessian-ace.html#sec-why",
+    "href": "hessian-ace.html#sec-why",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "Why energies and forces may not be enough",
+    "text": "Why energies and forces may not be enough\nA transition state is defined by curvature. Its Hessian has exactly one negative eigenvalue, and that eigenvector points along the reaction. A fit can be accurate on average and still put the wrong curvature in the one direction that matters. Even correct local curvature does not guarantee the right topology: which minima exist, how many saddles lie between them, and which saddle joins which minima. Local derivative error and reaction topology are different questions, so we measure them separately.\nHessian-supervised residual learning adds second derivatives to the training targets. Following a suggestion by Dr. Tian, we also replaced the pairwise correction with a linear Atomic Cluster Expansion (Kovács et al. 2021), which adds angular and many-body terms while staying linear in its coefficients, so energies, forces and Hessians all enter one least-squares problem.\n\n\nAtomic geometry 16 atoms, butadiene + ethylene\n\n→\n\nFrozen MACE + linear correction EMACE(R) + Σ ck Bk(R)\n\n→\n\nOne corrected energy a single scalar function E(R)\n\n→\n\nForces and Hessian F = −∇E, H = ∇²E\n\n\nForces and Hessians are always derivatives of the same energy. Nothing predicts a Hessian separately."
+  },
+  {
+    "objectID": "hessian-ace.html#sec-timeline",
+    "href": "hessian-ace.html#sec-timeline",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "How we got here",
+    "text": "How we got here\n\n\n\nWhen\nStep\nStatus\n\n\n\n\nJuly 2026\nDiels–Alder benchmark: xTB saddle at 2.315 Å, −394 cm⁻¹\nCompleted\n\n\nJuly–Aug 2026\nPairwise Delta correction of MACE toward xTB\nCompleted, barrier later reinterpreted\n\n\n30 Nov 2026\nHessian pilot: force accuracy without the right curvature\nCorrected, see errata\n\n\n30 Nov 2026\nAudit of the near-linear raw-MACE displacement curve: a real gradient, not a bug\nCompleted\n\n\n30 Nov 2026\nGroup discussion: compare saddle positions and modes; try linear ACE\n—\n\n\n30 Nov 2026\nSaddle searches and eigenmode matching; spurious intermediate found\nCompleted\n\n\n30 Nov 2026\nLinear ACE with the transition-state region held out\nPreliminary\n\n\n30 Nov – 1 Dec 2026\nIndependent verification of the topology (Sella, IRC-type descent, NEB)\nsee below"
+  },
+  {
+    "objectID": "hessian-ace.html#sec-profile",
+    "href": "hessian-ace.html#sec-profile",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "Reaction energy profiles",
+    "text": "Reaction energy profiles\nFixed geometries. Every point is a single-point energy on the same 19 xTB-relaxed scan frames. Nothing is relaxed on the model being shown, so this is not a reaction path for any model except (approximately) xTB.\n\n\n\n\nFixed-geometry scan, relative to the 3.30 Å frame. Use the buttons to toggle models. Download the numbers.\n\nOptimised paths. Each model’s own CI-NEB path from its reactant complex to its product, with its own stationary points. A circle between the reactant and product basins is an extra minimum that xTB does not have.\n\n\n\n\nOptimised band and stationary points of each model, from the independent verification. Dashed bands did not reach the force tolerance and are diagnostic only."
+  },
+  {
+    "objectID": "hessian-ace.html#sec-modes",
+    "href": "hessian-ace.html#sec-modes",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "Hessian eigenmodes",
+    "text": "Hessian eigenmodes\nTwo geometries answer different questions. At the fixed xTB transition state, all models are compared on one structure; it is not a stationary point for MACE or any correction, so this compares local surfaces. At each model’s own saddle, modes are compared where each model has its own transition state.\n\n\n\n\nAll 42 vibrational modes; negative means imaginary. “Matched” pairs modes by eigenvector overlap, not by order. Summary table.\n\n\n\n\n\nAbsolute cosine between mass-weighted eigenvectors at the fixed xTB transition state. A clean diagonal means the modes correspond one to one.\n\n\n\n\n\n\n\n\n\n\n\n\n\nmodel\nimaginary modes (&lt; −20 cm⁻¹)\ncurvature along xTB mode (eV/Å²)\nbest overlap with xTB imaginary mode (its frequency)\nmatched frequency MAE (cm⁻¹)\nHessian RMSE (eV/Å²)\n\n\n\n\nGFN2-xTB\n1\n−4.70\n1.00 (−394 cm⁻¹)\n0\n0.00\n\n\nraw MACE\n1\n1.00\n0.96 (−142 cm⁻¹)\n97\n0.93\n\n\nDelta-B\n0\n5.18\n0.69 (265 cm⁻¹)\n88\n0.81\n\n\nB+F (near)\n0\n4.94\n0.71 (255 cm⁻¹)\n87\n0.80\n\n\nB+F+0.1H (near)\n0\n5.27\n0.65 (276 cm⁻¹)\n83\n0.70\n\n\nB+F+1.0H (near)\n0\n4.38\n0.71 (314 cm⁻¹)\n71\n0.57\n\n\nACE 3-body E+F\n2\n−3.98\n0.99 (−392 cm⁻¹)\n85\n0.52\n\n\nACE 3-body E+F+H\n1\n1.42\n0.97 (−150 cm⁻¹)\n60\n0.58\n\n\nACE 3-body E+F (regularised)\n2\n−1.81\n0.99 (−287 cm⁻¹)\n81\n0.62\n\n\n\n\nFixed xTB transition-state geometry. near pilot models were trained with a near-copy of this structure, so their rows are close to in-sample."
+  },
+  {
+    "objectID": "hessian-ace.html#sec-ts",
+    "href": "hessian-ace.html#sec-ts",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "Where the saddles are",
+    "text": "Where the saddles are\n\n\n\n\nOptimised saddles only, aligned to the xTB transition state (symmetry-equivalent images allowed), in the plane that captures most of the displacement between the pilot models’ saddles. Hover for the fraction each point and mode has inside the plane. ACE saddles are projected into this plane but do not define it. Table."
+  },
+  {
+    "objectID": "hessian-ace.html#sec-express",
+    "href": "hessian-ace.html#sec-express",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "Can the correction represent the Hessian at all?",
+    "text": "Can the correction represent the Hessian at all?\n\n\n\n\nIn-sample capacity only. Each basis is fitted to the xTB transition-state Hessian alone and evaluated on that same Hessian. This measures what the form can represent, not whether it generalises. Table."
+  },
+  {
+    "objectID": "hessian-ace.html#sec-ablation",
+    "href": "hessian-ace.html#sec-ablation",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "What happens as Hessian labels are weighted more",
+    "text": "What happens as Hessian labels are weighted more\nThe training set excludes the whole transition-state region (parents with forming bonds 2.12–2.52 Å). For each Hessian weight the ridge is chosen on validation data.\n\n\n\n\nDependence on the Hessian weight; nothing from the transition state is used to choose anything. Table. With Hessian labels, validation Hessian error falls; held-out force error near the transition state rises at large weights. Saddle-search outcomes for these fits are in the next section."
+  },
+  {
+    "objectID": "hessian-ace.html#sec-topology",
+    "href": "hessian-ace.html#sec-topology",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "Reaction topology",
+    "text": "Reaction topology\n\nIn progress\nIndependent verification (Sella from 11 starts, two downhill methods, CI-NEB) is running. Until it is committed, the statements below rest on one exact-Hessian saddle optimiser.\n\n\n\n\n\n\n\n\n\n\n\n\nmodel\nsaddle forming C–C (Å)\nimaginary mode (cm⁻¹)\nabove its reactant complex (kcal/mol)\nend points\n\n\n\n\nGFN2-xTB\n2.31 / 2.31\n−394\n7.0\nproduct–reactant\n\n\nraw MACE\n2.03 / 1.98\n−738\n36.9\nproduct–reactant\n\n\nDelta-B\n2.59 / 2.26\n−358\n8.2\nintermediate–intermediate\n\n\nDelta-B\n2.00 / 2.00\n−739\n10.7\nintermediate–product\n\n\nB+F (near)\n2.58 / 2.27\n−350\n11.1\nintermediate–intermediate\n\n\nB+F (near)\n2.00 / 2.00\n−730\n13.7\nintermediate–product\n\n\nB+F+0.1H (near)\n2.60 / 2.28\n−362\n9.1\nintermediate–intermediate\n\n\nB+F+0.1H (near)\n2.00 / 2.00\n−745\n12.2\nintermediate–product\n\n\nB+F+1.0H (near)\n2.35 / 2.59\n−163\n5.8\nintermediate–intermediate\n\n\nB+F+1.0H (near)\n1.98 / 1.98\n−713\n11.8\nintermediate–product\n\n\nACE 3-body E+F\n2.15 / 2.60\n−245\n2.6\nintermediate–product\n\n\nACE 3-body E+F\n2.90 / 2.45\n−452\n6.8\nintermediate–reactant\n\n\nACE 3-body E+F+H\n1.96 / 1.96\n−1183\n0.0\nintermediate–product\n\n\nACE 3-body E+F+H\n2.18 / 2.64\n−502\n9.8\nintermediate–intermediate\n\n\nACE 3-body E+F (regularised)\n2.64 / 2.17\n−230\n6.7\nintermediate–product\n\n\n\n\n\n\n\n\nStationary-point graphs. R, P: reactant complex and product basins; Is, Ia: symmetric and one-bond intermediates (amber). Numbers on edges are saddle energies above the model’s reactant complex (kcal/mol). Solid: both downhill methods agree on the end points; dashed: they differ. A missing edge means it was not found with the starts tried, not that it does not exist."
+  },
+  {
+    "objectID": "hessian-ace.html#sec-cost",
+    "href": "hessian-ace.html#sec-cost",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "Cost",
+    "text": "Cost\n\n\n\n\n\n\n\n\nevaluation (16 atoms)\nmedian time (ms)\n\n\n\n\nMACE-OFF23 small, energy + forces\n49.9\n\n\nlinear ACE 3-body correction (250 functions), energy + forces, added on top\n0.6\n\n\nMACE + ACE, energy + forces\n50.5\n\n\nMACE Hessian (autodiff)\n2955.1\n\n\nACE correction Hessian (central differences)\n31.3\n\n\nGFN2-xTB energy + gradient, command line, includes process start\n63.8\n\n\n\n\nIntel i7-11700F, 8 threads, float64, CPU only; median of 3–10 repeats with slightly perturbed geometries so that no result is cached. No confidence interval was measured and one molecule was timed, so read these as about 1 ms on top of about 50 ms. The correction is added to MACE; it does not replace it or make it faster."
+  },
+  {
+    "objectID": "hessian-ace.html#sec-findings",
+    "href": "hessian-ace.html#sec-findings",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "Key findings so far",
+    "text": "Key findings so far\n\n\nDo better energies and forces guarantee the right reaction? Demonstrated No. At the xTB transition state the pairwise Delta-B is within 0.2 kcal/mol of xTB and halves the force error, yet it has no imaginary mode there.\n\n\nDoes the pairwise correction keep the mechanism? Demonstrated No. 12 of 13 pilot pairwise models have an extra symmetric minimum near 2.3 Å, where xTB has its transition state, between two saddles.\n\n\nHave Hessian labels repaired it? Not demonstrated No completed Hessian-supervised model recovered the reference topology. Matched-frequency error improves with Hessian weight; the bond-forming mode does not come back.\n\n\nIs the pairwise form a limit? Demonstrated In-sample, yes: pairwise 0.42, ACE 3-body 0.14, ACE 4-body 0.14 eV/Å². In-sample capacity is not generalisation.\n\n\nDoes a lower Hessian error bring back the imaginary mode? Demonstrated Not necessarily; the two move independently in these fits.\n\n\nDo good validation errors mean a usable surface? Demonstrated No. The large 3-body ACE had the lowest validation error and no usable saddle search.\n\n\nIs any of this right physically? Pending Unknown. DFT reference validation is outstanding."
+  },
+  {
+    "objectID": "hessian-ace.html#sec-limits",
+    "href": "hessian-ace.html#sec-limits",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "Limitations",
+    "text": "Limitations\n\nRead before quoting any number\n\nReference: GFN2-xTB, not DFT. No statement here is about physical accuracy.\nLeakage in the first pilot: its near Hessian set contained a structure 0.004 Å from the xTB transition state, and its force tests shared parents with training frames. Pilot near results at the transition state are close to in-sample.\nSaddle searches are finite. A failed or unconverged search does not prove that a stationary point does not exist.\nSoft reactant complexes: different relaxed complexes differ by up to several kcal/mol, so barriers measured from them do too.\nPost-hoc choices: the held-out rule was changed once before training, and a second ridge rule was added after unstable surfaces were seen. Both are logged.\nGenerality: one reaction, one 16-atom system, one baseline size, small training sets.\nProjection figure: our own quantitative construction; it is not a copy of any group sketch.\nLiterature: the review is incomplete, and no claim of novelty is made here.\nNumerics: results can depend on optimiser settings; some large ACE fits are nearly unregularised and unstable."
+  },
+  {
+    "objectID": "hessian-ace.html#sec-errata",
+    "href": "hessian-ace.html#sec-errata",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "Errata",
+    "text": "Errata\nEarlier results are kept as they were published and corrected openly in ERRATA.md:\n\nThe corrected-MACE saddle at 6.33 kcal/mol (frozen xTB reactant; 8.23 model-relaxed) is real, but it is one of two saddles. The second lies 10.7 kcal/mol above the model’s relaxed complex, so 6.33 is not the complete reactant → product barrier.\nThe xTB reaction energy −57.6 kcal/mol used a product geometry with two imaginary modes. With both endpoints relaxed it is −67.8 kcal/mol."
+  },
+  {
+    "objectID": "hessian-ace.html#sources",
+    "href": "hessian-ace.html#sources",
+    "title": "Hessian-Informed Delta Learning and Reaction Topology",
+    "section": "Sources",
+    "text": "Sources\n\nSaddles and ACE study Hessian pilot Topology verification Methods & evidence standards\n\nKovács, D. P. et al. J. Chem. Theory Comput. 2021, 10.1021/acs.jctc.1c00647 · ACEpotentials.jl"
+  },
+  {
     "objectID": "methods.html",
     "href": "methods.html",
     "title": "Methods & reproducibility",
@@ -592,7 +690,7 @@
     "href": "p2-reactive.html",
     "title": "Pillar 2 — Reactive chemistry",
     "section": "",
-    "text": "Scientific question Does the strong equilibrium agreement of Pillar 1 survive bond-breaking and bond-forming chemistry?"
+    "text": "Erratum, 30 November 2026 The GFN2-xTB reaction energy of −57.6 kcal/mol uses a stored product geometry that is not a minimum (two imaginary modes, eclipsed ring). With both endpoints relaxed it is −67.8 kcal/mol. The numbers below are unchanged. See Hessian & ACE."
   },
   {
     "objectID": "p2-reactive.html#why-we-tested-it",
@@ -662,7 +760,7 @@
     "href": "p4-iterative.html",
     "title": "Pillar 4 — Iterative correction and reference handoff",
     "section": "",
-    "text": "Scientific question If targeted calibration works once, can repeated xTB queries around the current transition state progressively improve the correction further?"
+    "text": "Erratum, 30 November 2026 The corrected-MACE saddle reported here as 6.33 kcal/mol (8.23 from the model-relaxed reactant) is a certified saddle on that surface, but a later search found a second, higher one (10.7 kcal/mol above the model-relaxed reactant complex) with a spurious minimum between them. 6.33 is therefore not the complete reactant → product barrier. The numbers below are unchanged. See Hessian & ACE."
   },
   {
     "objectID": "p4-iterative.html#why-we-tested-it",

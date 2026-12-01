@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/research-map.html</loc>
-    <lastmod>2026-10-16T18:38:05.688Z</lastmod>
+    <lastmod>2026-11-30T20:27:12.410Z</lastmod>
   </url>
   <url>
     <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/p3-correction.html</loc>
-    <lastmod>2026-10-16T18:38:05.687Z</lastmod>
+    <lastmod>2026-12-01T02:58:55.363Z</lastmod>
   </url>
   <url>
     <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/p1-validation.html</loc>
@@ -14,22 +14,26 @@
   </url>
   <url>
     <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/index.html</loc>
-    <lastmod>2026-10-16T18:38:05.685Z</lastmod>
+    <lastmod>2026-12-01T02:59:01.852Z</lastmod>
   </url>
   <url>
-    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/09-handoff.html</loc>
-    <lastmod>2026-10-16T18:38:05.641Z</lastmod>
+    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/current-work.html</loc>
+    <lastmod>2026-11-30T20:27:12.408Z</lastmod>
   </url>
   <url>
-    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/07-cv-design.html</loc>
-    <lastmod>2026-10-16T18:38:05.640Z</lastmod>
+    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/08-corrections.html</loc>
+    <lastmod>2026-12-01T02:58:55.366Z</lastmod>
   </url>
   <url>
-    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/05-mace.html</loc>
+    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/06-kpush.html</loc>
     <lastmod>2026-10-16T18:38:05.639Z</lastmod>
   </url>
   <url>
-    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/03-droplets.html</loc>
+    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/04-diels-alder.html</loc>
+    <lastmod>2026-12-01T02:58:55.366Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/02-pbc.html</loc>
     <lastmod>2026-10-16T18:38:05.636Z</lastmod>
   </url>
   <url>
@@ -37,35 +41,35 @@
     <lastmod>2026-10-16T18:38:05.636Z</lastmod>
   </url>
   <url>
-    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/02-pbc.html</loc>
+    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/03-droplets.html</loc>
     <lastmod>2026-10-16T18:38:05.636Z</lastmod>
   </url>
   <url>
-    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/04-diels-alder.html</loc>
-    <lastmod>2026-10-16T18:38:05.638Z</lastmod>
-  </url>
-  <url>
-    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/06-kpush.html</loc>
+    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/05-mace.html</loc>
     <lastmod>2026-10-16T18:38:05.639Z</lastmod>
   </url>
   <url>
-    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/08-corrections.html</loc>
+    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/07-cv-design.html</loc>
     <lastmod>2026-10-16T18:38:05.640Z</lastmod>
   </url>
   <url>
-    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/current-work.html</loc>
-    <lastmod>2026-10-16T20:24:28.735Z</lastmod>
+    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/09-handoff.html</loc>
+    <lastmod>2026-10-16T18:38:05.641Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/hessian-ace.html</loc>
+    <lastmod>2026-12-01T02:58:20.353Z</lastmod>
   </url>
   <url>
     <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/methods.html</loc>
-    <lastmod>2026-10-16T18:38:05.685Z</lastmod>
+    <lastmod>2026-11-30T20:27:12.409Z</lastmod>
   </url>
   <url>
     <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/p2-reactive.html</loc>
-    <lastmod>2026-10-16T18:38:05.685Z</lastmod>
+    <lastmod>2026-12-01T02:58:55.368Z</lastmod>
   </url>
   <url>
     <loc>https://tiangroup-uofa.github.io/ml-accelerated-metadynamics/p4-iterative.html</loc>
-    <lastmod>2026-10-16T18:38:05.687Z</lastmod>
+    <lastmod>2026-12-01T02:58:55.363Z</lastmod>
   </url>
 </urlset>

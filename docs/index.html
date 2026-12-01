@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-908d35bb53390a20ee9612226264221b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8a73ed13ea957822dcf47ac340cca186.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -125,6 +125,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="./current-work.html"> 
 <span class="menu-text">Current work</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./hessian-ace.html"> 
+<span class="menu-text">Hessian &amp; ACE</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./methods.html"> 
@@ -243,7 +247,7 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="q">What did the Diels–Alder benchmark reveal?</span> Force <em>directions</em> agree closely along the reaction path (mean cosine 0.982) and the two potentials place the transition state in the same region — but they describe a materially different reactive surface: MACE’s barrier is 35.8–37.2 kcal/mol depending on the estimator, against 6.7 for xTB. The difference is concentrated at the transition state and survives every methodological control. <a href="./p2-reactive.html">Pillar 2</a></p>
 </div>
 <div>
-<p><span class="q">What did targeted correction accomplish?</span> A conservative pairwise correction, trained mostly on barrier-region data and applied without touching the foundation model, brings the certified saddle to 6.33 kcal/mol against the frozen xTB reactant geometry, or 8.23 kcal/mol against the reactant relaxed on the corrected model — versus 6.7 for xTB. <a href="./p3-correction.html">Pillar 3</a></p>
+<p><span class="q">What did targeted correction accomplish?</span> A conservative pairwise correction, trained mostly on barrier-region data and applied without touching the foundation model, brings the certified saddle to 6.33 kcal/mol against the frozen xTB reactant geometry, or 8.23 kcal/mol against the reactant relaxed on the corrected model — versus 6.7 for xTB. <a href="./p3-correction.html">Pillar 3</a> <strong>Update (30 Nov 2026):</strong> that saddle is one of two, with a spurious minimum between them, so it is not the complete reaction barrier; see <a href="./hessian-ace.html">Hessian &amp; ACE</a>.</p>
 </div>
 <div>
 <p><span class="q">What failed or remains unresolved?</span> Repeating the correction with more targeted reference data did not keep improving it: the scan barrier degraded from 9.87 to 13.91 kcal/mol over 42 extra reference calculations. Handing corrected-model saddles to the reference optimizer reached the reference transition state in only 3 of 6 cases, and no tested descriptor predicted which. <a href="./p4-iterative.html">Pillar 4</a></p>
@@ -302,7 +306,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="targeted-correction" class="level3">
 <h3 class="anchored" data-anchor-id="targeted-correction"><a href="./p3-correction.html">Targeted correction</a></h3>
 <p><span class="q">Can a lightweight correction close the gap without retraining?</span></p>
-<p><span class="hit"><span class="tag demo">Demonstrated</span> <strong>Largely, once.</strong> Certified saddle 6.33 (frozen xTB reactant) / 8.23 (model-relaxed reactant) vs xTB 6.7 kcal/mol.</span></p>
+<p><span class="hit"><span class="tag demo">Demonstrated</span> <strong>Largely, once.</strong> Certified saddle 6.33 (frozen xTB reactant) / 8.23 (model-relaxed reactant) vs xTB 6.7 kcal/mol; later found to be one of two saddles (<a href="./hessian-ace.html">Hessian &amp; ACE</a>).</span></p>
 </section>
 </div>
 <div class="pillar-card">

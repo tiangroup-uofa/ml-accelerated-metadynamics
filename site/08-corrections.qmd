@@ -3,6 +3,15 @@ title: "Study 08 — Post-training corrections"
 subtitle: "How much MACE↔xTB error can a lightweight correction remove without retraining — and does iterating it help?"
 ---
 
+::: {.methodnote}
+[Erratum, 30 November 2026]{.lbl}
+The corrected-MACE saddle reported here as 6.33 kcal/mol (8.23 from the model-relaxed reactant) is a certified saddle on that
+surface, but a later search found a second, higher one (10.7 kcal/mol above the model-relaxed reactant complex) with a spurious
+minimum between them. 6.33 is therefore not the complete reactant → product barrier. The numbers below are unchanged.
+See [Hessian & ACE](hessian-ace.qmd#sec-errata).
+:::
+
+
 This is the detailed study behind [Pillar 3 — Post-training correction](p3-correction.qmd)
 and [Pillar 4 — Iterative calibration](p4-iterative.qmd). Those pages carry the
 argument; this page keeps the full tables, controls, and limitations.
