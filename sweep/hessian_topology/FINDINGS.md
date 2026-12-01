@@ -36,14 +36,14 @@ Core models, full protocol: 11 starts × 2 Sella settings, IRC-type descent, six
 
 *Two methods and several optimisers find the same structure.* The symmetric minimum re-relaxes to the same geometry with BFGS, FIRE and LBFGS (0.000–0.002 Å, from 0.02 Å
 displaced starts); The converged NEB legs (one-bond → symmetric → product, three core models) have their maxima at the certified saddles; the reactant → one-bond leg converged for B+F models and not for Delta-B. **Delta-A, Delta-C, B+F+0.3H (near), B+F (far), B+F+0.1H (far)** (7 starts, displacement
-only) show the same pattern. The thirteenth earlier pilot model, B+F+1.0H (far), was not rerun here.
+only) show the same pattern. Four earlier pilot models (B+F+0.01H and 0.03H near, B+F+0.3H and 1.0H far) were not rerun here.
 
 * Delta-B complete path: reactant complex → (3.2, forming 3.38/2.57, outside the 3.2 Å certification gate) → one-bond minimum → (8.3) → symmetric minimum → (10.7) → product. The **overall
   barrier from the complex is 10.7 kcal/mol, not 6.33** (the latter is the first-saddle number). Conformer spread of the complex: 0.1 kcal/mol for Delta-B, 2.8–6.4 for the B+F models.
 * At the symmetric minimum's geometry **xTB** has two imaginary modes (−391, −49 cm⁻¹; max force 0.70 eV/Å) and **raw MACE** one (−131): the minimum exists only on the corrected surface.
   It lies 0.10 Å RMSD from the xTB TS; the one-bond minimum 0.39 Å.
 * **xTB independent band** (IDPP seed between the two minima reached downhill from the saddle): after 450 iterations fmax 0.28 eV/Å (not at tolerance), no interior minimum, climbing image 0.04 Å from the
-  saddle, 7.08 vs 6.91 kcal/mol. The same for raw MACE failed (fmax 11, unphysical image): recorded, not used. Direct NEB from separately relaxed complexes did not converge for any model.
+  saddle, 7.08 vs 6.91 kcal/mol. The same for raw MACE failed (fmax 11, unphysical image): recorded, not used. Direct NEB from separately relaxed complexes did not converge for any of the six core models (it did for two pairwise ablation models).
 
 ## 2. Outstanding earlier experiments (Phase 4)
 
@@ -61,7 +61,7 @@ All ran with the independent protocol (quick mode); none recovered the concerted
 ## 3. What fixes or does not fix it (Phases 5–6): matched-cost arms
 
 Setting A: strict. Setting B: scan frames 8, 9, 11, 12 displaced (TS-informed, nearest structure 0.013 Å). Cost unit: one xTB gradient (full Hessian 96, HVP 2). Selection: grouped CV, 1-SE.
-ACE 3-body (250 functions); the pairwise form behaves similarly with smaller effects (`results/arms.csv`).
+ACE 3-body (250 functions; the test structures are random displacements, which favours the random-force arm); the pairwise form behaves similarly with smaller effects (`results/arms.csv`).
 
 | arm (cost ≈ 960 gradients) | A: nbhd F / H RMSE | B: nbhd F / H RMSE | B: curvature along xTB mode (xTB −4.70) | B topology |
 |---|---|---|---|---|

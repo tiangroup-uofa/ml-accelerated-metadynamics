@@ -85,7 +85,7 @@ Forces and Hessians are always derivatives of the same energy. Nothing predicts 
 | 30 Nov 2026 | Group discussion: compare saddle positions and modes; try linear ACE | — |
 | 30 Nov 2026 | Saddle searches and eigenmode matching; spurious intermediate found | [Completed]{.tag .demo} |
 | 30 Nov 2026 | Linear ACE with the transition-state region held out | [Preliminary]{.tag .wip} |
-| 30 Nov – 1 Dec 2026 | Independent verification of the topology (Sella, descent, NEB) | [Completed]{.tag .demo}, [below](#sec-topology) |
+| 30 Nov – 1 Dec 2026 | Independent verification of the topology (Sella, descent, NEB) | [Completed]{.tag .demo} for the core models, lighter checks for the rest, [below](#sec-topology) |
 | 30 Nov – 1 Dec 2026 | Matched-cost data versus curvature labels; regularisation and stability of linear ACE | [Preliminary]{.tag .wip}, [below](#sec-data) |
 
 ## Reaction energy profiles {#sec-profile}
@@ -101,15 +101,16 @@ Fixed-geometry scan, relative to the 3.30 Å frame. Use the buttons to toggle mo
 [Download the numbers](assets/hessian_ace/fixed_scan_profile.csv).
 :::
 
-**Optimised paths.** Each model's own CI-NEB path from its reactant complex to its product, with its own stationary
-points. A circle between the reactant and product basins is an extra minimum that xTB does not have.
+**Optimised stationary points.** Each model's own certified saddles and minima, with a direct CI-NEB band for orientation. A circle
+between the reactant and product basins is an extra minimum that xTB does not have.
 
 ::: {#hx-neb}
 :::
 
 ::: {.cap}
-Optimised band and stationary points of each model, from the independent verification. Dashed bands did not reach the
-force tolerance and are diagnostic only.
+Stationary points of each model, with a direct reactant → product CI-NEB band. **The direct bands shown for xTB, raw MACE and the core
+pairwise models did not converge** (dashed): they start from separately relaxed, differently oriented complexes, and some contain unphysical
+images. Use the stationary points, not the dashed bands. Connectivity rests on downhill relaxation from certified saddles and on converged bands between neighbouring minima.
 :::
 
 ## Hessian eigenmodes {#sec-modes}
@@ -135,6 +136,8 @@ correspond one to one.
 :::
 
 {{< include _hessian_ace_modes_table.md >}}
+
+[The ACE rows are single fits. Their curvature and its sign are not stable under refitting; see [Regularisation](#sec-regularisation).]{.table-note}
 
 ## Where the saddles are {#sec-ts}
 
@@ -193,8 +196,9 @@ displacements of scan frames 8, 9, 11 and 12 and is **TS-informed**, so it is no
 ![](assets/hessian_ace/arms_accuracy.png){fig-alt="Held-out force error, Hessian error and frequency error for eight supervision arms, pairwise and ACE bases, settings A and B."}
 
 ::: {.cap}
-Each point is one fit (filled: 960 gradients; open: 192). Random extra forces give the lowest held-out errors near the transition state; full Hessians and
-directional products do not improve on them at equal cost. Fits are selected by grouped cross-validation over parent frames, without Hessian data or
+Each point is one fit (filled: 960 gradients; open: 192). Random extra forces give the lowest held-out force errors near the transition state; full Hessians and
+directional products do not improve on them at equal cost. The held-out test structures are random displacements too, which favours that arm, and
+in setting B they are partly interpolated. Fits are selected by grouped cross-validation over parent frames, without Hessian data or
 transition-state information. [Table](assets/hessian_ace/arms.csv).
 :::
 

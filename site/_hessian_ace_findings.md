@@ -1,10 +1,10 @@
 ::: {.answers}
 ::: {}
-[Is the extra intermediate real on the corrected surface?]{.q} [Demonstrated]{.tag .demo} Yes, independently: Sella, a second saddle method, two downhill methods and NEB legs agree for the core pairwise models. xTB has two imaginary modes at that geometry, so it is not a feature of xTB.
+[Is the extra intermediate real on the corrected surface?]{.q} [Demonstrated]{.tag .demo} Yes, independently: Sella, a second saddle method, two downhill methods and NEB legs agree for the core pairwise models. On xTB that geometry has forces up to 0.7 eV/Å and two imaginary modes, so it is not an xTB minimum.
 :::
 
 ::: {}
-[Do extra curvature labels beat extra forces at equal reference cost?]{.q} [Negative]{.tag .neg} Not in these fits. Random forces near the reaction were best in both settings; full Hessians, Hessian–vector products and low-mode labels were worse, and fitting only directional curvature was harmful.
+[Do extra curvature labels beat extra forces at equal reference cost?]{.q} [Negative]{.tag .neg} Not in these fits. Extra random-displacement forces gave the lowest held-out force error in both settings; full Hessians, Hessian–vector products and low-mode labels did not match them, and fitting only directional curvature was harmful. The held-out structures are themselves random displacements, which favours that arm, and this is one reaction.
 :::
 
 ::: {}
@@ -16,11 +16,11 @@
 :::
 
 ::: {}
-[Do better energies and forces guarantee the right reaction?]{.q} [Demonstrated]{.tag .demo} No. At the xTB transition state the pairwise Delta-B is within 0.2 kcal/mol of xTB and halves the force error, yet it has no imaginary mode there.
+[Do better energies and forces guarantee the right reaction?]{.q} [Demonstrated]{.tag .demo} No. At the xTB transition state the pairwise Delta-B is within about 0.2 kcal/mol of xTB and more than halves the force error, yet it has no imaginary mode there. (Delta-B is not stationary at that geometry.)
 :::
 
 ::: {}
-[Does the pairwise correction keep the mechanism?]{.q} [Demonstrated]{.tag .demo} No. 12 of 13 earlier pilot pairwise models (11 rerun independently here) have an extra symmetric minimum near 2.3 Å, where xTB has its transition state, between two saddles.
+[Does the pairwise correction keep the mechanism?]{.q} [Demonstrated]{.tag .demo} No. 12 of 13 earlier pilot pairwise models (9 of the 13 were rerun independently, all 9 with the same pattern) have an extra symmetric minimum near 2.3 Å, where xTB has its transition state, between two saddles.
 :::
 
 ::: {}
@@ -32,11 +32,11 @@
 :::
 
 ::: {}
-[Does a lower Hessian error bring back the imaginary mode?]{.q} [Demonstrated]{.tag .demo} Not necessarily; the two move independently in these fits.
+[Does a lower Hessian error bring back the imaginary mode?]{.q} [Demonstrated]{.tag .demo} Not necessarily. In the pilot fits the Hessian error fell with Hessian weight while the imaginary mode did not return.
 :::
 
 ::: {}
-[Do good validation errors mean a usable surface?]{.q} [Demonstrated]{.tag .demo} No. The large 3-body ACE had the lowest validation error and no usable saddle search.
+[Do good validation errors mean a usable surface?]{.q} [Demonstrated]{.tag .demo} No. Among the energy-and-force fits the large 3-body ACE had the lowest validation force error, yet none of its saddle searches reached a certified saddle.
 :::
 
 ::: {}

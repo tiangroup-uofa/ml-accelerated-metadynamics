@@ -334,7 +334,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>30 Nov – 1 Dec 2026</td>
 <td>Independent verification of the topology (Sella, descent, NEB)</td>
-<td><span class="tag demo">Completed</span>, <a href="#sec-topology">below</a></td>
+<td><span class="tag demo">Completed</span> for the core models, lighter checks for the rest, <a href="#sec-topology">below</a></td>
 </tr>
 <tr class="odd">
 <td>30 Nov – 1 Dec 2026</td>
@@ -353,12 +353,12 @@ ul.task-list li input[type="checkbox"] {
 <div class="cap">
 <p>Fixed-geometry scan, relative to the 3.30 Å frame. Use the buttons to toggle models. <a href="assets/hessian_ace/fixed_scan_profile.csv">Download the numbers</a>.</p>
 </div>
-<p><strong>Optimised paths.</strong> Each model’s own CI-NEB path from its reactant complex to its product, with its own stationary points. A circle between the reactant and product basins is an extra minimum that xTB does not have.</p>
+<p><strong>Optimised stationary points.</strong> Each model’s own certified saddles and minima, with a direct CI-NEB band for orientation. A circle between the reactant and product basins is an extra minimum that xTB does not have.</p>
 <div id="hx-neb">
 
 </div>
 <div class="cap">
-<p>Optimised band and stationary points of each model, from the independent verification. Dashed bands did not reach the force tolerance and are diagnostic only.</p>
+<p>Stationary points of each model, with a direct reactant → product CI-NEB band. <strong>The direct bands shown for xTB, raw MACE and the core pairwise models did not converge</strong> (dashed): they start from separately relaxed, differently oriented complexes, and some contain unphysical images. Use the stationary points, not the dashed bands. Connectivity rests on downhill relaxation from certified saddles and on converged bands between neighbouring minima.</p>
 </div>
 </section>
 <section id="sec-modes" class="level2">
@@ -473,6 +473,7 @@ ul.task-list li input[type="checkbox"] {
 </table>
 </div>
 <p><span class="table-note">Fixed xTB transition-state geometry. <code>near</code> pilot models were trained with a near-copy of this structure, so their rows are close to in-sample.</span></p>
+<p><span class="table-note">The ACE rows are single fits. Their curvature and its sign are not stable under refitting; see <a href="#sec-regularisation">Regularisation</a>.</span></p>
 </section>
 <section id="sec-ts" class="level2">
 <h2 class="anchored" data-anchor-id="sec-ts">Where the saddles are</h2>
@@ -711,7 +712,7 @@ ul.task-list li input[type="checkbox"] {
 <p>The same xTB budget (192 or 960 gradients) was spent as extra random forces, targeted forces, full Hessians, Hessian–vector products, low-mode products, or directional curvatures only. Setting A keeps every structure from the transition-state region out; setting B adds displacements of scan frames 8, 9, 11 and 12 and is <strong>TS-informed</strong>, so it is not generalisation. The settings are never mixed.</p>
 <p><img src="assets/hessian_ace/arms_accuracy.png" class="img-fluid" alt="Held-out force error, Hessian error and frequency error for eight supervision arms, pairwise and ACE bases, settings A and B."></p>
 <div class="cap">
-<p>Each point is one fit (filled: 960 gradients; open: 192). Random extra forces give the lowest held-out errors near the transition state; full Hessians and directional products do not improve on them at equal cost. Fits are selected by grouped cross-validation over parent frames, without Hessian data or transition-state information. <a href="assets/hessian_ace/arms.csv">Table</a>.</p>
+<p>Each point is one fit (filled: 960 gradients; open: 192). Random extra forces give the lowest held-out force errors near the transition state; full Hessians and directional products do not improve on them at equal cost. The held-out test structures are random displacements too, which favours that arm, and in setting B they are partly interpolated. Fits are selected by grouped cross-validation over parent frames, without Hessian data or transition-state information. <a href="assets/hessian_ace/arms.csv">Table</a>.</p>
 </div>
 <p><img src="assets/hessian_ace/topology_targeted.png" class="img-fluid" alt="Stationary points of the 3-body ACE before and after adding transition-state-region forces, full Hessians or anchors."></p>
 <div class="cap">
@@ -781,10 +782,10 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="sec-findings">Key findings so far</h2>
 <div class="answers">
 <div>
-<p><span class="q">Is the extra intermediate real on the corrected surface?</span> <span class="tag demo">Demonstrated</span> Yes, independently: Sella, a second saddle method, two downhill methods and NEB legs agree for the core pairwise models. xTB has two imaginary modes at that geometry, so it is not a feature of xTB.</p>
+<p><span class="q">Is the extra intermediate real on the corrected surface?</span> <span class="tag demo">Demonstrated</span> Yes, independently: Sella, a second saddle method, two downhill methods and NEB legs agree for the core pairwise models. On xTB that geometry has forces up to 0.7 eV/Å and two imaginary modes, so it is not an xTB minimum.</p>
 </div>
 <div>
-<p><span class="q">Do extra curvature labels beat extra forces at equal reference cost?</span> <span class="tag neg">Negative</span> Not in these fits. Random forces near the reaction were best in both settings; full Hessians, Hessian–vector products and low-mode labels were worse, and fitting only directional curvature was harmful.</p>
+<p><span class="q">Do extra curvature labels beat extra forces at equal reference cost?</span> <span class="tag neg">Negative</span> Not in these fits. Extra random-displacement forces gave the lowest held-out force error in both settings; full Hessians, Hessian–vector products and low-mode labels did not match them, and fitting only directional curvature was harmful. The held-out structures are themselves random displacements, which favours that arm, and this is one reaction.</p>
 </div>
 <div>
 <p><span class="q">Can more data near the transition state change the topology?</span> <span class="tag wip">Preliminary</span> For the 3-body ACE the extra minimum disappears; for the pairwise form it does not. The result is still not a correct potential: it has unphysical wells at separated fragments.</p>
@@ -793,10 +794,10 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="q">Is the 3-body ACE curvature determined by the data?</span> <span class="tag demo">Demonstrated</span> No.&nbsp;Over 24 regularisation choices, refits leaving out one fold give a lowest mode anywhere from −826 to 239 cm⁻¹.</p>
 </div>
 <div>
-<p><span class="q">Do better energies and forces guarantee the right reaction?</span> <span class="tag demo">Demonstrated</span> No.&nbsp;At the xTB transition state the pairwise Delta-B is within 0.2 kcal/mol of xTB and halves the force error, yet it has no imaginary mode there.</p>
+<p><span class="q">Do better energies and forces guarantee the right reaction?</span> <span class="tag demo">Demonstrated</span> No.&nbsp;At the xTB transition state the pairwise Delta-B is within about 0.2 kcal/mol of xTB and more than halves the force error, yet it has no imaginary mode there. (Delta-B is not stationary at that geometry.)</p>
 </div>
 <div>
-<p><span class="q">Does the pairwise correction keep the mechanism?</span> <span class="tag demo">Demonstrated</span> No.&nbsp;12 of 13 earlier pilot pairwise models (11 rerun independently here) have an extra symmetric minimum near 2.3 Å, where xTB has its transition state, between two saddles.</p>
+<p><span class="q">Does the pairwise correction keep the mechanism?</span> <span class="tag demo">Demonstrated</span> No.&nbsp;12 of 13 earlier pilot pairwise models (9 of the 13 were rerun independently, all 9 with the same pattern) have an extra symmetric minimum near 2.3 Å, where xTB has its transition state, between two saddles.</p>
 </div>
 <div>
 <p><span class="q">Have Hessian labels repaired it?</span> <span class="tag neg">Not demonstrated</span> No completed Hessian-supervised model recovered the reference topology. Matched-frequency error improves with Hessian weight; the bond-forming mode does not come back.</p>
@@ -805,10 +806,10 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="q">Is the pairwise form a limit?</span> <span class="tag demo">Demonstrated</span> In-sample, yes: pairwise 0.42, ACE 3-body 0.14, ACE 4-body 0.14 eV/Å². In-sample capacity is not generalisation.</p>
 </div>
 <div>
-<p><span class="q">Does a lower Hessian error bring back the imaginary mode?</span> <span class="tag demo">Demonstrated</span> Not necessarily; the two move independently in these fits.</p>
+<p><span class="q">Does a lower Hessian error bring back the imaginary mode?</span> <span class="tag demo">Demonstrated</span> Not necessarily. In the pilot fits the Hessian error fell with Hessian weight while the imaginary mode did not return.</p>
 </div>
 <div>
-<p><span class="q">Do good validation errors mean a usable surface?</span> <span class="tag demo">Demonstrated</span> No.&nbsp;The large 3-body ACE had the lowest validation error and no usable saddle search.</p>
+<p><span class="q">Do good validation errors mean a usable surface?</span> <span class="tag demo">Demonstrated</span> No.&nbsp;Among the energy-and-force fits the large 3-body ACE had the lowest validation force error, yet none of its saddle searches reached a certified saddle.</p>
 </div>
 <div>
 <p><span class="q">Is any of this right physically?</span> <span class="tag open">Pending</span> Unknown. DFT reference validation is outstanding.</p>
