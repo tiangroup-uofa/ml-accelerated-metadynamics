@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "~\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_topology\topo.py", line 444, in <module>
+    main(sys.argv[1])
+  File "~\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_topology\topo.py", line 114, in main
+    M = get_model(name)
+        ^^^^^^^^^^^^^^^
+  File "~\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_topology\topo.py", line 52, in get_model
+    return acelib.ACEModel(name, p, threads=2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_ace\acelib.py", line 50, in __init__
+    self.server = ACEServer(path, threads)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_ace\acelib.py", line 28, in __init__
+    raise RuntimeError("ACE server died")
+RuntimeError: ACE server died
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with ~/.cache\mace/MACE-OFF23_small.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.

@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\Users\pc\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_topology\topo.py", line 444, in <module>
+    main(sys.argv[1])
+  File "C:\Users\pc\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_topology\topo.py", line 114, in main
+    M = get_model(name)
+        ^^^^^^^^^^^^^^^
+  File "C:\Users\pc\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_topology\topo.py", line 52, in get_model
+    return acelib.ACEModel(name, p, threads=2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\pc\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_ace\acelib.py", line 50, in __init__
+    self.server = ACEServer(path, threads)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\pc\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_ace\acelib.py", line 28, in __init__
+    raise RuntimeError("ACE server died")
+RuntimeError: ACE server died

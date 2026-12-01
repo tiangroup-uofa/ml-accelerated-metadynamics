@@ -18,7 +18,7 @@ class ACEServer:
     """Persistent Julia evaluator (one process per model)."""
     def __init__(self, path, threads=4):
         env = dict(os.environ)
-        self.p = subprocess.Popen([JL, f"-t{threads}", "--project=" + os.environ.get("JLPROJ", ""), str(HERE / "ace_server.jl"), str(path)],
+        self.p = subprocess.Popen([JL, f"-t{threads}", "--heap-size-hint=500M", "--project=" + os.environ.get("JLPROJ", ""), str(HERE / "ace_server.jl"), str(path)],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=env)
         while True:
             line = self.p.stdout.readline()

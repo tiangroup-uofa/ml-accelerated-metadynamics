@@ -3,3 +3,4 @@ __pycache__/
 MEETING_UPDATE.md
 data/feat_*.npz
 data/_*
+cache/

@@ -1,0 +1,7 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with ~/.cache\mace/MACE-OFF23_small.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+A rand {'n': 960, 'dropped': 42, 'min_rmsd_to_TS': 0.10095258383255808, 'forming_range': [1.3864504001897995, 3.4283915437882753]}
+A targ {'n': 960, 'dropped': 103, 'min_rmsd_to_TS': 0.06705390005941267, 'forming_range': [1.3523205323608147, 3.4735831498568697]}
+B rand {'n': 960, 'dropped': 0, 'min_rmsd_to_TS': 0.04699372399144254, 'forming_range': [1.3699768526877474, 3.447571276429895]}
+B targ {'n': 960, 'dropped': 0, 'min_rmsd_to_TS': 0.012610855250106573, 'forming_range': [1.3516903687570585, 3.4829908355848915]}

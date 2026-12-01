@@ -31,6 +31,7 @@ import hlib as L  # noqa: E402
 OUT = HERE / "results/topo"
 OUT.mkdir(parents=True, exist_ok=True)
 IMAG = -20.0
+FULL = {"xTB", "raw_MACE", "Delta_B_barrier", "B+F(near)", "B+F+0.1H(near)", "B+F+1.0H(near)"}
 
 
 def safe(n):
@@ -109,6 +110,7 @@ def cls(a):
 
 def main(name):
     t0 = time.time()
+    quick = name not in FULL or os.environ.get("TOPO_QUICK") == "1"
     M = get_model(name)
     tsx = read(ACE / "results/p1f/xTB_S0.xyz")
     e0 = M.ef(read(L.OLD / "geoms/R.xyz"))[0]
@@ -126,8 +128,10 @@ def main(name):
     g.positions += rng.normal(0, 0.03, g.positions.shape)
     geo["TSx_rattled"] = g
     starts = ["TS_xtb", "TS_mace", "DeltaB_S0", "DeltaB_S1", "scan_08", "scan_09", "scan_11", "scan_12", "TSx_plus", "TSx_minus", "TSx_rattled"]
+    if quick:
+        starts = ["TS_xtb", "TS_mace", "DeltaB_S0", "DeltaB_S1", "scan_09", "scan_11", "TSx_rattled"]
     tol = 1e-3 if name == "xTB" else 1e-4
-    res = dict(model=name, tol=tol, sella=[], saddles=[], minima=[], neb=[], notes=[])
+    res = dict(model=name, quick=quick, tol=tol, sella=[], saddles=[], minima=[], neb=[], notes=[])
     import sella
 
     def run_sella(a0, **kw):
@@ -179,7 +183,7 @@ def main(name):
         return uniq[-1]
 
     for s in starts:
-        for tag, kw in (("default", {}), ("tight", dict(delta0=0.03, eta=1e-3, gamma=0.2))):
+        for tag, kw in (("default", {}), ("tight", dict(delta0=0.03, eta=1e-3, gamma=0.2)))[:1 if quick else 2]:
             r, b, Q = run_sella(geo[s], order=1, internal=False, **kw)
             res["sella"].append(dict(start=s, setting=tag, **r))
             if r["failure"] is None:
@@ -250,10 +254,12 @@ def main(name):
             b.positions += sg * 0.10 * c_
             q, ok, err = relax(b)
             o["displace"].append(dict(min=reg_min(q, ok), cls=cls(q) if ok else "failed", err=err))
+            if quick:
+                continue
             p, path, st = sd_path(a, Q[:, 0], sg)
             q, ok, err = relax(p) if st == "ok" else (p, False, st)
             o["irc"].append(dict(min=reg_min(q, ok), cls=cls(q) if ok else "failed", err=err, n_points=len(path)))
-        o["agree"] = sorted(str(x["min"]) for x in o["displace"]) == sorted(str(x["min"]) for x in o["irc"])
+        o["agree"] = None if quick else sorted(str(x["min"]) for x in o["displace"]) == sorted(str(x["min"]) for x in o["irc"])
         return o
 
     conn_done = 0
@@ -276,7 +282,7 @@ def main(name):
     hs = [i for i, z in enumerate(Rx.get_chemical_symbols()) if z == "H"]
     eth = [4, 5] + [i for i in hs if min(D[i, 4], D[i, 5]) < 1.25]
     rc = []
-    for k in range(6):
+    for k in range(2 if quick else 6):
         g = Rx.copy()
         if k:
             r2 = np.random.default_rng(10 + k)
@@ -344,7 +350,7 @@ def main(name):
         pairs = [(Rm[0]["k"], Pm[0]["k"])]
         ims = [m["k"] for m in Im if m["n_imag"] == 0][:3]
         chain = [Rm[0]["k"]] + sorted(ims, key=lambda k: -np.mean(minima[k]["forming"])) + [Pm[0]["k"]]
-        if len(chain) > 2:
+        if len(chain) > 2 and not quick:
             pairs += list(zip(chain[:-1], chain[1:]))
         for p in pairs:
             res["neb"].append(neb(*p))
@@ -353,7 +359,7 @@ def main(name):
     # intermediates: optimiser sensitivity and cross-Hessians
     xm, mm = L.Model("xTB", kind="xtb"), L.Model("MACE")
     res["intermediate_tests"] = []
-    for m in [m for m in minima if m["cls"].startswith("intermediate")][:3]:
+    for m in [m for m in minima if m["cls"].startswith("intermediate")][:0 if quick else 3]:
         t = dict(k=m["k"], forming=m["forming"], rmsd_to_xtbTS=L.sym_min_rmsd(m["atoms"], tsx), reopt=[])
         for opt in ("BFGS", "FIRE", "LBFGS"):
             g = m["atoms"].copy()

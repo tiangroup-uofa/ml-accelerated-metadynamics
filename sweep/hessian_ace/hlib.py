@@ -156,7 +156,7 @@ def mace_calc(threads=4):
         import torch
         torch.set_num_threads(threads)
         from mace.calculators import mace_off
-        _MACE = mace_off(model="small", device="cpu", default_dtype="float64")
+        _MACE = mace_off(model="small", device=os.environ.get("MACE_DEVICE", "cpu"), default_dtype="float64")
     return _MACE
 
 

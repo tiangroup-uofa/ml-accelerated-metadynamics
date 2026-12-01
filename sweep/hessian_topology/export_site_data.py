@@ -48,7 +48,8 @@ iTS = ids.index("TS_xtb")
 Hmod = {"GFN2-xTB": D["xH"][iTS], "raw MACE": D["mH"][iTS]}
 for lab, k in (("Delta-B", "Delta_B_barrier"), ("B+F (near)", "B+F(near)"), ("B+F+0.1H (near)", "B+F+0.1H(near)"), ("B+F+1.0H (near)", "B+F+1.0H(near)")):
     Hmod[lab] = D["mH"][iTS] + pf[iTS][2] @ np.array(old[k])
-fe = ACE / "data/feat_ace_3body.npz"
+import os
+fe = next((q for q in (ACE / "data/feat_ace_3body.npz", Path(os.environ.get("CACHE", "cache")) / "hessian_ace_data/feat_ace_3body.npz") if q.exists()), ACE / "data/feat_ace_3body.npz")
 ACEM = (("ACE 3-body E+F", "ace_3body_EF"), ("ACE 3-body E+F+H", "ace_3body_EFH"), ("ACE 3-body E+F (regularised)", "ace_3body_EF_R"))
 if fe.exists():
     with np.load(fe) as z:
