@@ -101,16 +101,16 @@ Fixed-geometry scan, relative to the 3.30 Å frame. Use the buttons to toggle mo
 [Download the numbers](assets/hessian_ace/fixed_scan_profile.csv).
 :::
 
-**Optimised stationary points.** Each model's own certified saddles and minima, with a direct CI-NEB band for orientation. A circle
+**Optimised stationary points.** Each model's own certified saddles and minima, from the independent verification. A circle
 between the reactant and product basins is an extra minimum that xTB does not have.
 
 ::: {#hx-neb}
 :::
 
 ::: {.cap}
-Stationary points of each model, with a direct reactant → product CI-NEB band. **The direct bands shown for xTB, raw MACE and the core
-pairwise models did not converge** (dashed): they start from separately relaxed, differently oriented complexes, and some contain unphysical
-images. Use the stationary points, not the dashed bands. Connectivity rests on downhill relaxation from certified saddles and on converged bands between neighbouring minima.
+Stationary points of each model. **The direct reactant → product CI-NEB bands for xTB, raw MACE and the core
+pairwise models did not converge** and are not drawn: they start from separately relaxed, differently oriented complexes, and some contain unphysical
+images. Connectivity rests on downhill relaxation from certified saddles and on converged bands between neighbouring minima.
 :::
 
 ## Hessian eigenmodes {#sec-modes}
@@ -183,8 +183,8 @@ the transition state rises at large weights. Saddle-search outcomes for these fi
 
 ::: {.cap}
 Stationary-point graphs. R, P: reactant complex and product basins; Is, Ia: symmetric and one-bond intermediates (amber).
-Numbers on edges are saddle energies above the model's reactant complex (kcal/mol). Solid: both downhill methods agree on
-the end points; dashed: they differ. A missing edge means it was not found with the starts tried, not that it does not exist.
+Numbers on edges are saddle energies above the model's reactant complex (kcal/mol). Solid: both downhill methods ran and agree on
+the end points; dashed: quick check, only one downhill method was run; dotted: the two methods differ. Energies are omitted where the model's reactant well is unphysical. A missing edge means it was not found with the starts tried, not that it does not exist.
 :::
 
 ## Data or curvature labels? {#sec-data}
