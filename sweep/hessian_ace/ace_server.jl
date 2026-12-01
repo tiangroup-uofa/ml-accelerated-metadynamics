@@ -8,7 +8,13 @@ Z = Int.(spec["Z"]); model = build(spec["spec"])
 ACEpotentials.Models.set_parameters!(model, Float64.(spec["coeffs"]))   # linear parameters [WB; Wpair]
 mdl = model.model; const RC = Float64(ustrip(M.cutoff_radius(model)))
 using ACEpotentials.Models: evaluate_ed
+const CO = Float64.(spec["coeffs"])
+const ORDER1 = Int(spec["spec"]["order"]) == 1      # ACEpotentials 0.10.3 evaluate_ed fails for order 1; use the basis route
 function ef(X)
+    if ORDER1
+        e, F = basis_ef(model, Z, X)
+        return dot(e, CO), F * CO
+    end
     n = size(X, 2); E = 0.0; F = zeros(3, n)
     for i in 1:n
         js = [j for j in 1:n if j != i && norm(X[:, j] - X[:, i]) < RC]

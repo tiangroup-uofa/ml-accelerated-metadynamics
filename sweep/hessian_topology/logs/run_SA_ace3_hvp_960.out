@@ -1,0 +1,7 @@
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with ~/.cache\mace/MACE-OFF23_small.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+SA_ace3_hvp_960 sella 1 209
+SA_ace3_hvp_960 conn 224
+SA_ace3_hvp_960 neb 394
+SA_ace3_hvp_960 DONE 394 sella outcomes {'not_converged_in_budget': 2, 'mode_not_bond_forming': 2, 'diverged': 1, 'None': 2} path {'found': False, 'saddles': None, 'barrier_from_R': None} concerted [] saddles [([1.97, 1.97], -1002, 20.5)] minima [('intermediate_sym', [2.13, 2.13], 0), ('reactant', [3.99, 3.99], 1), ('reactant', [4.12, 5.03], 0), ('product', [1.52, 1.52], 0)]

@@ -142,22 +142,35 @@ S["cost"] = json.load(open(R / "cost.json"))
 
 # ------------------------------------------------ 5 independent topology verification (when available)
 topo = {}
+SHOW = {"xTB": "GFN2-xTB", "raw_MACE": "raw MACE", "Delta_B_barrier": "Delta-B", "B+F(near)": "B+F (near)", "B+F+0.1H(near)": "B+F+0.1H (near)", "B+F+1.0H(near)": "B+F+1.0H (near)",
+        "SA_ace3_none_0": "ACE 3-body, strict (no TS data)", "SA_ace3_rand_960": "ACE 3-body, strict + 960 random forces", "SB_ace3_rand_960": "ACE 3-body, TS-informed + 960 random forces",
+        "SB_ace3_full_960": "ACE 3-body, TS-informed + full Hessians", "SB_ace3_hvp_960": "ACE 3-body, TS-informed + HVP", "SBx_rand960_anchor": "ACE 3-body, TS-informed + anchors (post-hoc)", "SC_ace3_al1": "ACE 3-body, active learning round 1", "ace_3body_EF_R": "earlier ACE 3-body E+F (regularised)"}
 for f in sorted((OUT / "topo").glob("*.json")):
     d = json.load(open(f))
+    if d["model"] not in SHOW:
+        continue
     fails = {}
     for s in d["sella"]:
         fails[s["failure"] or "certified"] = fails.get(s["failure"] or "certified", 0) + 1
-    topo[d["model"]] = dict(label=LAB.get(d["model"], d["model"]), sella=fails,
+    topo[d["model"]] = dict(label=SHOW[d["model"]], quick=d.get("quick", False), sella=fails,
                             saddles=[dict(k=s["k"], forming=r3(s["forming"], 2), nu=round(s["freqs"][0]), dE=None if s["dE_R"] is None else round(s["dE_R"], 2), rmsd=round(s["rmsd_to_xtbTS"], 3), overlap=round(s["imag_overlap_xtb"], 3),
                                           n_sources=len(s["sources"])) for s in d["saddles"]],
                             minima=[dict(k=m["k"], cls=m["cls"], forming=r3(m["forming"], 2), dE=None if m["dE_R"] is None else round(m["dE_R"], 2), n_imag=m["n_imag"]) for m in d["minima"]],
                             edges=d["edges"], path=d["path_RP"], concerted=d["concerted_saddles"], reaction=d["reaction_energy"], spread=d["R_conformer_spread_kcal"],
                             neb=[dict(cls=n.get("cls"), converged=n.get("converged"), E=r3(n["E_kcal"], 2) if "E_kcal" in n else None, d=[round(float(np.mean(x)), 3) for x in n["forming"]] if "forming" in n else None,
                                       n_int_min=len(n.get("interior_minima", [])), fmax=n.get("neb_fmax"), error=n.get("error")) for n in d["neb"]])
-S["topology"] = topo
+(OUT / "tables").mkdir(exist_ok=True)
+S["topology"] = {m: topo[m] for m in SHOW if m in topo}
+ar = pd.read_csv(OUT / "arms.csv")
+S["arms"] = [dict(basis=r.basis, setting=r.setting, arm=r.arm, budget=int(r.budget), nbF=round(r.nbhd_F_rmse, 3), nbH=round(r.nbhd_H_rmse, 2), curv=round(r.TS_curv, 2), freq=round(r.TS_freq_mae, 1), overlap=round(r.TS_best_overlap, 3), nimag=int(r.TS_n_imag), cv=round(r.cv, 3)) for r in ar.itertuples()]
+S["stability"] = json.loads(pd.read_csv(OUT / "stability.csv").pivot(index="model", columns="amp", values="dF_max").round(1).reset_index().to_json(orient="records"))
+S["reg"] = dict(n=24, lowest_min=round(float(pd.read_csv(OUT / "reg.csv").lowest_min.min()), 0), lowest_max=round(float(pd.read_csv(OUT / "reg.csv").lowest_max.max()), 0))
+pd.read_csv(OUT / "topology_summary.csv").to_csv(OUT / "tables/topology_summary.csv", index=False)
+ar.to_csv(OUT / "tables/arms.csv", index=False)
+pd.read_csv(OUT / "stability.csv").to_csv(OUT / "tables/stability.csv", index=False)
+pd.read_csv(OUT / "reg.csv").to_csv(OUT / "tables/regularisation.csv", index=False)
 json.dump(S, open(OUT / "site_data.json", "w"), separators=(",", ":"))
 T = OUT / "tables"
-T.mkdir(exist_ok=True)
 pd.DataFrame([{k: v for k, v in x.items() if k not in ("freqs", "neg_dir", "pos_dir", "xy")} | dict(nu_imag=x["freqs"][0]) for x in own]).to_csv(T / "saddles.csv", index=False)
 pd.DataFrame(abl).to_csv(T / "ablation.csv", index=False)
 pd.DataFrame({"forming_CC": S["profile"]["d"], **S["profile"]["E"]}).to_csv(T / "fixed_scan_profile.csv", index=False)

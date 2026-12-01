@@ -76,7 +76,7 @@ for i, b in enumerate(("pair", "ace3")):
         a.set_xticklabels(arms, rotation=45, ha="right")
         a.set_title(("pairwise: " if b == "pair" else "ACE 3-body: ") + ttl, fontsize=9)
 fig.legend([plt.Line2D([], [], marker="o", ls="", color="#257de0"), plt.Line2D([], [], marker="s", ls="", color="#f47230"), plt.Line2D([], [], marker="o", ls="", mfc="white", mec="k"), plt.Line2D([], [], marker="o", ls="", color="k")],
-           ["setting A (strict)", "setting B (TS-informed)", "192 gradients", "960 gradients"], loc="outside upper center", ncol=4, fontsize=8)
+           ["setting A (strict)", "setting B (TS-informed)", "192 gradients", "960 gradients"], loc="outside upper center", ncol=4, fontsize=8, title="values above 1.0 eV/Å, 2.0 eV/Å² or 200 cm⁻¹ are drawn at the limit", title_fontsize=7)
 fig.savefig(F / "arms_accuracy.png")
 
 # ---------------- figure: static validation accuracy vs saddle-search success

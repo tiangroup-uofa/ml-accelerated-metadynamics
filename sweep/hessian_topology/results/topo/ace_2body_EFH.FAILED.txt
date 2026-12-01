@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "~\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_topology\topo.py", line 444, in <module>
+    main(sys.argv[1])
+  File "~\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_topology\topo.py", line 116, in main
+    e0 = M.ef(read(L.OLD / "geoms/R.xyz"))[0]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_ace\acelib.py", line 54, in ef
+    de, df, _ = self.server.call(atoms.positions)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Documents\Research\ml-accelerated-metadynamics\sweep\hessian_ace\acelib.py", line 35, in call
+    iF = t.index("F")
+         ^^^^^^^^^^^^
+ValueError: 'F' is not in list
